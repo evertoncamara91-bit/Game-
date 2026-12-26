@@ -17,7 +17,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 - Imagens de referência de outros artistas servem de clima. Navio e armas têm desenho próprio, não cópia.
 - Barrel Horse Game (haras): o dono decidiu esquecer em 26/12/2026. Não propor, não trazer nada dele. Os arquivos antigos ficam onde estão.
 - Lida (fazenda): é a origem deste jogo e já está todo aqui dentro. O artifact antigo do Lida não se mexe.
-- A pista dos três tambores veio com o Lida. Falta o dono dizer se ela sai.
+- A pista dos três tambores veio com o Lida e FICA, como diversão no rancho (decidido em 26/12/2026).
 - Ainda sem resposta: se o mar é o principal e o campo vira trabalho em terra.
 
 ## Onde está o quê
