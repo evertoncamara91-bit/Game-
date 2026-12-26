@@ -19,6 +19,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 - Ainda sem resposta: se o mar é o principal e o campo vira trabalho em terra.
 
 ## Onde está o quê
+- Este repositório: `evertoncamara91-bit/Game-`, ramo `main`. É a fonte oficial: ao terminar uma mudança testada, enviar para cá e atualizar o artifact.
 - Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html` e `arte.json`).
 - Lista do que fazer: https://claude.ai/artifact/PzYVc9Xpy8hMCPLXFjJPDg (única lista; marcar lá o que terminar e passar para "Já pronto").
 
