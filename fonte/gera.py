@@ -1,0 +1,175 @@
+import re,os,sys
+import os;P=os.path.dirname(os.path.abspath(__file__))+'/';R_=os.path.dirname(P[:-1])+'/';s=open(P+'base.html').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+rep("<title>Lida: vida no campo</title>","<title>Maré Brava</title>")
+s=re.sub(r'<meta name="claude:search" content="[^"]*">','<meta name="claude:search" content="Jogo 3D de pirata em mundo aberto, no navegador. A pessoa anda por uma cidade portuária low poly, sobe a bordo de um navio, pega o timão, navega pela baía, sobe o rio até o rancho, atira com os canhões e procura o tesouro numa ilha.">',s,1)
+rep("<h1>Lida</h1><p id=\"msg\">Um rancho, um cavalo e um vale inteiro de serviço.</p>","<h1>Maré Brava</h1><p id=\"msg\">Um porto, um navio e um mar inteiro pela frente.</p>")
+rep("Montando o rancho…</button>","Montando o porto…</button>");rep("'Montando o rancho… '","'Montando o porto… '");rep("'Começar a lida'","'Ir para o porto'");rep("'Apagar o rancho atual?'","'Apagar este jogo?'")
+rep("const KEY='lida_v1'","const KEY='mare_v1'")
+rep("const tot=4549212","const tot="+str(os.path.getsize(R_+'arte.json')))
+rep("eu:{x:3,z:4,r:0},cav:{x:7,z:7,r:.6}","eu:{x:1.5,z:190,r:.1},cav:{x:-3.5,z:180,r:.5},nav:{x:6,z:270,r:PI/2},bordo:null")
+# ---------- terreno maior, com mar
+rep("const HALF=200,N=TOQUE?130:170,CEL=HALF*2/N;","const HALF=200,ZS=440,N=TOQUE?130:170,CEL=HALF*2/N,NZ=Math.round(N*(HALF+ZS)/(HALF*2));")
+rep("const AG=-1.15,PADS=[","""const VI={x:-4,z:203,poco:[-2.5,205.5]},ILH={x:34,z:366,r:25},CAIS={y:.82,R:[[4,8,222,262],[-8,20,262,266]]},PNT={x:2,z:168.3,y:.6},ROCHA=[];
+const costa=x=>231+58*sm(-70,-135,x)+50*sm(118,175,x)+4*sin(x/13)+2.5*sin(x/5.3),rioL=z=>sm(70,218,z);
+const AG=-1.15,PADS=[[VI.x,VI.z,42,22,.95],""")
+rep("sm(160,200,z)*16;","sm(168,206,z)*20*max(sm(-78,-128,x),sm(122,165,x));")
+rep("return lerp(-3.1,h,sm(5,19,abs(x-rioX(z))))}","""{const k=rioL(z);h=lerp(-3.1-2.8*k,h,sm(5+6*k,19+12*k,abs(x-rioX(z))))}
+  if(z>190){const d=z-costa(x);h=lerp(h,-7.5,sm(-12,28,d));const e=hypot(x-ILH.x,z-ILH.z)*(1+.1*sin(atan2(z-ILH.z,x-ILH.x)*3+1));h=max(h,3.6*(1-(e/ILH.r)**2)+(fbm(x/7,z/7)-.5)*1.1*sm(ILH.r,8,e))}return h}
+function deck(x,z){for(const R of CAIS.R)if(x>=R[0]&&x<=R[1]&&z>=R[2]&&z<=R[3])return CAIS.y;if(abs(x-PNT.x)<1.7&&abs(z-PNT.z)<6.1)return PNT.y+.5*cos((z-PNT.z)/6.2*PI/2);return null}
+const onda=(x,z,t)=>(.12+.88*sm(236,330,z))*(.4*sin(x*.055+t*.75)+.32*sin(z*.075-t*.95+x*.03));""")
+rep("const HG=new Float32Array((N+1)*(N+1));for(let j=0;j<=N;j++)","const HG=new Float32Array((N+1)*(NZ+1));for(let j=0;j<=NZ;j++)")
+rep("v=cl((z+HALF)/CEL,0,N-.001),i=floor(u)","v=cl((z+HALF)/CEL,0,NZ-.001),i=floor(u)")
+rep("[[60,6],[77,8]],[[110,8],[142,36]]];","[[60,6],[77,8]],[[110,8],[142,36]],[[-18,84],[-10,128]],[[-10,128],[2,162.6]],[[2,174],[2,200]],[[2,200],[6,222]]];\nPNT.y=(alt(PNT.x,PNT.z-6)+alt(PNT.x,PNT.z+6))/2+.06;")
+rep("  const f=max(abs(x-L.curral[0])-12.5","  {const d=costa(x)-z,i=hypot(x-ILH.x,z-ILH.z);A.lerp(cB.setHex(0xf2dba4),max(sm(24,11,d)*sm(5,1.8,h),z>300?sm(2.9,1.7,h):0)*sm(.7,.9,ny));A.lerp(cB.setHex(0xd2a06a),sm(44,33,hypot((x-VI.x)*.92,z-VI.z)+(vn(x/6,z/6)-.5)*12)*sm(-1.5,.4,h)*.85)}\n  const f=max(abs(x-L.curral[0])-12.5")
+rep("{const g=new THREE.PlaneGeometry(HALF*2,HALF*2,N,N).rotateX(-PI/2);for(let i=0;i<HG.length;i++)g.attributes.position.setY(i,HG[i]);const q=g.toNonIndexed();","{const g=new THREE.PlaneGeometry(HALF*2,HALF+ZS,N,NZ).rotateX(-PI/2).translate(0,0,(ZS-HALF)/2);for(let i=0;i<HG.length;i++)g.attributes.position.setY(i,HG[i]);{const I=g.index.array,o=[];for(let i=0;i<I.length;i+=3)if(max(HG[I[i]],HG[I[i+1]],HG[I[i+2]])>-6.6)o.push(I[i],I[i+1],I[i+2]);g.setIndex(o)}const q=g.toNonIndexed();")
+# mar: malha fina perto da costa, larga no horizonte; cor pela profundidade
+rep("const agua=new THREE.Mesh(","""{const X=[],Z=[];for(let x=-200;x<=200;x+=5)X.push(x);for(const v of [235,290,370,480,640,900]){X.push(v);X.unshift(-v)}for(let z=200;z<=440;z+=5)Z.push(z);Z.push(475,520,580,660,780,960);const P=[],C=[],I=[],w=X.length;for(const z of Z)for(const x of X){P.push(x,0,z);const d=z>438||abs(x)>200?6.3:AG-alt(x,z);cA.setHex(0x8fdccb).lerp(cB.setHex(0x3fa9b0),sm(.1,2.2,d)).lerp(cB.setHex(0x1f7396),sm(2.6,6.2,d));cA.lerp(cB.setHex(0x4fb3b0),sm(240,203,z)*(abs(x-rioX(z))<44?1:0));C.push(cA.r,cA.g,cA.b)}for(let j=0;j<Z.length-1;j++)for(let i=0;i<w-1;i++){const a=j*w+i;I.push(a,a+w,a+1,a+w,a+w+1,a+1)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3));g.setIndex(I);g.computeVertexNormals();const m=new THREE.MeshPhongMaterial({vertexColors:true,transparent:true,opacity:.9,shininess:80,specular:0x9a8f70,flatShading:true});m.onBeforeCompile=s=>{s.uniforms.t=aguaU.t;s.vertexShader='uniform float t;\\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position;transformed.y+=sin(position.x*.55+t*1.3)*.09+sin(position.z*.7+t*1.7)*.08+(.12+.88*smoothstep(236.,330.,position.z))*(.4*sin(position.x*.055+t*.75)+.32*sin(position.z*.075-t*.95+position.x*.03));')};const o=new THREE.Mesh(g,m);o.position.y=AG;o.receiveShadow=true;o.frustumCulled=false;scene.add(o)}
+const agua=new THREE.Mesh(""")
+rep("transformed.y+=sin(position.x*.55+t*1.3)*.09+sin(position.z*.7+t*1.7)*.08;')};\nconst","transformed.y+=sin(position.x*.55+t*1.3)*.09+sin(position.z*.7+t*1.7)*.08;')};\nconst") if False else None
+# árvores: coqueiro na costa, nada em cima da vila
+rep("||LOTE.some(l=>l.s&&hypot(x-l.s[0],z-l.s[1])<5);","||LOTE.some(l=>l.s&&hypot(x-l.s[0],z-l.s[1])<5)||hypot((x-VI.x)*.9,z-VI.z)<42||hypot(x+118,z-262)<12||z>195&&costa(x)-z<5;")
+rep("'taquara','seco'],ARV","'taquara','seco','coqueiro','coqueiro2'],ARV")
+rep("t<9000&&ARV.length<(TOQUE?430:700)","t<11000&&ARV.length<(TOQUE?500:800)");rep("const x=(G1()-.5)*384,z=(G1()-.5)*384,h=alt(x,z);if(h<.1","const x=(G1()-.5)*384,z=-192+G1()*490,h=alt(x,z);if(h<.1")
+rep("ARV.push({x,z,y:h,t:rio&&q<.55","ARV.push({x,z,y:h,t:z>186&&h<9?9+(q2>.5?1:0):rio&&q<.55")
+rep("[50,-14]])ARV.push({x,z,y:alt(x,z),t:x===41||x===-31?1:0,s:1.15,r:x});","[50,-14]])ARV.push({x,z,y:alt(x,z),t:x===41||x===-31?1:0,s:1.15,r:x});\nfor(const [x,z,s] of [[-22,196,1],[-24,221,1.1],[-37,216,.95],[-29,223.5,1.2],[12.5,196.8,.9],[13,223.5,1.15],[25,221,1],[25,204,1.1],[-3,178.5,1],[18.5,177.5,1.1],[-19,186,1],[-37,199,1.05],[-50,207,1.2],[-53,217,1],[-41,186,1.1],[23,184,1],[-58,226,1.1],[31,212,.9]])ARV.push({x,z,y:alt(x,z),t:9+(abs(floor(x))%2),s:s*1.12,r:x*7});\n{const R1=rng(31);for(let i=0,n=0;i<400&&n<17;i++){const a=R1()*6.28,d=5+R1()*17,x=ILH.x+cos(a)*d,z=ILH.z+sin(a)*d,h=alt(x,z);if(h<.35||hypot(x-ILH.x+3,z-ILH.z-2)<4.5)continue;n++;ARV.push({x,z,y:h,t:9+(n%2),s:.95+R1()*.5,r:R1()*6})}}")
+# caminhar em cima do cais e da ponte; limites do mundo
+rep("o.x=cl(o.x,-192,192);o.z=cl(o.z,-170,192)}","o.x=cl(o.x,-192,192);o.z=cl(o.z,-170,434)}")
+rep("chao=(x,z)=>naPt(x,z)?ptY(x):max(alt(x,z),AG-.75);","chao=(x,z)=>naPt(x,z)?ptY(x):deck(x,z)??max(alt(x,z),AG-.75);")
+rep("const nPt=naPt(P.x,P.z),riac","const px0=P.x,pz0=P.z,nPt=naPt(P.x,P.z)||deck(P.x,P.z)!=null,riac")
+rep("bate(P,S.mont?.75:.35)}","bate(P,S.mont?.75:.35)}if(P.z>150&&alt(P.x,P.z)<-4.4&&deck(P.x,P.z)==null&&alt(P.x,P.z)<=alt(px0,pz0)){P.x=px0;P.z=pz0;vel=0}")
+rep("const mo=","const mo=",0) if False else None
+rep("mo=!naPt(S1.x,S1.z)&&(","mo=!S.bordo&&!naPt(S1.x,S1.z)&&deck(S1.x,S1.z)==null&&(")
+rep("poT-=dt*vel;if(vel>1&&poT<0)","poT-=dt*vel;if(!S.bordo&&vel>1&&poT<0)")
+rep("SEG=[...SEG0,...SEGP];if(!S.porteira)","SEG=[...SEG0,...SEGP,...SEGV];if(!S.porteira)")
+rep("!naAr(X,Z,1)","!naAr(X,Z,1)",0) if False else None
+rep("ob=OBS.filter(o=>o.r>.9","if(z_vila(X,Z)){lim=true}else ob=OBS.filter(o=>o.r>.9") if False else None
+rep("lim=h0>19||h0<AG+.2||","lim=h0>19||h0<AG+.2||Z>176&&(hypot((X-VI.x)*.92,Z-VI.z)<33||costa(X)-Z<13)&&Z<300||Z>300&&h0<2.3||")
+# andar/embarcar no laço
+rep("else{MI.on&&!S.mont?moveA(dt):move(dt);gado(dt);","else{navega(dt);S.bordo?moveB(dt):MI.on&&!S.mont?moveA(dt):move(dt);povoP(dt);balas(dt);espumaP();gado(dt);")
+rep("eu.position.set(S.eu.x,chao(S.eu.x,S.eu.z)+y,S.eu.z);eu.rotation.set(0,S.eu.r,0);","if(S.bordo)poeB(y);else{eu.position.set(S.eu.x,chao(S.eu.x,S.eu.z)+y,S.eu.z);eu.rotation.set(0,S.eu.r,0)}")
+rep("let carT=-1e9;function acoes(){","let carT=-1e9;function acoes(){if(S.bordo)return acoesB();")
+rep("  if(m)return A.sort((a,b)=>a.d-b.d);\n","  acoesP(ad);if(P.z>205&&!m&&abs(P.x-rioX(P.z))>15&&(alt(P.x,P.z)<.1||(deck(P.x,P.z)!=null&&P.z>240)))A.push({d:2.6,t:'Pescar',s:3.4,fer:'vara',pode:true,f:()=>{if(random()<.72)ganha('peixe',1);else{flut('vara','escapou');SOM.toque()}}});\n  if(m)return A.sort((a,b)=>a.d-b.d);\n")
+rep("(abs(P.x-rioX(P.z))<15&&alt(P.x,P.z)<.5||riaD(P.x,P.z)<4.6))A.push","(P.z<200&&abs(P.x-rioX(P.z))<15&&alt(P.x,P.z)<.5||riaD(P.x,P.z)<4.6&&deck(P.x,P.z)==null))A.push")
+rep("function montar(){if(","function montar(){if(S.bordo||");rep("function assobio(){if(","function assobio(){if(S.bordo||");rep("function construir(){if(","function construir(){if(S.bordo||")
+rep("function sacar(){if(","function sacar(){if(S.bordo){if(rodando&&!painel)bordada();return}if(")
+rep("MI.L].join();if(h===gunH)return;gunH=h;","MI.L].join();if(h===gunH)return;gunH=h;if(S.bordo){$('arma').querySelector('span').innerHTML=ic('canhao');$('arma').setAttribute('aria-label','Disparar canhões');return}")
+rep("function tocou(cx,cy){if(","function tocou(cx,cy){if(S.bordo||")
+# câmera
+rep("cp=o.a?1.9*o.a.s:o.r,ry","cp=o.a?1.9*o.a.s:o.r+(o.h?.8:0),ry");rep("ry<alt(o.x,o.z)+4.6))lv=min(lv,max(4,","ry<alt(o.x,o.z)+(o.h||4.6)))lv=min(lv,max(o.h?2.6:4,")
+rep("cam.position.set(-13+sin(t)*3,8.5,17);cam.lookAt(3,2.2,-7);return","cam.position.set(31+sin(t)*4,9.5,247+cos(t)*2);cam.lookAt(-3,4.2,222);return")
+rep("if(vel>1.5&&!constr&&performance.now()-CAM.tq","if((vel>1.5||noLeme()&&NAU.v>1)&&!constr&&performance.now()-CAM.tq")
+rep("(PV.on?1.9:S.mont?1.1:.55)","(PV.on?1.9:noLeme()?.75:S.mont?1.1:.55)")
+rep("CAM.d=cl(CAM.d*pin/max(20,d),5,42)","CAM.d=cl(CAM.d*pin/max(20,d),5,S.bordo?64:42)");rep("CAM.d=cl(CAM.d*(1+e.deltaY*.0011),5,42)","CAM.d=cl(CAM.d*(1+e.deltaY*.0011),5,S.bordo?64:42)")
+rep("new THREE.PerspectiveCamera(50,1,.3,620)","new THREE.PerspectiveCamera(50,1,.3,1400)")
+rep("sun.target.position.set(P.x,alt(P.x,P.z),P.z)","sun.target.position.set(P.x,max(alt(P.x,P.z),AG),P.z)")
+rep("  for(const c of S.con)if(c.k==='lampiao')","  p.push(...LUZP);for(const c of S.con)if(c.k==='lampiao')")
+rep("const da=" ,"const da=",0) if False else None
+rep("riaD(P.x,P.z)*1.4);AMB.v","riaD(P.x,P.z)*1.4,S.bordo?4:max(3,costa(P.x)-P.z-2),abs(hypot(P.x-ILH.x,P.z-ILH.z)-26)+3);AMB.v")
+# rede de segurança: desmaio volta para o porto
+rep("Object.assign(S.eu,{x:0,z:-8});Object.assign(S.cav,{x:5,z:-5});","S.bordo=null;modoB();Object.assign(S.eu,{x:1.5,z:192});Object.assign(S.cav,{x:-3.5,z:180});",2);rep("Um vizinho te trouxe para casa e cobrou $30.","A taverna te acolheu e cobrou $30.")
+rep("cA.setHex(k===2||k===4?0xbd8551:k===3?(vn(i/3,r)>.52?0xb9ab58:0xd8a771):0xd9a773)","cA.setHex(A[2]>176?(k===2||k===4?0xc8955c:0xd4a56c):k===2||k===4?0xbd8551:k===3?(vn(i/3,r)>.52?0xb9ab58:0xd8a771):0xd9a773)")
+rep("RIA.forEach((_,q)=>{const p=RS.filter","{const y=(197+HALF)/2;g.drawImage(q,0,y,n,n2-y,0,y*2*ME,c.width,(n2-y)*2*ME)}RIA.forEach((_,q)=>{const p=RS.filter")
+rep("'Serviço feito!'","'Feito!'")
+# objetivos
+i=s.index("const META=[[()=>'Monte no cavalo'");j=s.index("const ICA=[");s=s[:i]+"""const META=[[()=>'Vá até o cais',()=>S.fez.bordo||deck(S.eu.x,S.eu.z)===CAIS.y,()=>[6,226]],
+ [()=>'Suba a bordo do navio',()=>S.fez.bordo,()=>S.bordo?null:[S.nav.x,S.nav.z]],
+ [()=>'Suba a escada da popa e pegue o timão',()=>S.fez.leme,()=>nvM(0,-8)],
+ [()=>'Navegue até a ilha',()=>S.fez.bau||hypot(S.nav.x-ILH.x,S.nav.z-ILH.z)<46,()=>[ILH.x,ILH.z]],
+ [()=>'Desça na praia e ache o baú',()=>S.fez.bau,()=>BAU],
+ [()=>'Volte com o navio para o porto',()=>S.nav.z<285&&hypot(S.nav.x-6,S.nav.z-268)<24,()=>[6,268]]];
+"""+s[j:]
+rep("'O rancho é seu. Daqui para a frente, a lida é livre.'","'Você já é do mar. Agora o rumo é seu.'")
+rep("const ICA=[","const ICA=[[/rmeiro/,'golpe'],[/navio|bordo|terra$|praia|porto/,'ancora'],[/cais/,'ancora'],[/timão/,'leme'],[/ilha/,'leme'],[/canhão/,'canhao'],[/baú/,'saco'],[/Prosear/,'pessoa'],[/taverna/,'panela'],")
+rep("const ic=k=>","""Object.assign(IC,{golpe:(()=>{let d='';for(const s of [-1,1]){const p=(x,y)=>{const a=s*Math.PI/4,c=Math.cos(a),n=Math.sin(a);return (256+x*c-y*n).toFixed(1)+' '+(256+x*n+y*c).toFixed(1)},g=l=>'M'+l.map(q=>p(...q)).join('L')+'z';d+=g([[-20,96],[-20,-196],[0,-244],[20,-196],[20,96]])+g([[-66,100],[66,100],[66,128],[-66,128]])+g([[-15,132],[15,132],[15,206],[-15,206]])+g([[-27,206],[27,206],[27,238],[-27,238]])}return d})(),ancora:'M256 28a58 58 0 0 0-26 109.900V170h-74v50h74v202c-60-12-106-52-122-104l38 12-64-108-46 116 36-8c22 94 104 150 184 158 80-8 162-64 184-158l36 8-46-116-64 108 38-12c-16 52-62 92-122 104V220h74v-50h-74v-32.100A58 58 0 0 0 256 28zm0 36a22 22 0 1 1 0 44 22 22 0 0 1 0-44z',leme:(()=>{let d='M256 78a178 178 0 1 0 0 356 178 178 0 0 0 0-356zM256 122a134 134 0 1 1 0 268 134 134 0 0 1 0-268z';for(let i=0;i<8;i++){const a=i*Math.PI/4,c=Math.cos(a),s=Math.sin(a),p=(r,w)=>(256+c*r-s*w).toFixed(1)+' '+(256+s*r+c*w).toFixed(1);d+='M'+p(20,13)+'L'+p(20,-13)+'L'+p(205,-13)+'L'+p(212,-20)+'L'+p(248,-16)+'L'+p(248,16)+'L'+p(212,20)+'L'+p(205,13)+'z'}return d+'M256 212a44 44 0 1 0 0 88 44 44 0 0 0 0-88z'})(),canhao:'M40 214l250-96 30-26 22 10 10 28 96-36 26 66-96 38 6 26-20 20-34 0-84 32a92 92 0 1 1-150 34l-32 12-20-10-18-46 10-22zM182 268a66 66 0 1 0 0 132 66 66 0 0 0 0-132zm0 40a26 26 0 1 1 0 52 26 26 0 0 1 0-52zM300 380h150v44H300z'});
+const ic=k=>""")
+# armas brancas
+rep("const ARMA={revolver:","const BRANCA={faca:{n:'Faca de pesca',$:12,dano:22,cad:.42,alc:1.65,emp:.1,corte:1,fura:1},porrete:{n:'Porrete',$:10,dano:26,cad:.62,alc:1.9,emp:.22},cutelo:{n:'Cutelo',$:22,dano:32,cad:.58,alc:1.75,emp:.2,corte:1},machadob:{n:'Machado de abordagem',$:38,dano:52,cad:.92,alc:2.05,emp:.25,corte:1,duas:1},marreta:{n:'Marreta de tanoeiro',$:42,dano:66,cad:1.15,alc:2.1,emp:.6,duas:1},alfanje:{n:'Alfanje',$:55,dano:40,cad:.6,alc:2,emp:.25,corte:1},sabre:{n:'Sabre',$:70,dano:38,cad:.5,alc:2.1,emp:.2,corte:1,fura:1},espada:{n:'Espada âncora',$:90,dano:46,cad:.56,alc:2.15,emp:.25,corte:1,fura:1}};for(const k in BRANCA)Object.assign(BRANCA[k],{br:1,cap:1,rec:1,co:0,esp:0,ch:1,cano:.5,mun:'bala'});\nconst ARMA={revolver:")
+rep("zoom:.8,lun:1}},MUN=","zoom:.8,lun:1},...BRANCA},MUN=")
+rep("empunha(EU,AW[k],k,MI.p,S.mont?","if(A.br)golpeia(dt,A,k);else empunha(EU,AW[k],k,MI.p,S.mont?")
+rep("function atira(){const A=Arm(),k=S.arm.sel;if(","function atira(){const A=Arm(),k=S.arm.sel;if(A.br){golpe();return}if(")
+rep("function recarrega(){const A=Arm(),k=S.arm.sel;if(","function recarrega(){const A=Arm(),k=S.arm.sel;if(A.br||")
+rep("S.arm.sel=a;MI.rec=0;","S.arm.sel=a;MI.rec=0;MI.gs=0;")
+rep("--v',MI.rec>0?","--v',A.br?(MI.gs>0?MI.gs*100:100):MI.rec>0?")
+rep("$('arma').querySelector('span').innerHTML=ic(MI.L?'fechar':MI.on?'coldre':k)","document.body.classList.toggle('branca',!!A.br);$('arma').querySelector('span').innerHTML=MI.L?ic('fechar'):MI.on?ic('coldre'):icW(k)")
+rep("innerHTML=ic(A.lun&&!MI.L?'luneta':'mirar');$('tiro').querySelector('em').textContent=S.arm.p[k]+' / '+S.inv[A.mun];$('troca').querySelector('span').innerHTML=ic(k)}","innerHTML=ic(A.br?'golpe':A.lun&&!MI.L?'luneta':'mirar');$('tiro').querySelector('em').textContent=A.br?'':S.arm.p[k]+' / '+S.inv[A.mun];$('troca').querySelector('span').innerHTML=icW(k)}")
+rep("for(const k in ARMA){if(!S.arm.tem.includes(k))S.arm.tem.push(k);","for(const k in ARMA){if(ARMA[k].br)continue;if(!S.arm.tem.includes(k))S.arm.tem.push(k);")
+rep("S.arm.tem.length<4||S.inv.bala<40","S.arm.tem.filter(k=>!BRANCA[k]).length<4||S.inv.bala<40")
+rep("mapa:'Mapa do vale'}[painel]","mapa:'Mapa',armeiro:'Armeiro'}[painel]")
+rep("  if(painel==='viv'){","  if(painel==='armeiro')h+=painelW();\n  if(painel==='viv'){")
+rep("  if(D.mu){","  if(D.w)compraW(D.w);if(D.mu){")
+rep("THUMB[k]=cv2.toDataURL();s.remove(g)}","THUMB[k]=cv2.toDataURL();s.remove(g)}for(const k in BRANCA){const g=new THREE.Group(),m=mod(k,g);m.rotation.set(0,PI/2,0);g.rotation.z=-.75;s.add(g);const b=new THREE.Box3().setFromObject(g),e=b.getCenter(new V3()),z=b.getSize(new V3()).length();c.position.copy(e).add(new V3(.1,.12,1).normalize().multiplyScalar(z*1.28));c.lookAt(e);R.render(s,c);g2.clearRect(0,0,112,112);g2.drawImage(R.domElement,0,0);THUMB['w_'+k]=cv2.toDataURL();s.remove(g)}gunH='';")
+rep("body.leme #arma{","body.branca #carga,body.branca #mira{display:none!important}#troca img.ic,#arma img.ic{width:74%;height:74%}.t img.ic{width:58px;height:58px;margin:0}\nbody.leme #arma{") if False else None
+# mapa com o mar
+rep("c.width=c.height=HALF*2*ME;","c.width=HALF*2*ME;c.height=(HALF+ZS)*ME;");rep("q.width=q.height=n;const g2=q.getContext('2d'),I=g2.createImageData(n,n)","const n2=(HALF+ZS)/2;q.width=n;q.height=n2;const g2=q.getContext('2d'),I=g2.createImageData(n,n2)");rep("for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=i*2-HALF,z=j*2-HALF,t=fbm(x/26,z/26)","for(let j=0;j<n2;j++)for(let i=0;i<n;i++){const x=i*2-HALF,z=j*2-HALF,t=fbm(x/26,z/26)")
+rep("I.data[k+3]=255}g2.putImageData","I.data[k+3]=255;if(z>196&&h<1.4){const u=h<AG?sm(AG,-6,h):-1,q=u<0?[224,196,140]:[lerp(70,31,u),lerp(150,98,u),lerp(158,122,u)];for(let m=0;m<3;m++)I.data[k+m]=q[m]+e*.5}}g2.putImageData")
+rep("g.drawImage(q,0,0,c.width,c.width)","g.drawImage(q,0,0,c.width,c.height)");rep("for(let z=-HALF;z<=HALF;z+=4)rio.push([rioX(z),z]);","for(let z=-HALF;z<=208;z+=4)rio.push([rioX(z),z]);")
+rep("for(const e of EST)lin(e,4.6,'#4a2c14');","for(const e of EST)lin(e,4.6,'#4a2c14');for(const R of CAIS.R){g.fillStyle='#3a2412';g.fillRect(X(R[0])-3,X(R[2])-3,(R[1]-R[0])*ME+6,(R[3]-R[2])*ME+6);g.fillStyle='#a8713c';g.fillRect(X(R[0]),X(R[2]),(R[1]-R[0])*ME,(R[3]-R[2])*ME)}{const T={taverna:['#c8402f',9,7],ferraria:['#565462',7,6],estaleiro:['#6f95bf',11,8],trapiche:['#b98142',10,7],casat:['#4c958c',6,5.500],casap:['#b98142',6,5],palafita:['#d8b05c',6,6],armeiro:['#7a8f4e',7,6],farol:['#f3ead6',5,5]};for(const p of PJ){const t=T[p.k];if(!t)continue;g.save();g.translate(X(p.x),X(p.z));g.rotate(-p.r);const w=t[1]*ME,h=t[2]*ME;g.fillStyle='#2b170c';g.fillRect(-w/2-2,-h/2-2,w+4,h+4);g.fillStyle=t[0];g.fillRect(-w/2,-h/2,w,h);g.fillStyle='#0003';g.fillRect(-w/2,0,w,h/2);g.restore()}}")
+rep("oz=cl(oz,-HALF+H/2/e,HALF-H/2/e)","oz=cl(oz,-HALF+H/2/e,ZS-H/2/e)")
+rep("const LUG=()=>[","const LUG=()=>[{x:VI.x,z:VI.z,i:'loja',n:'Porto'},{x:TAV.position.x,z:TAV.position.z,i:'panela',n:'Taverna'},{x:12.6,z:182,i:'golpe',n:'Armeiro'},{x:-118,z:262,i:'lampiao',n:'Farol'},{x:ILH.x,z:ILH.z,i:'saco',n:'Ilha do baú'},{x:S.nav.x,z:S.nav.z,i:'ancora',n:'Seu navio',cla:1},")
+# estilos do timão
+rep("</style>\n<div id=\"pn\"","body.bordo #cav,body.bordo #bconstr{display:none!important}body.bordo #arma{right:102px;bottom:18px;width:60px;height:60px}body.branca #carga,body.branca #mira{display:none!important}#troca img.ic,#arma img.ic{width:76%;height:76%}.t img.ic{width:60px;height:60px;margin:0}body.leme #arma{right:116px;bottom:18px;width:76px;height:76px}\n</style>\n<div id=\"pn\"")
+# código do porto
+c=open(P+'porto.js').read()+open(P+'arsenal.js').read()
+i=s.index("// ===================== CÉU, CÂMERA E PAINEL DE CIMA");s=s[:i]+c+"\n"+s[i:]
+rep("miniaturas();refazGado();","if(S.bordo)CAM.d=S.bordo.l?34:14;miniaturas();refazGado();")
+rep("document.body.classList.add('on');","document.body.classList.add('on');modoB();")
+rep("if(location.hash==='#debug')window.__g={","if(location.hash==='#debug')window.__g={get MI(){return MI},AL,golpeia,sacar,troca,NAU,ARMR,BRANCA,compraW,golpe,pertoW,CINT,AW,mkBandido,BN,nvM,nvL,preN,saida,embarca,desce,timaoOn,timaoOff,bordada,dispara,TI,BRL,GP2,deck,alt,costa,ILH,CAIS,VI,BAU,nv,PJ,hN,TAV,FER,TRA,EST_,verMeta,")
+
+# ===== arsenal: roleta, limite, desgaste, munição velha, ímã calibrado =====
+rep("arm:{tem:['revolver'],sel:'revolver',p:{revolver:6,espingarda:2,carabina:7}}","ima:1,arm:{tem:['revolver'],moc:[],bau:[],d:{},q:{bala:.8,cartucho:.8},pq:{},sel:'revolver',p:{revolver:6,espingarda:2,carabina:7}}")
+rep("band.visible=S.arm.tem.length>1;","band.visible=S.arm.tem.some(k=>LONGA[k]);vesteW(k);")
+i=s.index("if(k!=='revolver')ultL=k;");j=s.index("for(const w in AW)AW[w].visible=MI.on&&w===k;");s=s[:i]+s[j:]
+rep("let ultL='carabina';","")
+rep("ganha=(k,n)=>{S.inv[k]+=n;","ganha=(k,n)=>{if(MUNV[k])entraM(k,n,.55);S.inv[k]+=n;");rep("const NOME={","const MUNV={bala:1,cartucho:1},NOME={")
+rep("setTimeout(()=>{S.inv.bala+=n.chefe?8:3;if(n.chefe)S.inv.cartucho+=4;","setTimeout(()=>{entraM('bala',n.chefe?8:3,.5);S.inv.bala+=n.chefe?8:3;if(n.chefe){entraM('cartucho',4,.5);S.inv.cartucho+=4}")
+rep("if(S.din>=p){S.din-=p;S.inv[k]+=n;SOM.ok()}}if(D.t","if(S.din>=p){S.din-=p;entraM(k,n,1);S.inv[k]+=n;SOM.ok()}}if(D.cw)consertaW(D.cw);if(D.pw)retiraW(D.pw);if(D.t")
+rep("if(!S.arm.tem.includes(k))S.arm.tem.push(k);S.arm.p[k]=ARMA[k].cap}S.inv.bala=max(S.inv.bala,60);S.inv.cartucho=max(S.inv.cartucho,24);","poeW(k);S.arm.p[k]=ARMA[k].cap}entraM('bala',60-S.inv.bala,.9);entraM('cartucho',24-S.inv.cartucho,.9);S.inv.bala=max(S.inv.bala,60);S.inv.cartucho=max(S.inv.cartucho,24);")
+rep("S.arm.tem.filter(k=>!BRANCA[k]).length<4||","meusW().filter(k=>!BRANCA[k]).length<4||")
+rep("function amanhece(){","function amanhece(){envelheceW();")
+rep("if(!S.arm.p[k]){recarrega();return}S.arm.p[k]--;MI.cd=A.cad;const o=","if(!S.arm.p[k]){recarrega();return}if(falhouW(k))return;const QF=tiroW(k);S.arm.p[k]--;MI.cd=A.cad;const o=")
+rep("const e=A.esp*(1+MI.bl*2.4)+MI.sem,","const e=A.esp*(1+MI.bl*2.4)+MI.sem+QF.esp,")
+rep("let q=raioT(o,d,A.alc,min0);","let q=raioT(o,d,QF.alc,min0);");rep("const q2=raioT(o,vD,A.alc,min0);","const q2=raioT(o,vD,QF.alc,min0);")
+rep("MI.alvo&&!(q.h&&(q.h.n||q.h.a))&&MI.ang<.045","MI.alvo&&!(q.h&&(q.h.n||q.h.a))&&MI.ang<imaS().cor")
+rep("const f=A.ch>1?cl(1.25-q.t/A.alc,.25,1):1;fere(h.n,","const f=quedaW(A,q.t,QF.alc)*QF.d;fere(h.n,")
+rep("setTimeout(()=>som(cab?1500:1050,.05,'square',.05),30)}gunHud()}","setTimeout(()=>som(cab?1500:1050,.05,'square',.05),30)}desgasta(k);gunHud()}")
+rep("MI.sem=vel*(S.mont?.0016:.0035)","MI.sem=S.mont?.014+abs(vel)*.0032:vel*.0035")
+rep("const n=min(A.cap-S.arm.p[k],S.inv[A.mun]);S.arm.p[k]+=n;","const n=min(A.cap-S.arm.p[k],S.inv[A.mun]);carregaM(k,n);S.arm.p[k]+=n;")
+rep("let b=null,m=.13;const ver=","const TW=tiroW(k);let b=null,m=.13;const ver=");rep("if(l>A.alc)return;const a=Math.acos","if(l>TW.alc)return;const a=Math.acos")
+i=s.index("  if(b&&TOQUE&&!MI.L&&(MI.mx>0");j=s.index("  if(A.lun)gatilho(dt);");s=s[:i]+"  imaW(dt,b,m,o);\n"+s[j:]
+rep("  if(A.lun)gatilho(dt);","  if(A.lun&&!S.mont)gatilho(dt);")
+rep("+A.esp*190).toFixed(1)","+A.esp*190+TW.esp*900).toFixed(1)");rep("const h=raioT(o,vD,A.alc,3).h;","const h=raioT(o,vD,TW.alc,3).h;")
+rep("(MI.alvo&&TOQUE?.55:1)","(MI.alvo&&TOQUE&&MI.ang<imaS().cone?imaS().len:1)");rep("MI.mx=.25;CAM.tq=","MI.mx=.25;MI.gx=(MI.gx||0)*.6-dx*.4;CAM.tq=")
+rep("if(D<45&&a<.9&&D*(1+a)<m)","if(S.ima!==0&&D<30&&a<.5&&D*(1+a)<m)")
+rep("if(MI.on){guarda();return}MI.on=true;","if(MI.on){guarda();return}if(condW(S.arm.sel)<=0){abreR();return}MI.on=true;")
+rep("if(MI.on&&k==='KeyR')recarrega();if(/^Digit[1-4]$/.test(k))troca(+k[5]-1);","if(MI.on&&k==='KeyR')recarrega();")
+rep("$('arma').onclick=()=>MI.L?fechaL():sacar();","");rep("$('troca').onclick=()=>troca();","")
+rep("S.inv[A.mun],S.arm.tem.length,MI.L].join()","S.inv[A.mun],S.arm.tem.length,MI.L,S.mont,condW(k)|0,qualP(k)*20|0].join()")
+rep("ic(A.br?'golpe':A.lun&&!MI.L?'luneta':'mirar')","ic(A.br?'golpe':A.lun&&!MI.L&&!S.mont?'luneta':'mirar')")
+rep("$('troca').querySelector('span').innerHTML=icW(k)}","$('tiro').querySelector('em').style.color=qualP(k)>.75?'':qualP(k)>.5?'#ffbf4a':'#ff8d66';$('troca').querySelector('span').innerHTML=icW(k);$('troca').style.setProperty('--v',condW(k));$('troca').style.setProperty('--c',corW(condW(k)))}")
+rep("(Object.entries(BRANCA)" ,"",0) if False else None
+rep("for(const k in BRANCA){const g=new THREE.Group(),m=mod(k,g);m.rotation","for(const k in ARMA){const g=new THREE.Group(),m=mod(k,g);m.rotation")
+rep("if(BP&&BP.cam&&!painel)dt*=BP.ts;","if(BP&&BP.cam&&!painel)dt*=BP.ts;if(RO.on){if(painel||!rodando||S.bordo)fechaR();else dt*=.12}")
+# luneta: a bala velha sai mais devagar, cai antes e bate mais fraco
+rep("pB.copy(d).multiplyScalar(VB);","const VQ=VBq();pB.copy(d).multiplyScalar(VQ);");rep("T+=q.t/VB;","T+=q.t/VQ;");rep("d1.clone().multiplyScalar(VB)","d1.clone().multiplyScalar(VBq())")
+rep("const k=Math.round(MI.z*2);if(MI.mk!==k)","const VQ=VBq(),k=Math.round(MI.z*2)+'|'+Math.round(VQ);if(MI.mk!==k)");rep("GB*(D/VB)**2","GB*(D/VQ)**2")
+rep("!S.arm.p.precisao)return;S.arm.p.precisao--;","!S.arm.p.precisao)return;if(falhouW('precisao'))return;const QF=tiroW('precisao').d;S.arm.p.precisao--;")
+rep("ts:1,cam:false,q};","ts:1,cam:false,q,d:QF};");rep("mata=n.vida<=A.dano*","mata=n.vida<=A.dano*QF*");rep("fere(h.n,ARMA.precisao.dano*","fere(h.n,ARMA.precisao.dano*BP.d*")
+rep("if(MI.L)eu.visible=false;camOk=false}BP=null}","if(MI.L)eu.visible=false;camOk=false}if(BP){BP=null;desgasta('precisao')}}")
+# golpes também gastam a arma
+rep("function acertaW(A){const L=","function acertaW(A){const kW=S.arm.sel,dn=Math.round(A.dano*tiroW(kW).d),L=");rep("if(!L.length)return;const x=sin(CAM.yaw)","if(!L.length)return;desgasta(kW);const x=sin(CAM.yaw)")
+rep("flut('golpe',A.dano)","flut('golpe',dn)");rep("else{fere(t,A.dano,vD","else{fere(t,dn,vD")
+rep("body.leme #arma{right:116px;","""#roda{inset:0;z-index:7;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#1a0a0333,#1a0a03b8);display:grid;place-items:center;animation:clareia .12s}#roda[hidden]{display:none!important}
+#rsv{height:calc(var(--h)*.97);width:calc(var(--h)*.97);filter:drop-shadow(0 8px 14px #1a0a03b3);animation:lab2 .16s ease-out}@keyframes lab2{from{transform:scale(.8);opacity:0}}
+#rsv .ff{fill:url(#rc)}#rsv .fa:nth-of-type(n+6) .ff{fill:url(#rm)}#rsv .vz .ff{fill:#1f0e06;fill-opacity:.75}#rsv .sel .ff,#rsv .em .ff{fill:url(#rs)!important}#rsv.tem .sel:not(.em) .ff{fill:url(#rc)!important}#rcen small{font:700 12px/1.1 Barlow,sans-serif;color:#ff9a78;max-width:84px}#rsv .em image{transform:scale(1.12);transform-box:fill-box;transform-origin:center}#rsv .qb image{filter:grayscale(1) brightness(.55)}#rsv image{filter:drop-shadow(0 2px 2px #1a0a0399)}
+#rsv text{font-family:Barlow,sans-serif;font-weight:800;pointer-events:none}.rt{font-size:15px;fill:#ffe3a3;letter-spacing:1.5px}.rn{font-size:15px;text-anchor:middle;paint-order:stroke;stroke:#1a0a03;stroke-width:3.5px;stroke-linejoin:round}
+#rcen{position:absolute;width:calc(var(--h)*.345);height:calc(var(--h)*.345);border-radius:50%;padding:0;min-height:0;border:0;background:var(--base) center/104% 104%;color:var(--cr);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 0 26px 8px #1a0a0399}#rcen strong{font:800 14px/1.05 Barlow,sans-serif;max-width:88px;text-shadow:var(--som)}#rcen .br u{width:46px;box-shadow:inset 0 0 0 1px #fbeac680}#rcen .br .ic{fill:var(--cr)}#rcen em{display:grid}#rcen em .ic{width:24px;height:24px;margin:2px 0 0}
+#rima{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:16px;min-height:48px;padding:6px 14px 6px 10px;display:flex;align-items:center;gap:8px;border:0;border-image:var(--ce) 46 fill/14px round;border-style:solid;border-width:0;background:none;color:var(--cr);text-align:left;font:700 13px/1.15 Barlow,sans-serif;text-shadow:var(--som)}#rima b{display:block;color:#ffc83d;font-size:16px}#rima .ic{width:26px;height:26px;margin:0}
+#troca::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--c,#8fbf4a) calc(var(--v,100)*1%),#1a0a0399 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
+body.leme #arma{right:116px;""")
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},ve,raioT,get vel(){return vel},RO,abreR,fechaR,pegaW,casasW,condW,qualP,tiroW,quedaW,entraM,envelheceW,desgasta,poeW,arrumaW,consertaW,retiraW,meusW,IMAS,COSW,atira,")
+open(R_+'index.html','w').write(s);print('ok',len(s))
+m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

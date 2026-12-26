@@ -1,0 +1,58 @@
+# Maré Brava: leia antes de mexer
+
+Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e tem PC. É pessoal, não será vendido.
+
+## Como falar com o dono
+- Português do Brasil, resposta curta, sem termo técnico, no máximo uma pergunta no fim.
+- Dizer "criei/atualizei o artifact", nunca "publiquei". Não repetir link já dado.
+- Só dizer que funciona depois de testar. O que só o iPhone mostra (fluidez, sensação), avisar que falta testar.
+
+## Decisões do dono
+- 3D low poly bonito, câmera atrás do personagem. Pixel art foi testada e recusada.
+- Tela com poucos botões grandes, pouco texto, visual de madeira e couro.
+- O controle da esquerda é o "guia do personagem": no centro para, mais longe anda mais rápido, com o círculo de limite.
+- Roda no navegador, sem instalar. Unity fica para decidir na etapa online.
+- O jogo precisa continuar leve no celular e sem funções confusas.
+- Mapa futuro: uma ilha grande, da praia e porto até mangue, mata, campo (rancho), serra com vila e montanha com neve, mais ilhas pequenas.
+- Imagens de referência de outros artistas servem de clima. Navio e armas têm desenho próprio, não cópia.
+- Barrel Horse Game (haras) e Lida (fazenda, origem deste jogo) são projetos separados: não mexer.
+- Ainda sem resposta: se o mar é o principal e o campo vira trabalho em terra.
+
+## Onde está o quê
+- Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html` e `arte.json`).
+- Lista do que fazer: https://claude.ai/artifact/PzYVc9Xpy8hMCPLXFjJPDg (única lista; marcar lá o que terminar e passar para "Já pronto").
+
+## Como o jogo é montado
+`index.html` é GERADO. Não editar à mão.
+1. `fonte/base.html`: o Lida v14, intocado.
+2. `fonte/gera.py`: trocas exatas sobre a base (`rep(antigo, novo, vezes)` para com erro se a contagem não bater) e junta os dois arquivos abaixo.
+3. `fonte/porto.js`: cidade, cais, mar, navio, canhões, golpes de arma branca.
+4. `fonte/arsenal.js`: roleta, limite de armas, desgaste, idade da munição, ajuda da mira, balcão do armeiro.
+5. `fonte/arte/porto.py`: modelos do porto, do navio e das armas (Blender via `bpy`). Lê `fonte/arte_base.json` e grava `arte.json`.
+
+Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
+`fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
+
+## Nomes que mais aparecem no código
+- `S`: tudo que é salvo (chave `mare_v1`). `S.eu`, `S.cav`, `S.nav` posições; `S.bordo` quando está no navio; `S.inv` inventário.
+- `S.arm`: `tem` (corpo), `moc` (mochila), `bau` (guardadas no armeiro), `sel` (atual), `p` (balas na arma), `d` (estado 0 a 100), `q` e `pq` (idade da munição, 1 = nova).
+- `MI`: mira e luta. `NAU`: física do navio. `ARMA`/`BRANCA`: tabela das armas. `alt(x,z)`: altura do chão. `mod(nome,pai)`: põe um modelo.
+- Mundo: terra de -200 a 200, mar ao sul até z=440.
+- `#debug` no fim do endereço libera `window.__g`; `window.__para=true` e `__g.quadro(dt)` avançam o jogo à mão.
+
+## Números combinados
+- Armas: 2 grandes nas costas, 3 pequenas na cintura, 3 na mochila.
+- Munição comprada é nova, a de bandido é velha, e envelhece por dia. Velha: alcance, força e precisão menores, e às vezes falha.
+- Ajuda da mira: leve de fábrica, só perto do alvo, nunca contra o dedo. Ajuste na roleta.
+- A cavalo a precisão piora com a velocidade. A sniper atira montada, sem a luneta.
+
+## Testes
+Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor na raiz: `python3 -m http.server 8771`.
+- `testes/tudo.py`: 108 conferências, tem que dar 108 de 108.
+- `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
+- `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio.
+- `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
+O robô acha alvo com mira perfeita, então não prova sensação de jogo.
+
+## Próximo da fila
+Testes do dono no iPhone, depois personagens novos (homem e mulher, técnica de `modelos/garimpeiro`, com roupa de pirata e a criação de personagem mantida). Laço e pistola ainda não existem; a roleta já aceita.
