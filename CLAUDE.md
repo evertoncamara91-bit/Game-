@@ -55,6 +55,7 @@ Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W i
 
 ## Frota pedida pelo dono (uma por vez, nesta ordem)
 Desenho completo (frota, painel no mar, avaria, balas, postos, estaleiro, ordem e decisões): https://claude.ai/artifact/7eYuki2u9Xh82edsYD55h2. É proposta: NÃO programar nem modelar antes de o dono aprovar. Ler as marcações e comentários dele lá antes de começar.
+Regra do dono (26/12/2026): trancar a embarcação é função do capitão ou de quem ele autorizar; se ficou aberta, o assalto é consequência, com o dono no jogo ou fora. Nunca guardar sozinha na docagem. NENHUM texto do jogo (aviso, dica, fala, loja) pode contar ou lembrar disso.
 1. Botinho: só ele, bem pequeno, pouca carga. É com ele que se começa.
 2. Barco de um mastro e uma vela: ele mais dois, um pouco mais de carga.
 3. Caravela.
