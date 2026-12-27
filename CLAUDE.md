@@ -37,6 +37,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 6. `fonte/frota.js`: embarcações do jogador (`S.fr`), porão, avaria, água, reparo, balas, estaleiro, licenças.
 7. `fonte/inimigo.js`: navio inimigo, dano por bala, rendição dos dois lados.
    Ruído procedural (fim do `gera.py`, 27/12/2026): `relevo`/`crista`/`torce` (serra e campo), `LIVRE` zera o relevo em lotes, estradas, riachos e lugares fixos (lugar fixo novo entra em `FIX`; lote novo entra em `RET`), `BORDA` (ilha), grão do chão em `MATC`, ondas em `_o` (a mesma fórmula vai para o navio e para o desenho: mudar só ali), vento em rajadas e ondas quebrando em `ambiente`, tiro variado em `estouro`.
+   Imagem (27/12/2026), a pedido do dono: `fonte/superficie.js` (entra logo depois de `MAT`/`MAT2`: mapa de normais e rugosidade em `rica(material,{e,a,b,l})`, água em `ricaAgua`, névoa que espalha a luz do sol, sombra suave) e `fonte/imagem.js` (entra antes do `laco`: céu HDR gerado, reflexo planar, oclusão, raios de sol, desfoque de movimento, cor, facho do farol, poeira, gotas da proa). Quem desenha o quadro é `pinta(dt)`. Níveis em `GF.n`: 0 leve (desenho direto, sem acabamento), 1 bonito (começo no celular), 2 máximo (começo no PC). No automático `caiG` desce de nível abaixo de 33 quadros por segundo, antes dos cortes antigos do `qN`. Botão "Imagem" na tela de abertura. Material novo que precise do acabamento: passar por `rica`. O céu HDR é gerado pelo jogo, não é foto.
 8. `fonte/arte/porto.py`: modelos do porto, do navio e das armas (Blender via `bpy`). Lê `fonte/arte_base.json` e grava `arte.json`.
 
 Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
@@ -79,6 +80,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
 - `testes/frota.py`: 41 conferências da frota, do estaleiro e do navio inimigo. `testes/macaco.py 1 mar`: toques ao acaso no mar.
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
+- `testes/imagem.py`: 19 conferências dos níveis da imagem.
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 

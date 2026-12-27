@@ -252,5 +252,17 @@ rep("let RUI=null;function estouro","let RUI=null,RUV=[];function estouro")
 rep("for(let i=0;i<q.length;i++)q[i]=random()*2-1}const n=AC.currentTime,f=(tp,fr,vol,d)=>{const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=RUI;b.type=tp;b.frequency.setValueAtTime(fr,n);b.frequency.exponentialRampToValueAtTime(fr*.25,n+d);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);s.connect(b).connect(g).connect(AC.destination);s.start(n,random()*.1,d+.02)};f('lowpass',3800*gr,v,l);f('lowpass',420*gr,v*.9,l*1.8);",
 """for(let i=0;i<q.length;i++)q[i]=random()*2-1;for(let k=0;k<3;k++){const b=AC.createBuffer(1,RUI.length,AC.sampleRate),w=b.getChannelData(0);let e=1,p=1;for(let i=0;i<w.length;i++){if(i%(90+k*47)===0)p=.45+random()*.55;e+=(p-e)*.02;w[i]=(random()*2-1)*e}RUV.push(b)}}const pt_=.91+random()*.18,B_=RUV[floor(random()*3)],f=(tp,fr,vol,d,at=0)=>{const n=AC.currentTime+at,s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=B_;s.loop=true;s.playbackRate.value=pt_;b.type=tp;b.frequency.setValueAtTime(fr*pt_,n);b.frequency.exponentialRampToValueAtTime(fr*.25,n+d);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);s.connect(b).connect(g).connect(AC.destination);s.start(n,random()*.3);s.stop(n+d+.02)};f('lowpass',3800*gr,v*1.25,l);f('lowpass',420*gr,v*1.15,l*1.8);if(v>.12)f('lowpass',650*gr,v*.2,l*2.6,.19+random()*.16);""")
 rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},LIVRE,relevo,alt1,costa,estouro,get AMB(){return AMB},ambiente,setAC:a=>{AC=a;AMB=null;RUI=null;RUV=[]},")
+# ===== imagem: superfícies (cedo, junto dos materiais) e acabamento (no fim, antes do laço) =====
+_m="MAT2=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide});"
+rep(_m,_m+"\n"+open(P+'superficie.js').read())
+rep("const m=new THREE.Mesh(q,MATC);","rica(MATC,{e:.11,a:.15,b:.16,chao:1});const m=new THREE.Mesh(q,MATC);")
+rep("const o=new THREE.Mesh(g,m);o.position.y=AG;","ricaAgua(m);m.userData.agua=1;const o=new THREE.Mesh(g,m);o.position.y=AG;")
+rep("smoothstep(120.,216.,position.z);')};\n{const X=[]","smoothstep(120.,216.,position.z);')};ricaAgua(matA);\n{const X=[]")
+rep("MATG=vento({side:THREE.DoubleSide},.32,false,true);","MATG=vento({side:THREE.DoubleSide},.32,false,true);rica(MATV,{e:.5,a:.05,b:.05,l:.3});rica(MATF,{e:.5,a:.02,b:.04,l:.4});rica(MATP,{e:.5,a:.02,b:.05,l:.35});rica(MATG,{e:.5,a:.02,b:.02,l:.2,sn:1});")
+rep("let qF=0,qT=0,qN=0;function laco",open(P+'imagem.js').read()+"let qF=0,qT=0,qN=0;function laco")
+rep("if(qF/qT<33){qN++;","if(qF/qT<33&&(CRI||!caiG())){qN++;")
+rep("{quadro(dt);CRI?R.render(criaC,camR):R.render(DEN?casa:scene,cam)}","{quadro(dt);pinta(dt)}")
+rep("#ini button:active{","#ini #img_{position:absolute;right:max(20px,env(safe-area-inset-right));top:16px;min-height:44px;padding:4px 26px;font-size:15px}\n#ini button:active{")
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},pinta,GF,nivelG,caiG,RFX,alt,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
