@@ -28,10 +28,11 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 ## Como o jogo é montado
 `index.html` é GERADO. Não editar à mão.
 1. `fonte/base.html`: o Lida v14, intocado.
-2. `fonte/gera.py`: trocas exatas sobre a base (`rep(antigo, novo, vezes)` para com erro se a contagem não bater) e junta os dois arquivos abaixo.
+2. `fonte/gera.py`: trocas exatas sobre a base (`rep(antigo, novo, vezes)` para com erro se a contagem não bater) e junta os três arquivos .js abaixo.
 3. `fonte/porto.js`: cidade, cais, mar, navio, canhões, golpes de arma branca.
 4. `fonte/arsenal.js`: roleta, limite de armas, desgaste, idade da munição, ajuda da mira, balcão do armeiro.
-5. `fonte/arte/porto.py`: modelos do porto, do navio e das armas (Blender via `bpy`). Lê `fonte/arte_base.json` e grava `arte.json`.
+5. `fonte/mar.js`: velas, vento, maré, ondas, correnteza, riscos na água e no ar, setas do vento no guia.
+6. `fonte/arte/porto.py`: modelos do porto, do navio e das armas (Blender via `bpy`). Lê `fonte/arte_base.json` e grava `arte.json`.
 
 Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
@@ -49,13 +50,26 @@ Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W i
 - Ajuda da mira: leve de fábrica, só perto do alvo, nunca contra o dedo. Ajuste na roleta.
 - A cavalo a precisão piora com a velocidade. A sniper atira montada, sem a luneta.
 
+- Velas: abrem ao subir a bordo ou ao suspender (empurrar o guia) e só recolhem ao atracar ou descer. Soltar o guia no mar NÃO recolhe.
+- Vento, maré e correnteza saem do relógio do jogo (nada salvo). Maré: ciclo de 12,4 h, sobe e desce 0,3. Vento de cara nunca para o navio (metade da velocidade).
+
+## Frota pedida pelo dono (uma por vez, nesta ordem)
+1. Botinho: só ele, bem pequeno, pouca carga. É com ele que se começa.
+2. Barco de um mastro e uma vela: ele mais dois, um pouco mais de carga.
+3. Caravela.
+4. Navio médio: pode ser o que já existe.
+5. Nau.
+6. Uma embarcação de exploração.
+7. Uma embarcação de combate.
+Hoje o código só conhece um navio: medidas em `PC`, `hN`, `hwN`, `OBN`, `CANH`, `VELA` (porto.js). O primeiro passo é virar uma tabela por classe.
+
 ## Testes
 Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor na raiz: `python3 -m http.server 8771`.
 - `testes/tudo.py`: 108 conferências, tem que dar 108 de 108.
 - `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
-- `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio.
+- `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 
 ## Próximo da fila
-Testes do dono no iPhone, depois personagens novos (homem e mulher, técnica de `modelos/garimpeiro`, com roupa de pirata e a criação de personagem mantida). Laço e pistola ainda não existem; a roleta já aceita.
+Botinho e barco de uma vela (ver Frota). Também na fila: personagens novos (homem e mulher, técnica de `modelos/garimpeiro`, com roupa de pirata e a criação de personagem mantida). Laço e pistola ainda não existem; a roleta já aceita.

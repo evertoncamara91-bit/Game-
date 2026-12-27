@@ -113,7 +113,7 @@ rep("const LUG=()=>[","const LUG=()=>[{x:VI.x,z:VI.z,i:'loja',n:'Porto'},{x:TAV.
 # estilos do timão
 rep("</style>\n<div id=\"pn\"","body.bordo #cav,body.bordo #bconstr{display:none!important}body.bordo #arma{right:102px;bottom:18px;width:60px;height:60px}body.branca #carga,body.branca #mira{display:none!important}#troca img.ic,#arma img.ic{width:76%;height:76%}.t img.ic{width:60px;height:60px;margin:0}body.leme #arma{right:116px;bottom:18px;width:76px;height:76px}\n</style>\n<div id=\"pn\"")
 # código do porto
-c=open(P+'porto.js').read()+open(P+'arsenal.js').read()
+c=open(P+'porto.js').read()+open(P+'arsenal.js').read()+open(P+'mar.js').read()
 i=s.index("// ===================== CÉU, CÂMERA E PAINEL DE CIMA");s=s[:i]+c+"\n"+s[i:]
 rep("miniaturas();refazGado();","if(S.bordo)CAM.d=S.bordo.l?34:14;miniaturas();refazGado();")
 rep("document.body.classList.add('on');","document.body.classList.add('on');modoB();")
@@ -171,5 +171,18 @@ rep("body.leme #arma{right:116px;","""#roda{inset:0;z-index:7;pointer-events:aut
 #troca::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--c,#8fbf4a) calc(var(--v,100)*1%),#1a0a0399 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
 body.leme #arma{right:116px;""")
 rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},ve,raioT,get vel(){return vel},RO,abreR,fechaR,pegaW,casasW,condW,qualP,tiroW,quedaW,entraM,envelheceW,desgasta,poeW,arrumaW,consertaW,retiraW,meusW,IMAS,COSW,atira,")
+# ===== mar vivo: maré e altura das ondas nas águas, vento e correnteza =====
+rep("const onda=(x,z,t)=>(.12+.88*sm(236,330,z))*(.4*sin(x*.055+t*.75)+.32*sin(z*.075-t*.95+x*.03));","const onda=(x,z,t)=>aguaU.a.value*(.12+.88*sm(236,330,z))*(.4*sin(x*.055+t*.75)+.32*sin(z*.075-t*.95+x*.03))+aguaU.m.value*sm(120,216,z);")
+rep("const aguaU={t:{value:0}},","const aguaU={t:{value:0},m:{value:0},a:{value:1}},")
+rep("matA.onBeforeCompile=s=>{s.uniforms.t=aguaU.t;s.vertexShader='uniform float t;\\n'","matA.onBeforeCompile=s=>{s.uniforms.t=aguaU.t;s.uniforms.mr=aguaU.m;s.vertexShader='uniform float t,mr;\\n'")
+rep("+sin(position.z*.7+t*1.7)*.08;')};\n{const X=[]","+sin(position.z*.7+t*1.7)*.08+mr*smoothstep(120.,216.,position.z);')};\n{const X=[]")
+rep("flatShading:true});m.onBeforeCompile=s=>{s.uniforms.t=aguaU.t;s.vertexShader='uniform float t;\\n'","flatShading:true});m.onBeforeCompile=s=>{s.uniforms.t=aguaU.t;s.uniforms.mr=aguaU.m;s.uniforms.oa=aguaU.a;s.vertexShader='uniform float t,mr,oa;\\n'")
+rep("*.08+(.12+.88*smoothstep(236.,330.,position.z))*(","*.08+mr*smoothstep(120.,216.,position.z)+oa*(.12+.88*smoothstep(236.,330.,position.z))*(")
+rep("x=rioX(z)+e.o*18;y=AG+.08;","x=rioX(z)+e.o*18;y=AG+.08+aguaU.m.value*sm(120,216,z);")
+rep("else{navega(dt);S.bordo?","else{mareV(dt);navega(dt);riscos(dt);vtHud();S.bordo?")
+rep("SOM.madeira();modoB()}\nfunction timaoOff","SOM.madeira();modoB();if(!S.fez.vt){S.fez.vt=1;aviso('As setas claras no guia mostram para onde o vento sopra.',5)}}\nfunction timaoOff")
+rep("AMB.a.gain.setTargetAtTime(pa*.16*sm(26,3,da),n,.5)","AMB.a.gain.setTargetAtTime(pa*(.16+(S.bordo?.09*VTO.f:0))*sm(26,3,da),n,.5)")
+rep("#roda{inset:0;","#vt{display:none}#vt path{stroke:#e6fbff;stroke-width:6;filter:drop-shadow(0 0 2px #06303f) drop-shadow(0 1px 1px #06303f);transition:opacity .4s}body.leme #vt{display:block}@media(pointer:fine){body.leme #joy{display:block;pointer-events:none}}\n#roda{inset:0;")
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},VTO,MR,rosa,corre,ventoEm,horaM,aguaU,onda,saida,VELA,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
