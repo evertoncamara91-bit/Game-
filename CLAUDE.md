@@ -54,6 +54,7 @@ Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W i
 - Vento, maré e correnteza saem do relógio do jogo (nada salvo). Maré: ciclo de 12,4 h, sobe e desce 0,3. Vento de cara nunca para o navio (metade da velocidade).
 
 ## Frota pedida pelo dono (uma por vez, nesta ordem)
+Desenho completo (frota, painel no mar, avaria, balas, postos, estaleiro, ordem e decisões): https://claude.ai/artifact/7eYuki2u9Xh82edsYD55h2. É proposta: NÃO programar nem modelar antes de o dono aprovar. Ler as marcações e comentários dele lá antes de começar.
 1. Botinho: só ele, bem pequeno, pouca carga. É com ele que se começa.
 2. Barco de um mastro e uma vela: ele mais dois, um pouco mais de carga.
 3. Caravela.
