@@ -36,6 +36,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 5. `fonte/mar.js`: velas, vento, maré, ondas, correnteza, riscos na água e no ar, setas do vento no guia.
 6. `fonte/frota.js`: embarcações do jogador (`S.fr`), porão, avaria, água, reparo, balas, estaleiro, licenças.
 7. `fonte/inimigo.js`: navio inimigo, dano por bala, rendição dos dois lados.
+   Ruído procedural (fim do `gera.py`, 27/12/2026): `relevo`/`crista`/`torce` (serra e campo), `LIVRE` zera o relevo em lotes, estradas, riachos e lugares fixos (lugar fixo novo entra em `FIX`; lote novo entra em `RET`), `BORDA` (ilha), grão do chão em `MATC`, ondas em `_o` (a mesma fórmula vai para o navio e para o desenho: mudar só ali), vento em rajadas e ondas quebrando em `ambiente`, tiro variado em `estouro`.
 8. `fonte/arte/porto.py`: modelos do porto, do navio e das armas (Blender via `bpy`). Lê `fonte/arte_base.json` e grava `arte.json`.
 
 Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
