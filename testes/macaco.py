@@ -31,7 +31,7 @@ async def main():
             else:await r.abort()
         await pg.route("https://cdn.jsdelivr.net/**",route);await pg.route("https://fonts.googleapis.com/**",lambda r:r.abort())
         await pg.goto("http://localhost:8771/index.html#debug");await pg.wait_for_function("window.pronto===true",timeout=60000)
-        await pg.evaluate("()=>{window.__para=true;__g.comeca()}")
+        await pg.evaluate("()=>{const g=__g;if(!g.S.fr.l.length){g.S.fr.l.push(g.novaNau('medio'));g.noCais(0);g.S.meta=2}window.__para=true;g.comeca()}")
         N=[0]
         async def shot(js,n=60):
             await pg.evaluate("n=>{const g=__g,S=g.S;"+js+";for(let i=0;i<n;i++)g.quadro(.03)}",n);await pg.evaluate(FOTO);await pg.screenshot(path=f'/tmp/n{N[0]}.png');N[0]+=1
@@ -43,11 +43,17 @@ async def main():
         LUG=[(0,-9),(12,-8.8),(-26,14),(-43,-42),(100,-10),(27,20),(-88,40),(39,-5),(-9,45),(70,20)]
         BT=['[data-ab]','#pec button','#pec button','#pronto','#dado','#cav','#arma','.fa[data-k]','.fa[data-k]','#rcen','#rima','#tiro','#troca','#carga','#zum','#fazer','#bconstr','#bmapa','#alf','[data-f]','#por','#girar','#sair','#tirar','#itens button','#pn button','#tiro','#arma','#fazer','#fazer']
         F="n=>{for(let i=0;i<n;i++){__g.quadro(.033);}__chk()}"
+        MAR='mar' in sys.argv   # no mar: classes diferentes, avaria, inimigo, rendição
+        if MAR:
+            BT=['#barco','#barco','#arma','#arma','#arma','#fazer','#fazer','#alf','#pn [data-fr]','#pn [data-fr]','#pn [data-fr]','#pn button','#bmapa','#por']
+            await pg.evaluate("""()=>{const g=__g,S=g.S;S.din=99999;S.prof={carp:1};S.ini=-9;if(g.CRI)g.fechaCria();const c0=__chk;window.__chk=()=>{c0();const A=g.nauA(),bad=[];if(!g.CRI){const e='mar '+(A?A.k:'sem')+(S.bordo?' bordo':'')+(g.INI.st?' '+g.INI.st:'')+(g.temPainel()?' '+g.temPainel():'');__vis[e]=(__vis[e]||0)+1}if(S.bordo&&!A)bad.push('bordo sem barco');if(S.bordo&&S.mont)bad.push('cavalo a bordo');for(const n of S.fr.l){for(const k of ['c','v','a','bp','bi'])if(!(n[k]>=0)||k.length<2&&n[k]>100)bad.push(k+n[k]);for(const k in n.p)if(!(n.p[k]>=0))bad.push('p'+k+n.p[k]);if(g.soma(n.p)>g.CLS[n.k].porao)bad.push('porao cheio demais')}for(const k of ['x','z','r'])if(!Number.isFinite(S.nav[k])||!Number.isFinite(g.INI[k]))bad.push('nav '+k);if(bad.length&&__ruim.length<12)__ruim.push(bad.join(','))}}""")
         for k in range(700):
+            if MAR and k%35==0:
+                await pg.evaluate("""([k,q,m])=>{const g=__g,S=g.S;if(g.CRI)g.fechaCria();if(g.den)return;if(g.temPainel())g.fecha();S.mont=false;S.din=99999;let i=S.fr.l.findIndex(n=>n.k===q);if(i<0){S.fr.l.push(g.novaNau(q));i=S.fr.l.length-1}S.bordo=null;g.noCais(i);const A=S.fr.l[i];A.c=[100,50,9,25][m];A.v=[100,40,20,0][m];A.a=[0,20,60,85][m];if(q!=='bote'&&!A.n)A.n=1;g.vesteN(q);S.bordo={x:0,z:{bote:-.1,barco:-2.7,medio:-8.24}[q],r:0,l:1};document.body.classList.add('bordo','leme');Object.assign(S.nav,k%2?{x:6,z:270}:{x:-40,z:350});if(q!=='bote'&&!g.INI.st&&k%2===0)for(let j=0;j<9&&!g.INI.st;j++)g.criaI(m%2?'medio':'barco');if(m===3&&g.INI.st==='caca')g.rendeI()}""",[k//35,random.choice(['bote','barco','barco','medio','medio']),random.randrange(4)])
             a=random.random()
-            if k%120==60:
+            if k%120==60 and not MAR:
                 await pg.evaluate("()=>{if(!__g.CRI&&!__g.den)__g.abreCria(false)}")
-            if k%45==0:
+            if k%45==0 and not MAR:
                 x,z=random.choice(LUG);await pg.evaluate("([x,z])=>{const S=__g.S;if(!__g.den){S.eu.x=x;S.eu.z=z;if(S.mont){S.cav.x=x;S.cav.z=z}else{S.cav.x=x+3;S.cav.z=z+2}}S.fome=S.sede=80;}",[x,z])
             if a<.55:
                 bb=random.choice(BT)

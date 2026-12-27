@@ -54,7 +54,7 @@ async def main():
             else:await r.abort()
         await pg.route("https://cdn.jsdelivr.net/**",route);await pg.route("https://fonts.googleapis.com/**",lambda r:r.abort())
         await pg.goto("http://localhost:8771/index.html#debug");await pg.wait_for_function("window.pronto===true",timeout=60000)
-        await pg.evaluate("()=>{window.__para=true;__g.comeca()}")
+        await pg.evaluate("()=>{const g=__g;if(!g.S.fr.l.length){g.S.fr.l.push(g.novaNau('medio'));g.noCais(0);g.S.meta=2}window.__para=true;g.comeca()}")
         N=[0]
         async def shot(js,n=60):
             await pg.evaluate("n=>{const g=__g,S=g.S;"+js+";for(let i=0;i<n;i++)g.quadro(.03)}",n);await pg.evaluate(FOTO);await pg.screenshot(path=f'/tmp/n{N[0]}.png');N[0]+=1

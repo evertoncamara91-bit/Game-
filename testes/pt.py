@@ -11,8 +11,9 @@ async def abre(p,movel=True,w=W,h=H):
         u=r.request.url;i=u.find("three@0.160.0/");path=__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"node_modules/three/")+u[i+14:]
         if i>0 and os.path.exists(path):await r.fulfill(path=path,content_type="application/javascript")
         else:await r.abort()
-    await pg.route("https://cdn.jsdelivr.net/**",route);await pg.route("https://fonts.googleapis.com/**",lambda r:r.abort())
+    await c.route("https://cdn.jsdelivr.net/**",route);await c.route("https://fonts.googleapis.com/**",lambda r:r.abort())
     await pg.goto("http://localhost:8771/index.html#debug");await pg.wait_for_function("window.pronto===true",timeout=90000)
+    await pg.evaluate("()=>{const g=__g;if(!g.S.fr.l.length){g.S.fr.l.push(g.novaNau('medio'));g.noCais(0);g.S.meta=2}}")   # testes começam com o navio
     return b,pg,errs
 async def main():
     async with async_playwright() as p:

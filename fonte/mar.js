@@ -11,12 +11,12 @@ function rosa(r){const d=abs(wr(VTO.a-r));for(let i=1;i<ROSA.length;i++)if(d<=RO
 function corre(x,z){const h=abs(x)<198&&z<438?alt(x,z):-6,k=cl((AG-h-1)/3),dx=rioX(z+1)-rioX(z),l=hypot(dx,1),r=sm(236,206,z),s=1-r;return[k*(r*dx/l*1.2+s*.55*sin(z*.012+1)),k*(r/l*1.2-s*.8*MR.c)]}
 function deriva(dt,p){const N=S.nav,[a,b]=corre(N.x,N.z),x=N.x+a*p*dt,z=N.z+b*p*dt;if(!preN(x,z,N.r)){N.x=x;N.z=z}}
 // ---------- velas: abrem quando você sobe ou suspende, e só recolhem quando atraca ou desce
-function velas(dt,f){const L=!!S.bordo;if(NAU.ve===undefined)NAU.ve=L;if(L!==NAU.lb){NAU.lb=L;poeV(L)}if(!L){NAU.vj=0;NAU.at=0;return}if(f>0&&!NAU.ve)poeV(true);if(NAU.v>4)NAU.vj=1;
+function velas(dt,f){if(C.remos){NAU.ve=false;return}const L=!!S.bordo;if(NAU.ve===undefined)NAU.ve=L;if(L!==NAU.lb){NAU.lb=L;poeV(L)}if(!L){NAU.vj=0;NAU.at=0;return}if(f>0&&!NAU.ve)poeV(true);if(NAU.v>4)NAU.vj=1;
   if(NAU.vj&&f===0&&NAU.v<.7&&noLeme()){NAU.at=(NAU.at||0)+dt;if(NAU.at>1){NAU.at=.4;if(saida()){NAU.vj=0;NAU.at=0;poeV(false);aviso('Atracado. Velas recolhidas.',2.5)}}}else NAU.at=0}
 function poeV(q){if(NAU.ve===q)return;NAU.ve=q;if(rodando){silvo(.5);setTimeout(()=>silvo(.38),260);SOM.madeira()}}
 function pano(dt,f,T){NAU.pano+=cl((NAU.ve?1:0)-NAU.pano,-dt*.75,dt*.75);const u=rosa(S.nav.r)/.82,g=NAU.ve?(.3+.7*u*VTO.f**.5)*(noLeme()&&f===0?.6:1):0,ba=1-u;NAU.en=(NAU.en??g)+(g-(NAU.en??g))*min(1,dt*1.6);
-  VELA.forEach((m,i)=>{const k=sm(i*.13,.6+i*.13,NAU.pano);m.scale.set(1,lerp(.09,1,k),lerp(.25,.1+1.35*NAU.en+sin(T*(2.1+ba*6)+i*1.7)*(.03+.09*ba),k))});
-  const l=sin(VTO.a-S.nav.r);NAU.lj=(NAU.lj??1)+((l>=0?1:-1)-(NAU.lj??1))*min(1,dt*2.4);const e=sm(.3,1,NAU.pano);buja.visible=e>.05;buja.scale.set((abs(NAU.lj)<.15?.15*(Math.sign(NAU.lj)||1):NAU.lj)*lerp(.05,.35+.9*NAU.en,e),lerp(.2,1,e),lerp(.2,1,e))}
+  VELA.forEach((m,i)=>{const k=sm(i*.13,.6+i*.13,NAU.pano);const vv=nauA()?.m[m.ms||0]!==0;m.visible=vv;m.scale.set(1,lerp(.09,1,k),(C.lat?NAU.lj:1)*lerp(.25,.1+1.35*NAU.en+sin(T*(2.1+ba*6)+i*1.7)*(.03+.09*ba),k))});
+  const l=sin(VTO.a-S.nav.r),B0=buja;NAU.lj=(NAU.lj??1)+((l>=0?1:-1)-(NAU.lj??1))*min(1,dt*2.4);const e=sm(.3,1,NAU.pano);if(C.lat)C.lat.rotation.y=PI/2+NAU.lj*.5;if(!B0)return;const mf=nauA()?.m[1]>0;buja.visible=e>.05&&mf!==false;buja.scale.set((abs(NAU.lj)<.15?.15*(Math.sign(NAU.lj)||1):NAU.lj)*lerp(.05,.35+.9*NAU.en,e),lerp(.2,1,e),lerp(.2,1,e))}
 // ---------- riscos de vento no ar e de espuma na água, só para quem está a bordo
 const NRV=TOQUE?12:18,NRC=TOQUE?16:24,rvM=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.03,1),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.42,depthWrite:false,fog:false}),NRV),rcM=new THREE.InstancedMesh(new THREE.BoxGeometry(.16,.02,1),new THREE.MeshBasicMaterial({color:0xf2fffb,transparent:true,opacity:.6,depthWrite:false}),NRC);
 const RV=Array.from({length:NRV},(_,i)=>({t:hash(i,71)})),RC=Array.from({length:NRC},(_,i)=>({t:hash(i,73)}));for(const m of [rvM,rcM]){m.frustumCulled=false;m.visible=false;scene.add(m)}

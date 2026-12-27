@@ -512,9 +512,92 @@ def canhao(m):   # cano para +z, chão em y=0
     m.cil(.2,.14,1.55,(0,.66,.35),0x3a3d44,9,(pi/2,0,0)); m.cil(.18,.18,.12,(0,.66,1.1),0x4c5259,9,(pi/2,0,0)); m.cil(.1,.1,.02,(0,.66,1.165),0x141216,8,(pi/2,0,0)); m.cil(.225,.225,.1,(0,.66,-.05),0x4c5259,9,(pi/2,0,0)); m.ico(.1,(0,.66,-.52),0x4c5259,0)
 @modelo
 def bala_(m): m.ico(.16,(0,0,0),0x2a2a30,1,var=0)
+# ---------- embarcações pequenas: botinho a remo e barco de uma vela (frente para +z, linha d'água em y=0)
+@modelo
+def botinho(m):
+    b=Mod(); L,W,H=2.15,.86,.74; MEL,MEL2=0xd9973f,0xc07f33
+    f=lambda t:W*(max(0,1-abs(t)**2.6))**.55*(1 if t>-.6 else 1.0+.35*(-.6-t)); Z=[-1+i*2/12 for i in range(13)]; pr=[(0,0),(.6,.08),(.86,.32),(.96,.62),(1,1)]
+    def P(t,k,s): a,c=pr[k]; return (s*max(.05,f(t))*a,c*H+(abs(t)**2.4)*H*(.42 if t>0 else .2),t*L)
+    for s in (-1,1):
+        for a,c in zip(Z,Z[1:]):
+            for k in range(4):
+                q=[P(a,k,s),P(c,k,s),P(c,k+1,s),P(a,k+1,s)]; quad(b,*(q if s<0 else q[::-1]),(0xf1e4c8,0xf1e4c8,0xc23a2c,0xcf4733)[k],.04); quad(b,*(q[::-1] if s<0 else q),MEL2,.07)
+            viga(b,P(a,4,s),P(c,4,s),.17,.11,MEL)
+        for z in (-1.35,-.75,.8,1.4): t=z/L; q=[P(t,k,s) for k in (2,3,4)]; [viga(b,(u[0]*.95,u[1],u[2]),(v[0]*.95,v[1],v[2]),.07,.05,MEL) for u,v in zip(q,q[1:])]
+    fw=lambda z:.86*(max(0,1-abs(z/2.15)**2.6))**.55*.8
+    Z=[-1.95+i*.39 for i in range(11)]
+    for i in range(-3,3):
+        for a,c in zip(Z,Z[1:]):
+            g=lambda x,w:max(-w,min(w,x)); wa,wb=fw(a),fw(c); x0,x1=i*.28,(i+1)*.28
+            if g(x0,wa)==g(x1,wa) and g(x0,wb)==g(x1,wb): continue
+            quad(b,(g(x0,wa),.33,a),(g(x0,wb),.33,c),(g(x1,wb),.33,c),(g(x1,wa),.33,a),(0xc08d56,0xb27f49,0xcc9a62)[i%3],.06)
+    [b.caixa((1.5 if abs(z)<1 else 1.12,.08,.34),(0,.6,z),MEL,bis=.02) for z in (-1.15,-.1,1.15)]
+    for s in (-1,1): b.caixa((.13,.09,.3),(s*.84,.8,.42),0x8b9196,bis=.02); [viga(b,(s*.84,.8,z),(s*.84,1.02,z),.055,.055,0x8b9196) for z in (.33,.51)]
+    viga(b,(0,.0,1.95),(0,.7,2.24),.15,.17,MEL); viga(b,(0,.68,2.23),(0,1.3,2.3),.15,.17,MEL); corda(b,(0,.42,1.55),.18); caixote(b,(.05,.34,-1.62),.32,.3)
+    junta(m,b,(0,-.2,0))
+@modelo
+def remo(m):   # eixo na forquilha, pá para +x
+    viga(m,(-.6,0,0),(1.15,0,0),.075,.075,0xd9973f); m.ico(.065,(-.62,0,0),0xd9973f,0); m.caixa((.16,.05,.16),(1.17,0,0),0xd9973f,bis=.02); m.caixa((.5,.04,.27),(1.48,0,0),0xe0a34c,bis=.016); m.caixa((.05,.05,.28),(1.68,0,0),0xf1e4c8,bis=.01)
+ZV=[-3.8,-3.2,-2.4,-1.4,0,1.2,2.2,3.0,3.6,4.0]
+BV=lambda z:ip(z,[(-3.8,.98),(-3.2,1.16),(-2,1.36),(0,1.44),(1.2,1.33),(2.2,1.04),(3.0,.64),(3.6,.28),(4.0,.05)])
+SV=lambda z:.98+(.036 if z>0 else .02)*z*z
+KV=lambda z:ip(z,[(-3.8,-.22),(-2,-.5),(1.8,-.5),(3.0,-.3),(3.6,.12),(4.0,.75)])
+def HV(z,s): return (BV(z)*ip(s,FS),KV(z)+(SV(z)-KV(z))*s,z)
+def hv(z,y): return BV(z)*ip(max(0,min(1,(y-KV(z))/(SV(z)-KV(z)))),FS)
+@modelo
+def barco1(m):
+    HCV=[0x7c3b2c,0x7c3b2c,0x7c3b2c,0x2f6f86,0x3a7f96,0x3a7f96,0xf1ddb6]
+    for a,b in zip(ZV,ZV[1:]):
+        for (s0,_),(s1,_),c in zip(FS,FS[1:],HCV):
+            p=[HV(a,s0),HV(b,s0),HV(b,s1),HV(a,s1)]; quad(m,*[(-x,y,z) for x,y,z in p],c,.06); quad(m,*p[::-1],c,.06)
+        for s in (-1,1):
+            x0,y0,_=HV(a,1); x1,y1,_=HV(b,1); viga(m,(s*(x0+.01),y0,a),(s*(x1+.01),y1,b),.16,.11,0xb98147)
+            x0,y0,_=HV(a,.8); x1,y1,_=HV(b,.8); viga(m,(s*(x0+.02),y0,a),(s*(x1+.02),y1,b),.09,.1,0xa9713d)
+            I=lambda z,y:(s*(hv(z,y)-.09),y,z); w=[I(a,.4),I(b,.4),I(b,SV(b)),I(a,SV(a))]; quad(m,*(w[::-1] if s<0 else w),0xb98753,.07)
+    P=[(0,KV(z)-.05,z) for z in (-3.7,-2,0,1.8,3.0,3.6,4.0)]; [viga(m,a,b,.14,.16,0x5e3524) for a,b in zip(P,P[1:])]; viga(m,(0,.6,4.0),(0,1.95,4.22),.15,.2,0xa9713d); m.ico(.13,(0,2.05,4.24),0xe9b93f,0)
+    w=BV(-3.8); C=[(-w*.5,-.15,-3.8),(w*.5,-.15,-3.8),(w*.98,.42,-3.8),(w*.95,SV(-3.8),-3.8),(-w*.95,SV(-3.8),-3.8),(-w*.98,.42,-3.8)]
+    for i in range(1,5): tri(m,C[0],C[i],C[i+1],0x2f6f86,.03); tri(m,C[0],C[i+1],C[i],0xb98753,.03)
+    m.caixa((1.95,.12,.18),(0,SV(-3.8)+.02,-3.8),0xb98147,bis=.02)
+    # piso, bancos e castelinho de proa
+    for i in range(-4,4):
+        c=(0xc08d56,0xb27f49,0xcc9a62)[i%3]; Z=[-3.72,-2.4,-1.2,0,1.2,2.4,3.2]
+        for a,b in zip(Z,Z[1:]):
+            wa,wb=hv(a,.42)-.06,hv(b,.42)-.06; g=lambda x,w:max(-w,min(w,x)); x0,x1=i*.36,(i+1)*.36
+            if g(x0,wa)==g(x1,wa) and g(x0,wb)==g(x1,wb): continue
+            quad(m,(g(x0,wa),.42,a),(g(x0,wb),.42,b),(g(x1,wb),.42,b),(g(x1,wa),.42,a),c,.05)
+    Z=[2.35,2.9,3.4,3.85]
+    for a,b in zip(Z,Z[1:]):
+        for i in range(-3,3): g=lambda x,w:max(-w,min(w,x)); wa,wb=hv(a,1.02)-.05,hv(b,1.02)-.05; x0,x1=i*.36,(i+1)*.36; quad(m,(g(x0,wa),1.02,a),(g(x0,wb),1.02,b),(g(x1,wb),1.02,b),(g(x1,wa),1.02,a),(0xc08d56,0xcc9a62)[i%2],.05)
+    m.tabuas(1.75,.6,(0,.72,2.34),0xa9713d,5,.07)
+    m.caixa((2.35,.09,.42),(0,.86,-2.75),0xcc9a62,bis=.02)
+    # mastro, verga e cabos
+    m.cil(.14,.1,5.4,(0,2.95,.9),0xa9713d,8); m.cil(.2,.2,.22,(0,.5,.9),0x6b3a22,8); [m.cil(.16,.16,.09,(0,y,.9),0x3f3b40,8) for y in (1.5,3.2)]; m.cil(.16,.13,.3,(0,5.6,.9),0x2f6f86,8); m.ico(.12,(0,5.86,.9),0xe9b93f,0)
+    for s in (-1,1): [viga(m,(s*(BV(z)-.02),SV(z),z),(s*.08,5.1,.9),.03,.03,0x4a3a2c) for z in (.1,1.5)]
+    viga(m,(0,5.4,.95),(0,1.95,4.15),.03,.03,0x4a3a2c)
+    # porão, barril, corda e lampião
+    m.caixa((1.0,.16,.9),(.12,.5,-.35),MA2,bis=.02); [viga(m,(-.3+i*.2,.6,-.72),(-.3+i*.2,.6,.02),.07,.05,0xb98147) for i in range(5)]
+    barril_(m,(.86,.42,1.75),.62); corda(m,(-.72,.46,1.85),.24); viga(m,(.55,1.2,-3.75),(.55,2.0,-3.85),.06,.06,0x2a2326); lanterna(m,(.55,2.1,-3.85),1.0)
+    m.caixa((.1,.4,.5),(-1.38,.98,-.75),0xb98147,bis=.02)
+@modelo
+def vela5(m):   # latina: verga em x (proa em -x), pano desce para -y, barriga em z
+    A,B,C=V((-2.5,0,0)),V((3.45,0,0)),V((-.25,-3.95,0)); n=7
+    def P(i,j): a,b=i/n,j/n; p=A*(1-a-b)+B*a+C*b; return p+V((0,0,3.4*a*b*(1-a-b)*2.6+a*b*.9))
+    def cor(i,j):
+        if (i,j) in ((1,3),(2,3),(1,4)): return 0xc98a4a
+        if (i,j) in ((4,1),(4,2)): return 0x5f8f9c
+        return FE if i+j>=n-1 else CM
+    for i in range(n):
+        for j in range(n-i):
+            tri(m,P(i,j),P(i,j+1),P(i+1,j),cor(i,j),.045)
+            if i+j<n-1: tri(m,P(i+1,j),P(i,j+1),P(i+1,j+1),cor(i,j),.045)
+@modelo
+def verga5(m): viga(m,(-2.75,.03,0),(3.75,.03,0),.12,.12,0xb98147); [m.cil(.09,.09,.16,(x,.03,0),0xe8d3a4,6,(0,0,pi/2)) for x in (-2.3,-1.1,.0,1.2,2.4,3.3)]
+@modelo
+def cana(m):   # leme de cana: eixo em cima da popa
+    viga(m,(0,.08,-.1),(0,.3,1.05),.08,.08,0xcc9a62); m.caixa((.09,1.35,.42),(0,-.5,-.2),0x5e3524,bis=.02); m.caixa((.13,.12,.3),(0,.05,-.12),0x3f3b40,bis=.02)
 # ---------- exporta com sombra assada
 i=src.index('D=dirs()'); k=src.rindex('\ndef dirs',0,i); b=src[k:src.index('# ---------------- cavalo: reduz')]
-b=b.replace("SEM={","SEM={'coqueiro','coqueiro2','vela1','vela2','vela3','vela4','bujarrona','flamula','bala_',").replace("SOLO={","SOLO={'machadob','porrete','marreta','sabre','cutelo','espada','alfanje','faca','navio','timao','timaope','canhao','cais','pontinha','palafita','bote','barril','ancora',")
+b=b.replace("SEM={","SEM={'coqueiro','coqueiro2','vela1','vela2','vela3','vela4','vela5','bujarrona','flamula','bala_',").replace("SOLO={","SOLO={'machadob','porrete','marreta','sabre','cutelo','espada','alfanje','faca','navio','botinho','remo','verga5','barco1','cana','timao','timaope','canhao','cais','pontinha','palafita','bote','barril','ancora',")
 b=b.replace("cc=[x*ao for x in col]","ao=1-(1-ao)*(col[3] if len(col)>3 else 1); cc=[x*ao for x in col[:3]]")
 exec(b)
 if __name__=='__main__':

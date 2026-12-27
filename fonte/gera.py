@@ -109,15 +109,15 @@ rep("I.data[k+3]=255}g2.putImageData","I.data[k+3]=255;if(z>196&&h<1.4){const u=
 rep("g.drawImage(q,0,0,c.width,c.width)","g.drawImage(q,0,0,c.width,c.height)");rep("for(let z=-HALF;z<=HALF;z+=4)rio.push([rioX(z),z]);","for(let z=-HALF;z<=208;z+=4)rio.push([rioX(z),z]);")
 rep("for(const e of EST)lin(e,4.6,'#4a2c14');","for(const e of EST)lin(e,4.6,'#4a2c14');for(const R of CAIS.R){g.fillStyle='#3a2412';g.fillRect(X(R[0])-3,X(R[2])-3,(R[1]-R[0])*ME+6,(R[3]-R[2])*ME+6);g.fillStyle='#a8713c';g.fillRect(X(R[0]),X(R[2]),(R[1]-R[0])*ME,(R[3]-R[2])*ME)}{const T={taverna:['#c8402f',9,7],ferraria:['#565462',7,6],estaleiro:['#6f95bf',11,8],trapiche:['#b98142',10,7],casat:['#4c958c',6,5.500],casap:['#b98142',6,5],palafita:['#d8b05c',6,6],armeiro:['#7a8f4e',7,6],farol:['#f3ead6',5,5]};for(const p of PJ){const t=T[p.k];if(!t)continue;g.save();g.translate(X(p.x),X(p.z));g.rotate(-p.r);const w=t[1]*ME,h=t[2]*ME;g.fillStyle='#2b170c';g.fillRect(-w/2-2,-h/2-2,w+4,h+4);g.fillStyle=t[0];g.fillRect(-w/2,-h/2,w,h);g.fillStyle='#0003';g.fillRect(-w/2,0,w,h/2);g.restore()}}")
 rep("oz=cl(oz,-HALF+H/2/e,HALF-H/2/e)","oz=cl(oz,-HALF+H/2/e,ZS-H/2/e)")
-rep("const LUG=()=>[","const LUG=()=>[{x:VI.x,z:VI.z,i:'loja',n:'Porto'},{x:TAV.position.x,z:TAV.position.z,i:'panela',n:'Taverna'},{x:12.6,z:182,i:'golpe',n:'Armeiro'},{x:-118,z:262,i:'lampiao',n:'Farol'},{x:ILH.x,z:ILH.z,i:'saco',n:'Ilha do baú'},{x:S.nav.x,z:S.nav.z,i:'ancora',n:'Seu navio',cla:1},")
+rep("const LUG=()=>[","const LUG=()=>[{x:VI.x,z:VI.z,i:'loja',n:'Porto'},{x:TAV.position.x,z:TAV.position.z,i:'panela',n:'Taverna'},{x:12.6,z:182,i:'golpe',n:'Armeiro'},{x:-118,z:262,i:'lampiao',n:'Farol'},{x:ILH.x,z:ILH.z,i:'saco',n:'Ilha do baú'},...(nauA()?[{x:S.nav.x,z:S.nav.z,i:'ancora',n:C.n,cla:1}]:[]),{x:MES[0],z:MES[1],i:'navio',n:'Estaleiro'},...(S.prof.vigia&&S.bordo?BRL.filter(b=>S.dia-((S.fez.brl||{})[b.f]??-9)>=2).map(b=>({x:b.x,z:b.z,i:'barril',n:'Carga boiando',cla:1})):[]),")
 # estilos do timão
 rep("</style>\n<div id=\"pn\"","body.bordo #cav,body.bordo #bconstr{display:none!important}body.bordo #arma{right:102px;bottom:18px;width:60px;height:60px}body.branca #carga,body.branca #mira{display:none!important}#troca img.ic,#arma img.ic{width:76%;height:76%}.t img.ic{width:60px;height:60px;margin:0}body.leme #arma{right:116px;bottom:18px;width:76px;height:76px}\n</style>\n<div id=\"pn\"")
 # código do porto
-c=open(P+'porto.js').read()+open(P+'arsenal.js').read()+open(P+'mar.js').read()
+c=open(P+'porto.js').read()+open(P+'arsenal.js').read()+open(P+'mar.js').read()+open(P+'frota.js').read()+open(P+'inimigo.js').read()
 i=s.index("// ===================== CÉU, CÂMERA E PAINEL DE CIMA");s=s[:i]+c+"\n"+s[i:]
 rep("miniaturas();refazGado();","if(S.bordo)CAM.d=S.bordo.l?34:14;miniaturas();refazGado();")
 rep("document.body.classList.add('on');","document.body.classList.add('on');modoB();")
-rep("if(location.hash==='#debug')window.__g={","if(location.hash==='#debug')window.__g={get MI(){return MI},AL,golpeia,sacar,troca,NAU,ARMR,BRANCA,compraW,golpe,pertoW,CINT,AW,mkBandido,BN,nvM,nvL,preN,saida,embarca,desce,timaoOn,timaoOff,bordada,dispara,TI,BRL,GP2,deck,alt,costa,ILH,CAIS,VI,BAU,nv,PJ,hN,TAV,FER,TRA,EST_,verMeta,")
+rep("if(location.hash==='#debug')window.__g={","if(location.hash==='#debug')window.__g={get MI(){return MI},AL,golpeia,sacar,troca,NAU,ARMR,BRANCA,compraW,golpe,pertoW,CINT,AW,mkBandido,BN,nvM,nvL,preN,get C(){return C},CLS,get VELA(){return VELA},get CANH(){return CANH},get hN(){return hN},vesteN,novaNau,noCais,nauA,efN,danoN,avariaN,quebraM,afundaN,carga,cabeP,acFr,trocaB,MES,noPorto,revN,soma,saida,embarca,desce,timaoOn,timaoOff,bordada,dispara,TI,BRL,GP2,deck,alt,costa,ILH,CAIS,VI,BAU,nv,PJ,TAV,FER,TRA,EST_,verMeta,")
 
 # ===== arsenal: roleta, limite, desgaste, munição velha, ímã calibrado =====
 rep("arm:{tem:['revolver'],sel:'revolver',p:{revolver:6,espingarda:2,carabina:7}}","ima:1,arm:{tem:['revolver'],moc:[],bau:[],d:{},q:{bala:.8,cartucho:.8},pq:{},sel:'revolver',p:{revolver:6,espingarda:2,carabina:7}}")
@@ -179,10 +179,32 @@ rep("+sin(position.z*.7+t*1.7)*.08;')};\n{const X=[]","+sin(position.z*.7+t*1.7)
 rep("flatShading:true});m.onBeforeCompile=s=>{s.uniforms.t=aguaU.t;s.vertexShader='uniform float t;\\n'","flatShading:true});m.onBeforeCompile=s=>{s.uniforms.t=aguaU.t;s.uniforms.mr=aguaU.m;s.uniforms.oa=aguaU.a;s.vertexShader='uniform float t,mr,oa;\\n'")
 rep("*.08+(.12+.88*smoothstep(236.,330.,position.z))*(","*.08+mr*smoothstep(120.,216.,position.z)+oa*(.12+.88*smoothstep(236.,330.,position.z))*(")
 rep("x=rioX(z)+e.o*18;y=AG+.08;","x=rioX(z)+e.o*18;y=AG+.08+aguaU.m.value*sm(120,216,z);")
-rep("else{navega(dt);S.bordo?","else{mareV(dt);navega(dt);riscos(dt);vtHud();S.bordo?")
+rep("else{navega(dt);S.bordo?","else{mareV(dt);navega(dt);inimigo(dt);riscos(dt);vtHud();S.bordo?")
 rep("SOM.madeira();modoB()}\nfunction timaoOff","SOM.madeira();modoB();if(!S.fez.vt){S.fez.vt=1;aviso('As setas claras no guia mostram para onde o vento sopra.',5)}}\nfunction timaoOff")
 rep("AMB.a.gain.setTargetAtTime(pa*.16*sm(26,3,da),n,.5)","AMB.a.gain.setTargetAtTime(pa*(.16+(S.bordo?.09*VTO.f:0))*sm(26,3,da),n,.5)")
 rep("#roda{inset:0;","#vt{display:none}#vt path{stroke:#e6fbff;stroke-width:6;filter:drop-shadow(0 0 2px #06303f) drop-shadow(0 1px 1px #06303f);transition:opacity .4s}body.leme #vt{display:block}@media(pointer:fine){body.leme #joy{display:block;pointer-events:none}}\n#roda{inset:0;")
-rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},VTO,MR,rosa,corre,ventoEm,horaM,aguaU,onda,saida,VELA,")
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},VTO,MR,rosa,corre,ventoEm,horaM,aguaU,onda,saida,")
+# ===== frota: classes, painel do barco, estaleiro =====
+rep("S=Object.assign(NOVO(),j);S.inv=","S=Object.assign(NOVO(),j);if(!j.fr)S.fr=null;S.inv=")
+rep("inv:{madeira:0,","fr:{l:[],at:-1},prof:{},inv:{corda:0,lona:0,bomba:0,acucar:0,rum:0,tecido:0,especiaria:0,madeira:0,")
+rep("armeiro:'Armeiro'}[painel]","armeiro:'Armeiro',est:'Estaleiro',rend:INI.eu?'Sua rendição':'Rendição',barco:painel==='barco'&&nauA()?C.n:''}[painel]")
+rep("if(painel==='armeiro')h+=painelW();","if(painel==='armeiro')h+=painelW();if(painel==='barco')h+=painelB();if(painel==='est')h+=painelE();if(painel==='rend')h+=painelR();if(painel==='arm'&&valeP()>0)h+=`<div class=\"sep\">${ic('barril')}Porão: ${C.n}</div><div class=\"gr acn\">${bt('vporao','moeda','Vender a carga do porão','+$'+valeP())}</div>`;")
+rep("if(D.w)compraW(D.w);","if(D.fr&&acFr(D.fr))return;if(D.w)compraW(D.w);")
+rep("function abre(p){if(TRO)return;","function abre(p){if(TRO)return;VC=-1;BAUM=0;")
+rep("if(S.bordo){$('arma').querySelector('span').innerHTML=ic('canhao');$('arma').setAttribute('aria-label','Disparar canhões');return}","if(S.bordo){hN_='';hudN();return}document.body.classList.remove('semcanhao');")
+rep("const META=[","const META=[[()=>`Junte $150 com pesca e rancho ${min(150,floor(S.din))}/150`,()=>S.fr.l.length||S.din>=150,()=>null],[()=>'Compre o botinho no estaleiro',()=>S.fr.l.length>0,()=>MES],")
+rep("[()=>'Suba a bordo do navio'","[()=>'Suba a bordo'");rep("()=>S.bordo?null:[S.nav.x,S.nav.z]]","()=>S.bordo||!nauA()?null:[S.nav.x,S.nav.z]]");rep("[()=>'Suba a escada da popa e pegue o timão',()=>S.fez.leme,()=>nvM(0,-8)]","[()=>'Pegue o timão',()=>S.fez.leme,()=>nauA()?nvM(0,C.lz):null]");rep("[()=>'Volte com o navio para o porto'","[()=>'Volte para o porto'")
+rep("const ICA=[","const ICA=[[/bandeira/,'certo'],[/estaleiro|botinho/,'navio'],[/Junte/,'moeda'],")
+rep("S.bordo.l?34:14","S.bordo.l?CLS[S.fr.l[S.fr.at].k].cam:CLS[S.fr.l[S.fr.at].k].cam2")
+rep("#vt{display:none}","""#barco{display:none;right:16px;bottom:102px;width:54px;height:54px}body.bordo #barco{display:grid}#barco .ic{width:32px;height:32px}body.leme #barco{right:20px;bottom:112px}body.leme #alf{right:92px;bottom:112px}
+#barco::before,body.bordo #arma::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--c,#e0a01f) calc(var(--v,100)*1%),#1a0a0399 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
+#barco.meio{--b:#f0b04a;--b2:#d98a24}#barco.mal{--b:#ef7355;--b2:#c93a20;animation:bate_ .8s infinite alternate}@keyframes bate_{to{transform:scale(1.09)}}
+#arma em{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:1px 8px 1px 5px;border-radius:10px;background:#33190b;color:#ffe9bd;font:800 14px/1.25 Barlow,sans-serif;z-index:1}#arma em .ic{width:14px!important;height:14px!important;margin:0;fill:#ffe9bd}
+body.semcanhao.bordo #arma{display:none!important}
+.nbs{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:2px 0 14px}.nb{display:grid;grid-template-columns:24px 66px 1fr 44px;align-items:center;gap:6px;font-size:15px;font-weight:700}.nb .ic{width:22px;height:22px;margin:0}.nb u{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--c) calc(var(--v)*1%),#5a341c55 0);box-shadow:inset 0 0 0 1.5px #6b3a2266}.nb b{text-align:right}
+.nota{font-size:12px;line-height:1.2;font-weight:600;opacity:.85}.cst .f{color:#b23a1e}.gr.acn{margin-bottom:12px}.gr.seis{grid-template-columns:repeat(6,1fr);gap:10px}.volta{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 16px 4px 8px;margin:0 0 10px;border:0;border-radius:20px;background:#33190b;color:#ffe9bd;font:800 15px Barlow,sans-serif}.volta .ic{width:24px;height:24px;margin:0;fill:#ffe9bd}
+#vt{display:none}""")
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},INI,CXS,CLE,criaI,zeraI:someI,temPainel:()=>painel,rendeI,rendeN,afundaI,acRend,zonaP,get EP(){return EP},set EP(v){EP=v},")
+rep("for(const k in ARMA){const g=new THREE.Group(),m=mod(k,g);m.rotation","for(const k in CLS){const g=CLS[k].g,v=g.visible;g.visible=true;s.add(g);const b=new THREE.Box3().setFromObject(g),e=b.getCenter(new V3()),z=b.getSize(new V3()).length();c.position.copy(e).add(new V3(1,.42,.75).normalize().multiplyScalar(z*2.1));c.lookAt(e);R.render(s,c);g2.clearRect(0,0,112,112);g2.drawImage(R.domElement,0,0);THUMB['n_'+k]=cv2.toDataURL();nv.add(g);g.visible=v}for(const k in ARMA){const g=new THREE.Group(),m=mod(k,g);m.rotation")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
