@@ -25,6 +25,8 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 - Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html` e `arte.json`).
 - Lista do que fazer: https://claude.ai/artifact/PzYVc9Xpy8hMCPLXFjJPDg (única lista; marcar lá o que terminar e passar para "Já pronto").
 
+- Ideias só guardadas, fora do jogo: `IDEIAS.md`.
+
 ## Como o jogo é montado
 `index.html` é GERADO. Não editar à mão.
 1. `fonte/base.html`: o Lida v14, intocado.
@@ -54,7 +56,7 @@ Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W i
 - Vento, maré e correnteza saem do relógio do jogo (nada salvo). Maré: ciclo de 12,4 h, sobe e desce 0,3. Vento de cara nunca para o navio (metade da velocidade).
 
 ## Frota pedida pelo dono (uma por vez, nesta ordem)
-Desenho completo (frota, painel no mar, avaria, balas, postos, estaleiro, ordem e decisões): https://claude.ai/artifact/7eYuki2u9Xh82edsYD55h2. É proposta: NÃO programar nem modelar antes de o dono aprovar. Ler as marcações e comentários dele lá antes de começar.
+Desenho completo (frota, painel no mar, avaria, balas, postos, estaleiro, ordem e decisões): https://claude.ai/artifact/7eYuki2u9Xh82edsYD55h2. APROVADO pelo dono em 27/12/2026 ("pode fazer tudo"), com as sugestões que estão lá. Seguir a ordem da página. Ele edita a página: ler as mudanças antes de cada passo.
 Regra do dono (26/12/2026): trancar a embarcação é função do capitão ou de quem ele autorizar; se ficou aberta, o assalto é consequência, com o dono no jogo ou fora. Nunca guardar sozinha na docagem. NENHUM texto do jogo (aviso, dica, fala, loja) pode contar ou lembrar disso.
 1. Botinho: só ele, bem pequeno, pouca carga. É com ele que se começa.
 2. Barco de um mastro e uma vela: ele mais dois, um pouco mais de carga.
