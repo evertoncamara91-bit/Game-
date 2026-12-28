@@ -375,6 +375,11 @@ rep("new THREE.MeshBasicMaterial({color:0xf2fffb,transparent:true,opacity:.6})",
 rep("const NB=TOQUE?14:24","const NB=TOQUE?6:10")
 rep("O3.scale.set(k?-1:1,1,1);O3.updateMatrix();BB","{const e=alt(b.x,b.z)<AG+.6||P.z>205?.0001:.7;O3.scale.set(k?-e:e,e,e)}O3.updateMatrix();BB")
 rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},fere,CB,")
+# ===== jogo dentro de um desenho de giz de cera (28/12/2026): opção no botão Imagem =====
+rep("// ---------- níveis: o automático desce sozinho",open(P+'giz.js').read()+"// ---------- níveis: o automático desce sozinho")
+rep("window.pronto=true;$('go').disabled=false;","if(GF.modo==='giz')ligaGiz(1);window.pronto=true;$('go').disabled=false;")
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},ligaGiz,andaGiz,gzM,get gzP(){return gzP},")
+rep("body.semcanhao.bordo #arma{","body.giz #noite{opacity:.12!important}body.semcanhao.bordo #arma{")
 rep("body.semcanhao.bordo #arma{display:none!important}","body.semcanhao.bordo #arma,body.nada #arma,body.nada #bconstr{display:none!important}")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

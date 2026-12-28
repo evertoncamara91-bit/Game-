@@ -2,7 +2,7 @@
 // GF.n = nível da imagem: 0 leve, 1 bonito, 2 máximo. Tudo que é caro só existe do 1 para cima (define RICO)
 const lsG=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const GF={modo:lsG('mare_img')||'auto',n:0,teto:TOQUE?1:2,mats:[]};
-{const x=R.getContext();GF.pode=R.capabilities.isWebGL2&&!!(x.getExtension('EXT_color_buffer_float')||x.getExtension('EXT_color_buffer_half_float'));const a=lsG('mare_imga');GF.n=!GF.pode?0:GF.modo==='auto'?min(GF.teto,a===null?GF.teto:+a):+GF.modo}
+{const x=R.getContext();GF.pode=R.capabilities.isWebGL2&&!!(x.getExtension('EXT_color_buffer_float')||x.getExtension('EXT_color_buffer_half_float'));const a=lsG('mare_imga');GF.n=!GF.pode?0:GF.modo==='giz'?0:GF.modo==='auto'?min(GF.teto,a===null?GF.teto:+a):+GF.modo}
 // uma textura só, sem emenda: R e G = inclinação (mapa de normais), B = rugosidade, A = altura
 const tNR=(()=>{const n=256,H=new Float32Array(n*n),h=(a,b)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s)},v=(x,y,p)=>{const i=floor(x),j=floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),w=g*g*(3-2*g),q=(a,b)=>h((a%p+p)%p+p*3.1,(b%p+p)%p+7.7);return lerp(lerp(q(i,j),q(i+1,j),u),lerp(q(i,j+1),q(i+1,j+1),u),w)};
   const O=[[8,.46],[16,.26],[33,.16],[67,.12]],B=new Float32Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0;for(const [p,a] of O)s+=v(i/n*p,j/n*p,p)*a;H[j*n+i]=s;B[j*n+i]=v(i/n*11+3,j/n*11,11)*.6+v(i/n*37,j/n*37+5,37)*.4}
@@ -59,9 +59,12 @@ const RFX={t:{value:null},m:{value:new THREE.Matrix4()},k:{value:0},ab:{value:ne
 const CALMA='#include <lights_fragment_end>\nreflectedLight.directSpecular=.09*(1.-exp(-reflectedLight.directSpecular*2.));';
 function ricaAgua(m){const k0=m.customProgramCacheKey(),f0=m.onBeforeCompile;m.defines={...m.defines};if(GF.n)m.defines.RICO='';GF.mats.push(m);
   m.onBeforeCompile=(s,r)=>{f0.call(m,s,r);Object.assign(s.uniforms,{nr:{value:tNR},rfT:RFX.t,rfM:RFX.m,rfK:RFX.k,rfA:RFX.ab,rfC:RFX.ac,ta:aguaU.t});
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n#ifdef RICO\nvarying vec3 vOP;varying vec4 vRf;uniform mat4 rfM;\n#endif').replace('#include <project_vertex>','#ifdef RICO\nvOP=(modelMatrix*vec4(transformed,1.)).xyz;vRf=rfM*vec4(vOP,1.);\n#endif\n#include <project_vertex>');
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n#if defined(RICO)||defined(GIZA)\nvarying vec3 vOP;varying vec4 vRf;uniform mat4 rfM;\n#endif').replace('#include <project_vertex>','#if defined(RICO)||defined(GIZA)\nvOP=(modelMatrix*vec4(transformed,1.)).xyz;vRf=rfM*vec4(vOP,1.);\n#endif\n#include <project_vertex>');
     s.fragmentShader=s.fragmentShader.replace('void main() {',`#ifdef RICO
 ${NORMG}varying vec4 vRf;uniform sampler2D rfT;uniform float rfK,ta;uniform vec3 rfA,rfC;
+#endif
+#if defined(GIZA)&&!defined(RICO)
+varying vec3 vOP;uniform sampler2D nr;uniform float ta;
 #endif
 void main() {
 vec2 ond=vec2(0.);`).replace('#include <normal_fragment_maps>',`#ifdef RICO

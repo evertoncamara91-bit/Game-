@@ -180,7 +180,7 @@ body.bordo #cav,body.bordo #bconstr{display:none!important}body.bordo #arma{righ
 #barco::before,body.bordo #arma::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--c,#e0a01f) calc(var(--v,100)*1%),#1a0a0399 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
 #barco.meio{--b:#f0b04a;--b2:#d98a24}#barco.mal{--b:#ef7355;--b2:#c93a20;animation:bate_ .8s infinite alternate}@keyframes bate_{to{transform:scale(1.09)}}
 #arma em{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:1px 8px 1px 5px;border-radius:10px;background:#33190b;color:#ffe9bd;font:800 14px/1.25 Barlow,sans-serif;z-index:1}#arma em .ic{width:14px!important;height:14px!important;margin:0;fill:#ffe9bd}
-body.semcanhao.bordo #arma,body.nada #arma,body.nada #bconstr{display:none!important}
+body.giz #noite{opacity:.12!important}body.semcanhao.bordo #arma,body.nada #arma,body.nada #bconstr{display:none!important}
 .nbs{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:2px 0 14px}.nb{display:grid;grid-template-columns:24px 66px 1fr 44px;align-items:center;gap:6px;font-size:15px;font-weight:700}.nb .ic{width:22px;height:22px;margin:0}.nb u{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--c) calc(var(--v)*1%),#5a341c55 0);box-shadow:inset 0 0 0 1.5px #6b3a2266}.nb b{text-align:right}
 .nota{font-size:12px;line-height:1.2;font-weight:600;opacity:.85}.cst .f{color:#b23a1e}.gr.acn{margin-bottom:12px}.gr.seis{grid-template-columns:repeat(6,1fr);gap:10px}.volta{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 16px 4px 8px;margin:0 0 10px;border:0;border-radius:20px;background:#33190b;color:#ffe9bd;font:800 15px Barlow,sans-serif}.volta .ic{width:24px;height:24px;margin:0;fill:#ffe9bd}
 #vt{display:none}#vt path{stroke:#e6fbff;stroke-width:6;filter:drop-shadow(0 0 2px #06303f) drop-shadow(0 1px 1px #06303f);transition:opacity .4s}body.leme #vt{display:block}@media(pointer:fine){body.leme #joy{display:block;pointer-events:none}}
@@ -246,7 +246,7 @@ const MAT=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),MA
 // GF.n = nível da imagem: 0 leve, 1 bonito, 2 máximo. Tudo que é caro só existe do 1 para cima (define RICO)
 const lsG=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const GF={modo:lsG('mare_img')||'auto',n:0,teto:TOQUE?1:2,mats:[]};
-{const x=R.getContext();GF.pode=R.capabilities.isWebGL2&&!!(x.getExtension('EXT_color_buffer_float')||x.getExtension('EXT_color_buffer_half_float'));const a=lsG('mare_imga');GF.n=!GF.pode?0:GF.modo==='auto'?min(GF.teto,a===null?GF.teto:+a):+GF.modo}
+{const x=R.getContext();GF.pode=R.capabilities.isWebGL2&&!!(x.getExtension('EXT_color_buffer_float')||x.getExtension('EXT_color_buffer_half_float'));const a=lsG('mare_imga');GF.n=!GF.pode?0:GF.modo==='giz'?0:GF.modo==='auto'?min(GF.teto,a===null?GF.teto:+a):+GF.modo}
 // uma textura só, sem emenda: R e G = inclinação (mapa de normais), B = rugosidade, A = altura
 const tNR=(()=>{const n=256,H=new Float32Array(n*n),h=(a,b)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s)},v=(x,y,p)=>{const i=floor(x),j=floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),w=g*g*(3-2*g),q=(a,b)=>h((a%p+p)%p+p*3.1,(b%p+p)%p+7.7);return lerp(lerp(q(i,j),q(i+1,j),u),lerp(q(i,j+1),q(i+1,j+1),u),w)};
   const O=[[8,.46],[16,.26],[33,.16],[67,.12]],B=new Float32Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0;for(const [p,a] of O)s+=v(i/n*p,j/n*p,p)*a;H[j*n+i]=s;B[j*n+i]=v(i/n*11+3,j/n*11,11)*.6+v(i/n*37,j/n*37+5,37)*.4}
@@ -303,9 +303,12 @@ const RFX={t:{value:null},m:{value:new THREE.Matrix4()},k:{value:0},ab:{value:ne
 const CALMA='#include <lights_fragment_end>\nreflectedLight.directSpecular=.09*(1.-exp(-reflectedLight.directSpecular*2.));';
 function ricaAgua(m){const k0=m.customProgramCacheKey(),f0=m.onBeforeCompile;m.defines={...m.defines};if(GF.n)m.defines.RICO='';GF.mats.push(m);
   m.onBeforeCompile=(s,r)=>{f0.call(m,s,r);Object.assign(s.uniforms,{nr:{value:tNR},rfT:RFX.t,rfM:RFX.m,rfK:RFX.k,rfA:RFX.ab,rfC:RFX.ac,ta:aguaU.t});
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n#ifdef RICO\nvarying vec3 vOP;varying vec4 vRf;uniform mat4 rfM;\n#endif').replace('#include <project_vertex>','#ifdef RICO\nvOP=(modelMatrix*vec4(transformed,1.)).xyz;vRf=rfM*vec4(vOP,1.);\n#endif\n#include <project_vertex>');
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n#if defined(RICO)||defined(GIZA)\nvarying vec3 vOP;varying vec4 vRf;uniform mat4 rfM;\n#endif').replace('#include <project_vertex>','#if defined(RICO)||defined(GIZA)\nvOP=(modelMatrix*vec4(transformed,1.)).xyz;vRf=rfM*vec4(vOP,1.);\n#endif\n#include <project_vertex>');
     s.fragmentShader=s.fragmentShader.replace('void main() {',`#ifdef RICO
 ${NORMG}varying vec4 vRf;uniform sampler2D rfT;uniform float rfK,ta;uniform vec3 rfA,rfC;
+#endif
+#if defined(GIZA)&&!defined(RICO)
+varying vec3 vOP;uniform sampler2D nr;uniform float ta;
 #endif
 void main() {
 vec2 ond=vec2(0.);`).replace('#include <normal_fragment_maps>',`#ifdef RICO
@@ -1825,7 +1828,7 @@ k=mix(k,k*k*(3.-2.*k),.07);float y=dot(k,vec3(.299,.587,.114));k=mix(vec3(y),k,m
 vec2 q=v-.5;k*=1.-dot(q,q)*.3;gl_FragColor=vec4(k+(ig-.5)/255.,1.);}`);
 const vpA=new THREE.Matrix4(),vpB=new THREE.Matrix4();let mbP=0,pfC=0,cenA=null;
 function alvosP(){R.getDrawingBufferSize(U_.px.value);const w=U_.px.value.x,h=U_.px.value.y,k=w+'x'+h+GF.n;if(PF.k===k)return;for(const n of ['c','o','l','m','g'])PF[n]?.dispose();PF.k=k;const dt_=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);PF.c=alvoG(w,h,{depthBuffer:true,depthTexture:dt_,samples:GF.n>1||R.getPixelRatio()<2?4:2});PF.o=alvoG(w/2,h/2,{type:THREE.UnsignedByteType});for(const n of ['l','m','g'])PF[n]=alvoG(w/4,h/4);pAO.defines.NS=GF.n>1?12:7;pAO.needsUpdate=true}
-function pinta(dt){if(CRI){R.render(criaC,camR);return}const cen=DEN?casa:scene;if(!DEN){cam.updateMatrixWorld();vista(dt)}GMAR.value=AG+aguaU.m.value;domo.material.uniforms.hd.value=GF.n?1:0;arV(dt);if(!GF.n){R.render(cen,cam);return}
+function pinta(dt){if(CRI){R.render(criaC,camR);return}const cen=DEN?casa:scene;if(!DEN){cam.updateMatrixWorld();vista(dt)}GMAR.value=AG+aguaU.m.value;domo.material.uniforms.hd.value=GF.n?1:0;arV(dt);if(GF.giz){pintaGiz(dt,cen);return}if(!GF.n){R.render(cen,cam);return}
   if(!DEN){ceuHD(dt);reflexo()}alvosP();const u=U_,w=PF.c.width,h=PF.c.height,ns=R.autoClear;R.setRenderTarget(PF.c);R.clear();R.render(cen,cam);const pr=cam.projectionMatrix.elements;
   u.c.value=PF.c.texture;u.d.value=PF.c.depthTexture;u.nf.value.set(cam.near,cam.far);u.pj.value.set(pr[0],pr[5]);u.iv.value.copy(cam.matrixWorld);
   vpA.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);const ok=rodando&&!DEN&&!MI.on&&!MI.L&&!painel&&cenA===cen&&dt>0;u.pv.value.copy(ok?vpB:vpA);vpB.copy(vpA);cenA=cen;u.mb.value=ok?min(.7,.42*(1/60)/max(.004,dt)):0;const P=S.eu;u.eu.value.set(P.x,eu.position.y+1,P.z,S.bordo?C.oz*1.15+2:S.mont?2.6:1.5);
@@ -1839,11 +1842,87 @@ const facho=new THREE.Mesh(new THREE.CylinderGeometry(.5,7,62,18,1,true).transla
 const NOIT=[rvM,rcM,espu,rtM_P,...ESP,...POC.map(p=>p.m)].map(o=>o.material).filter((m,i,L)=>L.indexOf(m)===i).map(m=>[m,m.color.clone()]);let noiL=-1;
 let goT=0;function arV(dt){if(abs(luz-noiL)>.01){noiL=luz;for(const [m,c] of NOIT)m.color.copy(c).multiplyScalar(1-.72*luz)}const T=aguaU.t.value;facho.visible=facho2.visible=luz>.05;if(facho.visible){facho.rotation.y=T*.45;facho2.rotation.y=T*.45+PI;facho.material.uniforms.k.value=luz*(S.chuva>0?.34:.22)}
   if(S.bordo&&NAU.v>5&&!painel&&(goT-=dt)<0){goT=.05;const [x,z]=nvM((random()<.5?-1:1)*C.ox*.35,C.oz*.86),r=S.nav.r,f=NAU.v*.12,l=(random()-.5)*4;pof(x,AG+.25+aguaU.m.value,z,cos(r)*l+sin(r)*f,1.2+random()*f*1.6,-sin(r)*l+cos(r)*f,.75,.06+random()*.1,0xf4fffb)}}
+// ===================== GIZ: o jogo dentro de um desenho de giz de cera. O mundo começa em papel branco e ganha cor por onde se passa =====================
+// Leve de propósito: um grão só (o tNR que já existia), cor chapada, sem reflexo, sem raios e sem desfoque.
+GF.giz=false;
+{const C=THREE.ShaderChunk,a=C.opaque_fragment;if(!a||!a.includes('gl_FragColor'))throw new Error('giz');
+ // cada coisa sai com a cor dela, em dois tons: luz e sombra azul. Capim avisa pelo alfa que não quer contorno
+ C.opaque_fragment=`#ifdef GIZ
+{vec3 a=diffuseColor.rgb;float ya=dot(a,vec3(.3,.59,.11));a=clamp(ya+(a-ya)*1.3,0.,1.);float am=smoothstep(.10,.34,min(a.r,a.g)-a.b)*smoothstep(.25,.5,a.g)*smoothstep(-.10,.10,a.r-a.g);a=mix(a,ya*vec3(1.62,.98,.34),am*.6);
+#if NUM_DIR_LIGHTS>0
+vec3 S=directionalLights[0].color;float sm=max(S.r,max(S.g,S.b)),nt=1.-smoothstep(.4,1.3,sm);
+#ifdef GIZP
+float K=.9;
+#else
+float K=dot(reflectedLight.directDiffuse,vec3(.333))*3.14159/(max(.004,dot(diffuseColor.rgb,vec3(.333)))*max(sm,1.4*nt));
+#endif
+vec3 tS=mix(vec3(1.),S/max(sm,.01),.65*(1.-nt));
+#ifdef GIZA
+{vec2 p=vOP.xz;float n=texture2D(nr,vec2(p.x*.021+ta*.004,p.y*.062-ta*.003)).a,m=texture2D(nr,vec2(p.x*.0071-ta*.002,p.y*.017)).a;a=mix(a,a*vec3(.62,.80,.95),smoothstep(.50,.53,m)*.55);a=mix(a,vec3(.62,.90,.98),smoothstep(.70,.73,n)*.6);}
+outgoingLight=a*tS*mix(1.,.17,nt)*mix(vec3(1.),vec3(.8,.9,1.5),nt);
+#else
+vec3 som=a*mix(vec3(.36,.42,.78),vec3(.17,.21,.46),nt)+mix(vec3(.010,.018,.065),vec3(.004,.008,.03),nt);
+outgoingLight=mix(som,a*mix(tS*(1.+.14*smoothstep(.62,.68,K)),vec3(1.1,.74,.40),nt),smoothstep(.20,.27,K));
+#endif
+#else
+outgoingLight=a;
+#endif
+outgoingLight+=totalEmissiveRadiance*.5;}
+#endif
+`+a+`
+#ifdef GIZG
+gl_FragColor.a=.5;
+#endif
+`}
+// liga e desliga nos materiais (o que nasce depois é pego na passada seguinte)
+let gzT=0;function marcaGiz(){for(const c of [scene,casa])c.traverse(o=>{const m=o.material;if(!m||!m.isMeshLambertMaterial&&!m.isMeshPhongMaterial)return;const D=m.defines||={};if(GF.giz===('GIZ' in D))return;if(GF.giz){D.GIZ='';if(m===MATG)D.GIZG='';if(m.isMeshPhongMaterial)D[GF.mats.includes(m)?'GIZA':'GIZP']=''}else for(const k of ['GIZ','GIZG','GIZA','GIZP'])delete D[k];m.needsUpdate=true})}
+// ---- papel e cor: um quadradinho de 4 m para cada pedaço do mundo; só isto é salvo
+const GW=100,GH=160,gzM=new Uint8Array(GW*GH),gzX=new THREE.DataTexture(gzM,GW,GH,THREE.RedFormat);gzX.minFilter=gzX.magFilter=THREE.LinearFilter;gzX.unpackAlignment=1;gzX.needsUpdate=true;
+let gzS=null,gzR=0,gzG=0,gzP=0,gzV=.3;
+function leGiz(){if(gzS===S)return;gzS=S;gzR=0;gzM.fill(0);if(S.gz)try{const b=b64(S.gz);for(let i=0;i<gzM.length;i++)gzM[i]=b[i>>3]>>(i&7)&1?255:0}catch(e){}contaGiz();gzX.needsUpdate=true}
+function contaGiz(){let n=0;for(let i=0;i<gzM.length;i++)n+=gzM[i]>200;gzP=n/gzM.length}
+function andaGiz(dt){leGiz();if(!rodando||DEN||CRI)return;const P=S.eu,R0=S.bordo?52:S.mont?25:19;gzR+=(R0-gzR)*min(1,dt*.55);const r=gzR,ci=(P.x+200)/4-.5,cj=(P.z+200)/4-.5,q=r/4;let mu=false;
+ for(let j=max(0,floor(cj-q));j<=min(GH-1,ceil(cj+q));j++)for(let i=max(0,floor(ci-q));i<=min(GW-1,ceil(ci+q));i++){const d=hypot(i-ci,j-cj)*4,k=j*GW+i,al=255*sm(r,r*.55,d);if(al>gzM[k]){gzM[k]=min(al,gzM[k]+dt*620+1);mu=true}}
+ if(mu)gzX.needsUpdate=true;if((gzG-=dt)<0){gzG=2;contaGiz();const b=new Uint8Array(GW*GH/8);for(let i=0;i<gzM.length;i++)if(gzM[i]>200)b[i>>3]|=1<<(i&7);let s='';for(const v of b)s+=String.fromCharCode(v);S.gz=btoa(s)}}
+// ---- nuvens de giz: desenhadas uma vez, em bolas; vermelho = onde tem nuvem, verde = sombra dela
+const gzN=(()=>{const W=1536,H=384,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);let s=11;const r=()=>(s=s*16807%2147483647)/2147483647,bola=(x,y,q,f)=>{for(const d of [-W,0,W]){g.fillStyle=f;g.beginPath();g.arc(x+d,y,q,0,7);g.fill()}};
+ for(let n=0;n<9;n++){const cx=(n+.2+r()*.6)*W/9,cy=H-26-r()*60,t=34+r()*62,B=[];for(let i=0;i<34;i++){const u=r(),v=(r()+r()+r())/1.5-1;B.push([cx+v*t*1.7*(1-.55*u),cy-u*t*1.05,t*(.14+.2*r())*(1.15-.5*u)])}B.sort((a,b)=>a[1]-b[1]);for(const [x,y,q] of B){bola(x,y,q,'#ffff00');bola(x-q*.12,y-q*.2,q*.9,'#ff0000')}}
+ const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t})();
+const GZ={c:null,k:''},gzU={c:{value:null},d:{value:null},nr:{value:tNR},nu:{value:gzN},mp:{value:gzX},px:{value:new THREE.Vector2()},nf:{value:new THREE.Vector2()},pj:{value:new THREE.Vector2()},iv:{value:new THREE.Matrix4()},cp:{value:new V3()},eu:{value:new V3()},pc:{value:0},tu:{value:0},t:{value:0},nt:{value:0},ch:{value:0},cb:{value:new THREE.Color()},lw:{value:1},nb:{value:0},nm:{value:new THREE.Matrix4()},nc:{value:new V3()}};
+const pGZ=passe(gzU,`uniform sampler2D c,d,nr,nu,mp;uniform vec2 px,nf,pj;uniform mat4 iv;uniform vec3 cp,eu,cb;uniform float pc,tu,t,nt,ch,lw,nb;uniform mat4 nm;uniform vec3 nc;
+float zv(float d){return nf.x*nf.y/(nf.y-(nf.y-nf.x)*d);}
+vec3 srgb(vec3 x){x=clamp(x,0.,1.);return mix(x*12.92,1.055*pow(max(x,vec3(1e-5)),vec3(1./2.4))-.055,step(vec3(.0031308),x));}
+void main(){float D=texture2D(d,v).r,z=zv(D);vec4 C=texture2D(c,v);vec3 rd=(iv*vec4((v*2.-1.)/pj,-1.,0.)).xyz,W=cp+rd*z;bool ceu=D>.99995;
+// onde o giz risca: chão, parede ou céu, sempre preso no mundo para não escorregar com a câmera
+vec2 q;float e;vec3 n=normalize(rd);if(ceu){q=vec2(atan(n.z,n.x),asin(clamp(n.y,-1.,1.)))*.5;e=log2(256.*px.y/pj.y);}
+else{vec3 Q=(nb>.5&&W.y>-.75&&distance(W.xz,nc.xy)<nc.z)?(nm*vec4(W,1.)).xyz:W;vec3 N=abs(cross(dFdx(Q),dFdy(Q)));q=N.y>N.x*.8&&N.y>N.z*.8?Q.xz:N.x>N.z?Q.zy:Q.xy;e=log2(256.*z*px.y*2./pj.y);}
+float f=floor(e),k0=exp2(-f);vec4 g=mix(texture2D(nr,q*k0),texture2D(nr,q*k0*.5),e-f);
+vec2 r=vec2(q.x*.82+q.y*.57,q.y*.82-q.x*.57);vec2 rs=vec2(r.x*.6,r.y*6.6);float s=mix(texture2D(nr,rs*k0).a,texture2D(nr,rs*k0*.5).a,e-f);float gf=mix(texture2D(nr,q*k0*2.7+.37).a,texture2D(nr,q*k0*1.35+.37).a,e-f);
+vec3 k=C.rgb;float nuv=0.;
+if(ceu){float y=dot(k,vec3(.3,.59,.11));k=max(vec3(0.),y+(k-y)*mix(1.6,1.2,nt));k=mix(k,k*vec3(.80,.90,1.16),(1.-nt)*smoothstep(-.05,.12,k.b-k.r));vec2 u=vec2(atan(n.z,n.x)/6.28318+t*.0004,asin(clamp(n.y,-1.,1.))/1.0472);if(u.y>0.&&u.y<1.){vec2 w=(g.rg-.5)*.0016;vec4 m=texture2D(nu,vec2(u.x,u.y)+w);nuv=smoothstep(.42,.58,m.r)*(1.-ch*.4);vec3 br=mix(vec3(1.),cb,.35)*mix(1.,.13,nt);k=mix(k,mix(br,mix(k,br,.62),smoothstep(.45,.6,m.g/max(m.r,.01))),nuv);}}
+k=srgb(k);
+// contorno: salto de distância e troca de cor, falhado pelo grão
+float L=0.;vec2 o=px*lw;vec2 wb=(g.rg-.5)*px*2.2;if(!ceu||n.y<.6){float a=0.,b=0.,mn=z,gr=C.a;vec4 A[4];for(int i=0;i<4;i++){vec2 u=v+wb+vec2(i<2?1.:-1.,i==0||i==2?1.:-1.)*o;float w=zv(texture2D(d,u).r);A[i]=vec4(texture2D(c,u).rgb,w);mn=min(mn,w);gr=min(gr,texture2D(c,u).a);}
+float z0=min(z,1500.);a=abs(A[0].w+A[3].w-2.*z0)+abs(A[1].w+A[2].w-2.*z0);L=smoothstep(.045,.11,a/mn);b=length(sqrt(max(A[0].rgb,0.))-sqrt(max(A[3].rgb,0.)))+length(sqrt(max(A[1].rgb,0.))-sqrt(max(A[2].rgb,0.)));if(!ceu)L=max(L,smoothstep(.34,.62,b)*.6*smoothstep(60.,20.,z));L*=step(.93,gr);L*=mix(1.,.45,smoothstep(40.,220.,mn));}
+L*=smoothstep(.20,.46,gf);
+vec3 pap=vec3(.962,.940,.890)*(1.+(g.a-.5)*.05);pap=mix(pap,vec3(.13,.14,.21)*(1.+(g.a-.5)*.3),nt*.92);
+// quanto deste pedaço já foi pintado
+float m=ceu?pc:texture2D(mp,(W.xz+200.)/vec2(400.,640.)).r;if(!ceu&&(abs(W.x)>200.||W.z<-200.||W.z>440.))m=pc;m=max(m,tu);if(!ceu)m=max(m,smoothstep(2.6,1.6,distance(W,eu)));
+float bd=(ceu?texture2D(nr,vec2(r.x*.5,r.y*2.6)).a*.75+texture2D(nr,q*.35).a*.25:texture2D(nr,vec2(r.x*.017,r.y*.15)).a*.6+texture2D(nr,q*.03).a*.25+s*.15),p=m<.004?0.:smoothstep(bd-.03,bd+.05,m*1.1-.05);
+// tinta: o papel aparece nas falhas do giz
+float luz_=dot(k,vec3(.3,.59,.11));float cg=s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe;vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));tin=mix(tin,mix(vec3(.10,.12,.30),k*.35,.35),L*.86);
+// papel: só o lápis, com risquinho onde tem sombra
+float hs=smoothstep(.45,.62,abs(fract((r.y)*k0*30.)-.5)*2.)*smoothstep(.50,.30,luz_)*.28*smoothstep(.3,.5,g.a);vec3 lap=mix(pap,mix(vec3(.30,.31,.38),vec3(.62,.64,.74),nt),clamp(L*.8+(ceu?nuv*0.:hs),0.,1.));
+gl_FragColor=vec4(mix(lap,tin,p),1.);}`);
+function pintaGiz(dt,cen){if((gzT-=dt)<0){gzT=.5;marcaGiz()}andaGiz(dt);const v2=gzU.px.value;R.getDrawingBufferSize(v2);const w=v2.x,h=v2.y,k=w+'x'+h;if(GZ.k!==k){GZ.k=k;GZ.c?.depthTexture?.dispose();GZ.c?.dispose();GZ.c=alvoG(w,h,{depthBuffer:true,depthTexture:new THREE.DepthTexture(w,h,THREE.UnsignedIntType),samples:2})}
+ nuv.visible=false;estrelas.visible=luz>.05;const hd=domo.material.uniforms.hd;hd.value=0;R.setRenderTarget(GZ.c);R.clear();R.render(cen,cam);nuv.visible=estrelas.visible=true;const e=cam.projectionMatrix.elements,u=gzU;u.c.value=GZ.c.texture;u.d.value=GZ.c.depthTexture;v2.set(1/w,1/h);u.nf.value.set(cam.near,cam.far);u.pj.value.set(e[0],e[5]);u.iv.value.copy(cam.matrixWorld);u.cp.value.copy(cam.position);u.eu.value.copy(eu.position).y+=.9;
+ u.nb.value=S.bordo?1:0;if(S.bordo){u.nm.value.copy(nv.matrixWorld).invert();u.nc.value.set(S.nav.x,S.nav.z,C.oz*1.35)}u.tu.value=!rodando||DEN?1:0;gzV+=(cl(.52+gzP*7)-gzV)*min(1,dt*.6);u.pc.value=gzV;u.t.value=aguaU.t.value;u.nt.value=DEN?0:luz;u.ch.value=S.chuva>0?1:0;u.cb.value.copy(ceuU.b.value);u.lw.value=max(.8,h/620);roda_(pGZ,null)}
+function ligaGiz(v){v=!!v&&GF.pode;if(v===GF.giz)return;GF.giz=v;if(v)nivelG(0);marcaGiz();document.body.classList.toggle('giz',v);nuv.visible=true}
 // ---------- níveis: o automático desce sozinho quando o aparelho não aguenta
 const NOMEG=['Leve','Bonito','Máximo'];
 function nivelG(n){n=GF.pode?n:0;if(n===GF.n&&GF.ok)return;GF.ok=1;GF.n=n;PF.k='';for(const m of GF.mats){if(n)m.defines.RICO='';else delete m.defines.RICO;m.needsUpdate=true}if(!n)rfV=RFX.k.value=0;ceuR=9}
 function caiG(){if(GF.modo!=='auto'||!GF.n)return false;nivelG(GF.n-1);lsG('mare_imga',GF.n);return true}
-const btG=document.createElement('button');btG.id='img_';const txG=()=>btG.textContent='Imagem: '+(GF.modo==='auto'?'automática':NOMEG[GF.n].toLowerCase());btG.onclick=()=>{const o=['auto','0','1','2'],m=o[(o.indexOf(GF.modo)+1)%4];GF.modo=m;lsG('mare_img',m);if(m==='auto')lsG('mare_imga',GF.teto);nivelG(m==='auto'?GF.teto:+m);txG()};txG();$('ini').appendChild(btG);if(!GF.pode)btG.hidden=true;
+const btG=document.createElement('button');btG.id='img_';const txG=()=>btG.textContent='Imagem: '+(GF.modo==='giz'?'giz de cera':GF.modo==='auto'?'automática':NOMEG[GF.n].toLowerCase());btG.onclick=()=>{const o=['auto','giz','0','1','2'],m=o[(o.indexOf(GF.modo)+1)%5];GF.modo=m;lsG('mare_img',m);if(m==='auto')lsG('mare_imga',GF.teto);ligaGiz(m==='giz');if(m!=='giz')nivelG(m==='auto'?GF.teto:+m);txG()};txG();$('ini').appendChild(btG);if(!GF.pode)btG.hidden=true;
 for(const o of []){if(!ART[o.k])continue;const m=mod(o.k);m.position.set(o.x,chao(o.x,o.z)+(o.y||0),o.z);m.rotation.y=(o.r||0)*PI/180;m.scale.setScalar(o.s||1)}fixaSolidos();
 const TAU=PI*2;
 // ===================== NADO: quem sabe nada, quem não sabe não entra =====================
@@ -1980,7 +2059,7 @@ addEventListener('pagehide',()=>rodando&&salvar());document.addEventListener('vi
 const acorda=()=>{if(AC&&AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{})};addEventListener('pointerup',acorda,true);
 $('c').addEventListener('webglcontextlost',e=>{e.preventDefault();if(rodando)salvar();window.__caiu=1;setTimeout(()=>{if(window.__caiu)location.reload()},2500)});$('c').addEventListener('webglcontextrestored',()=>location.reload());
 function comeca(){if(rodando)return;rodando=true;document.body.classList.add('on');modoB();$('ini').hidden=true;CAM.yaw=temSave?S.eu.r:PI*.93;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}hud()}
-window.pronto=true;$('go').disabled=false;$('go').textContent=temSave?'Continuar':'Ir para o porto';$('novo').hidden=!temSave;$('go').onclick=()=>S.per?comeca():(som(1,.01),abreCria(true));
+if(GF.modo==='giz')ligaGiz(1);window.pronto=true;$('go').disabled=false;$('go').textContent=temSave?'Continuar':'Ir para o porto';$('novo').hidden=!temSave;$('go').onclick=()=>S.per?comeca():(som(1,.01),abreCria(true));
 $('novo').onclick=()=>{if($('novo').dataset.ok){S=NOVO();temSave=false;ARV.forEach(a=>porArv(a,1));refazGado();refazRoca();refazCon();refazBichos();verObras();abreCria(true)}else{$('novo').dataset.ok=1;$('novo').textContent='Apagar este jogo?'}};
-if(location.hash==='#debug')window.__g={get MI(){return MI},fere,CB,SOL,ROP,CLE,CSC,bate,empurraS,flutua,larg,bdN,POC,novoFuro,furaVela,pinta,GF,nivelG,caiG,RFX,alt,LIVRE,relevo,alt1,costa,estouro,get AMB(){return AMB},ambiente,setAC:a=>{AC=a;AMB=null;RUI=null;RUV=[]},INI,CXS,CLE,criaI,zeraI:someI,temPainel:()=>painel,rendeI,rendeN,afundaI,acRend,zonaP,get EP(){return EP},set EP(v){EP=v},VTO,MR,rosa,corre,ventoEm,horaM,aguaU,onda,saida,ve,raioT,get vel(){return vel},RO,abreR,fechaR,pegaW,casasW,condW,qualP,tiroW,quedaW,entraM,envelheceW,desgasta,poeW,arrumaW,consertaW,retiraW,meusW,IMAS,COSW,atira,AL,golpeia,sacar,troca,NAU,ARMR,BRANCA,compraW,golpe,pertoW,CINT,AW,mkBandido,BN,nvM,nvL,preN,get C(){return C},CLS,get VELA(){return VELA},get CANH(){return CANH},get hN(){return hN},vesteN,novaNau,noCais,nauA,efN,danoN,avariaN,quebraM,afundaN,carga,cabeP,acFr,trocaB,MES,noPorto,revN,soma,saida,embarca,desce,timaoOn,timaoOff,bordada,dispara,TI,BRL,GP2,deck,alt,costa,ILH,CAIS,VI,BAU,nv,PJ,TAV,FER,TRA,EST_,verMeta,HP,assenta,get hRoot(){return hRoot},veste,FICHA,EUF,gente,juca,zefa,gp,EU,get CRI(){return CRI},abreCria,fechaCria,poe,sorteia,criaC,camR,CABS,AW,corpo,empunha,passada,monta,get S(){return S},quadro,passa,dormir,comeca,acoes,K,J,CAM,R,scene,cam,L,ARV,PED,ROC,META,verRoca,verObras,refazGado,refazRoca,refazCon,construir,colocar,girar,desmancha,preso,meuEm,LOTE,ITEM,get fant(){return fant},fantasma,salvar,get porque(){return porque},set constr(v){constr=v},set rotC(v){rotC=v},set segura(v){segura=v},get atual(){return atual},abre,fecha,PV,AR,mira,tocou,get marc(){return marc},get vou(){return vou},get vel(){return vel},refazBichos,LOOT,VIS,get BC(){return BC},get CAO(){return CAO},entra,sai,montaCasa,casa,CE,PO,CX,CM,tocouC,entraJa(){DEN=true;casa.add(eu)},saiJa(){DEN=false;scene.add(eu)},get den(){return DEN},get vouC(){return vouC},get BP(){return BP},abreL,fechaL,chamaLonge,preve,VT,TOR,cameraL,MI,BN,AL,ES_,CB,ARMA,sacar,guarda,troca,recarrega,atira,mkBandido,chamaOnda,limpaBN,armas,raioT,CULT,cresce,ritmo,colhe,FA,RS,riaD,naPt,ptY,TP,tapete,get BOIS(){return BOIS},amanhece,THREE};
+if(location.hash==='#debug')window.__g={get MI(){return MI},ligaGiz,andaGiz,gzM,get gzP(){return gzP},fere,CB,SOL,ROP,CLE,CSC,bate,empurraS,flutua,larg,bdN,POC,novoFuro,furaVela,pinta,GF,nivelG,caiG,RFX,alt,LIVRE,relevo,alt1,costa,estouro,get AMB(){return AMB},ambiente,setAC:a=>{AC=a;AMB=null;RUI=null;RUV=[]},INI,CXS,CLE,criaI,zeraI:someI,temPainel:()=>painel,rendeI,rendeN,afundaI,acRend,zonaP,get EP(){return EP},set EP(v){EP=v},VTO,MR,rosa,corre,ventoEm,horaM,aguaU,onda,saida,ve,raioT,get vel(){return vel},RO,abreR,fechaR,pegaW,casasW,condW,qualP,tiroW,quedaW,entraM,envelheceW,desgasta,poeW,arrumaW,consertaW,retiraW,meusW,IMAS,COSW,atira,AL,golpeia,sacar,troca,NAU,ARMR,BRANCA,compraW,golpe,pertoW,CINT,AW,mkBandido,BN,nvM,nvL,preN,get C(){return C},CLS,get VELA(){return VELA},get CANH(){return CANH},get hN(){return hN},vesteN,novaNau,noCais,nauA,efN,danoN,avariaN,quebraM,afundaN,carga,cabeP,acFr,trocaB,MES,noPorto,revN,soma,saida,embarca,desce,timaoOn,timaoOff,bordada,dispara,TI,BRL,GP2,deck,alt,costa,ILH,CAIS,VI,BAU,nv,PJ,TAV,FER,TRA,EST_,verMeta,HP,assenta,get hRoot(){return hRoot},veste,FICHA,EUF,gente,juca,zefa,gp,EU,get CRI(){return CRI},abreCria,fechaCria,poe,sorteia,criaC,camR,CABS,AW,corpo,empunha,passada,monta,get S(){return S},quadro,passa,dormir,comeca,acoes,K,J,CAM,R,scene,cam,L,ARV,PED,ROC,META,verRoca,verObras,refazGado,refazRoca,refazCon,construir,colocar,girar,desmancha,preso,meuEm,LOTE,ITEM,get fant(){return fant},fantasma,salvar,get porque(){return porque},set constr(v){constr=v},set rotC(v){rotC=v},set segura(v){segura=v},get atual(){return atual},abre,fecha,PV,AR,mira,tocou,get marc(){return marc},get vou(){return vou},get vel(){return vel},refazBichos,LOOT,VIS,get BC(){return BC},get CAO(){return CAO},entra,sai,montaCasa,casa,CE,PO,CX,CM,tocouC,entraJa(){DEN=true;casa.add(eu)},saiJa(){DEN=false;scene.add(eu)},get den(){return DEN},get vouC(){return vouC},get BP(){return BP},abreL,fechaL,chamaLonge,preve,VT,TOR,cameraL,MI,BN,AL,ES_,CB,ARMA,sacar,guarda,troca,recarrega,atira,mkBandido,chamaOnda,limpaBN,armas,raioT,CULT,cresce,ritmo,colhe,FA,RS,riaD,naPt,ptY,TP,tapete,get BOIS(){return BOIS},amanhece,THREE};
 </script></body></html>
