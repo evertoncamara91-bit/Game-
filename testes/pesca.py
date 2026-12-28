@@ -15,7 +15,7 @@ for(const k in lug){vai(0,-40,10);for(let i=0;i<60;i++){g.J.y=1;q(4)}g.J.y=0;vai
 {const n=S.varas[0].d,p=S.inv.peixe;for(let i=0;i<10;i++){ch();q(5);if(t()==='Pescar')g.atual.f()}ok('pescou',S.inv.peixe>p,S.inv.peixe-p);ok('gastou',S.varas[0].d<n,S.varas[0].d.toFixed(0))}
 window.__fer=0;{const e=document.querySelector('#fazer');q(5);window.__fer='vara';q(10);foto();window.__fer=null}
 // fazer
-S.varas=[];Object.assign(S.inv,{galho:0,fibra:0,tecido:0,linha:0});{const a=g.ARV?g.ARV.find(a=>Math.abs(a.x)<60&&a.z>20&&a.z<120):null;if(a){vai(a.x+1.4,a.z);if(t()==='Cortar árvore'){g.atual.f();await new Promise(r=>setTimeout(r,2000))}}ok('árvore dá galho e fibra',S.inv.galho>=2&&S.inv.fibra>=2,t()+' '+S.inv.galho+' '+S.inv.fibra);S.inv.galho=2;S.inv.fibra=2}
+S.varas=[];Object.assign(S.inv,{galho:0,fibra:0,tecido:0,linha:0});{const a=g.ARV?g.ARV.find(a=>Math.abs(a.x)<60&&a.z>20&&a.z<120):null;S.fer.machado=1;if(a){vai(a.x+(a.R||.45)+.9,a.z);if(/^Cortar/.test(t()||'')){g.atual.f();await new Promise(r=>setTimeout(r,2000))}}ok('árvore dá galho e fibra',S.inv.galho>=2&&S.inv.fibra>=1,t()+' '+S.inv.galho+' '+S.inv.fibra);S.inv.galho=2;S.inv.fibra=2}
 const cq=x=>{const b=document.querySelector('#pn '+x);b&&b.click();return !!b},cat=k=>document.querySelector(`#pn [data-cat="${k}"]`);
 g.abre('alf');ok('abre no alforje, sem receitas',!document.querySelector('#pn [data-vp]')&&!cat('pesca'));ok('aba Criar mostra as categorias',cq('[data-aba="1"]')&&document.querySelectorAll('#pn [data-cat]').length===4);
 const ab=k=>{if(cat(k).getAttribute('aria-expanded')!=='true')cat(k).click();return cat(k).getAttribute('aria-expanded')==='true'&&document.querySelectorAll('#pn [aria-expanded=true]').length===1};

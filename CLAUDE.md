@@ -56,6 +56,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 18. Projeto só no papel, ler antes de fazer cada parte (o dono edita): Black Flag e equipamentos https://claude.ai/artifact/1L3qzphoKHzMgZv5kJRJ1X ; lojas, casas e fazenda https://claude.ai/artifact/1omtaNuKwd7UW4XWMWLyUg ; economia com preços testados https://claude.ai/artifact/CxEdnVguJkeFKpgwFzuhQq .
 
 19. Alforje (28/12/2026): `fonte/criar.js`, abas Alforje e Criar; receitas por categoria em `CATS`, uma aberta de cada vez. Receita de bancada aparece só como lembrete de onde se faz.
+20. Ofício (28/12/2026): `fonte/oficio.js`. Rendimento por classe da árvore (`a.c`: f fina, m média, g grossa, x gigante, só com machado de ferro) em `RARV`; pedra e veio em `rendP` (veio com `q=1` é rico). Ferramenta tosca (`S.tos`, 80 golpes, feita na aba Criar) quebra; a de ferro (`S.fd` golpes que restam, `S.fm` máximo, começa em 500) perde o fio e se conserta na forja, perdendo 10% do máximo a cada conserto. Gravetos de arbusto e pedras do campo: `S.col` guarda o que foi pego e volta em dias. É a base das lojas.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
@@ -99,6 +100,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
 - `testes/fisica.py`: 108 conferências de sólidos, flutuação, danos e das sete embarcações.
 - `testes/nado.py`: 29 conferências do nado, do chapéu e dos bichos na água. `testes/pesca.py`: 27 da vara e da aba Criar de pesca.
+- `testes/oficio.py`: 25 conferências de árvore, pedra, mina e ferramentas.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
