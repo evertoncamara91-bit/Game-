@@ -52,11 +52,12 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 14. Brilho (28/12/2026): o dono reclamou de brilhos na tela. Nada de poeira brilhante, auréola grande em lampião, espuma acesa à noite ou reflexo que acende triângulo inteiro. Tetos: `CALMA` (água) e o teto suave no fim de `rica`. Rio e mar ficam lisos em z=200 (emenda). Pixel quebrado é barrado em `torta`, `pCL` e `pFI`.
 15. Giz de cera (28/12/2026): `fonte/giz.js`, opção "giz de cera" no botão Imagem (`GF.modo==='giz'`, `ligaGiz`). O mundo começa em papel branco com lápis e ganha cor por onde se passa (`gzM`, 100x160 quadradinhos de 4 m, salvo em `S.gz`). Cor em dois tons no trecho `GIZ` do `opaque_fragment`; contorno, risco e papel em `pGZ`; o grão é o `tNR` (nenhuma textura nova pesada, regra do dono). Risco preso no mundo, e preso no navio quando se está a bordo. É o visual padrão desde 28/12/2026 (`mare_img2`). No quadro 4 o jogo confere se o aparelho desenhou; se não, tenta mais simples e por fim volta ao antigo. Ideias aprovadas para depois: dano que mostra o papel e botão de foto. O link pode ir na bio do Instagram dele; o jogo NÃO deve citar o dono nem a arte dele.
 16. Telas (28/12/2026): `python3 fonte/arte/papel.py` desenha as peças em `fonte/ui/` (botões, placas, quadro, logo) e reduz as letras (Kalam `GizT` e Caveat Brush `GizB`, licença OFL); `fonte/papel.css` entra por último e manda nos estilos antigos. Cor de tinta `#23305e`, papel `#fbf5e6`. Peça nova: usar `--placa`, `--placav`, `--placaz`, `--ct`, `--ce`, `--painel`.
-17. Mapa (28/12/2026): `fonte/mapa.js` mostra a arte do dono inteira, SEM zoom (regra dele), só com a marca de onde se está: nada de nomes, listas, lojas ou ícones (terra se vê pela placa no lugar). `python3 fonte/arte/mapa.py` faz `mapa.webp` (terceiro arquivo do artifact) a partir de `fonte/arte/mapa_guia.jpg`: o que existe em cor, o resto no lápis. Região nova: polígono em `COR` e pontos em `MGR`. O terreno grande futuro segue essa arte.
+17. Mapa (28/12/2026): `fonte/mapa.js` mostra a arte do dono inteira, SEM zoom (regra dele), só com a marca de onde se está: nada de nomes, listas, lojas ou ícones (terra se vê pela placa no lugar). `python3 fonte/arte/mapa.py` faz `mapa.webp` (terceiro arquivo do artifact) a partir de `fonte/arte/mapa_guia.jpg`: o que existe em cor, o resto no lápis. A arte é deitada (1316x728) desde 28/12/2026 à noite, enviada por ele. Região nova: polígono em `COR` e pontos em `MGR`. O terreno grande futuro segue essa arte.
 18. Projeto só no papel, ler antes de fazer cada parte (o dono edita): Black Flag e equipamentos https://claude.ai/artifact/1L3qzphoKHzMgZv5kJRJ1X ; lojas, casas e fazenda https://claude.ai/artifact/1omtaNuKwd7UW4XWMWLyUg ; economia com preços testados https://claude.ai/artifact/CxEdnVguJkeFKpgwFzuhQq .
 
 19. Alforje (28/12/2026): `fonte/criar.js`, abas Alforje e Criar; receitas por categoria em `CATS`, uma aberta de cada vez. Receita de bancada aparece só como lembrete de onde se faz.
 20. Ofício (28/12/2026): `fonte/oficio.js`. Rendimento por classe da árvore (`a.c`: f fina, m média, g grossa, x gigante, só com machado de ferro) em `RARV`; pedra e veio em `rendP` (veio com `q=1` é rico). Ferramenta tosca (`S.tos`, 80 golpes, feita na aba Criar) quebra; a de ferro (`S.fd` golpes que restam, `S.fm` máximo, começa em 500) perde o fio e se conserta na forja, perdendo 10% do máximo a cada conserto. Gravetos de arbusto e pedras do campo: `S.col` guarda o que foi pego e volta em dias. É a base das lojas.
+21. Fogo e comida (28/12/2026): `fonte/fogo.js`, painel `fogo` (`abreFg('fogao'|'rancho'|fogueira)`). Fogueira montada em Criar (`S.fgs`, até 3, 5 gravetos e 4 pedras, chão seco, chuva apaga); espeto gasta 1 graveto (`ESPT`). Fogão de casa (`S.fgo` = horas de fogo) só cozinha com lenha e panela: 1 madeira = 3 pratos, 1 graveto = 1. Panela `S.pan` (300 pratos): forja, $90, ou velha ao revirar (certa até a terceira vez). Pratos em `PRATO`. O fogo do acampamento do rancho nunca apaga. Vender prato na taverna fica para a parte das lojas.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
@@ -94,13 +95,14 @@ Passos da página já no jogo: 1 a 4. Próximo: 5 (tripulação nos postos), dep
 
 ## Testes
 Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor na raiz: `python3 -m http.server 8771`.
-- `testes/tudo.py`: 108 conferências, tem que dar 108 de 108.
+- `testes/tudo.py`: 109 conferências, tem que dar 109 de 109.
 - `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
 - `testes/frota.py`: 41 conferências da frota, do estaleiro e do navio inimigo. `testes/macaco.py 1 mar`: toques ao acaso no mar.
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
 - `testes/fisica.py`: 108 conferências de sólidos, flutuação, danos e das sete embarcações.
 - `testes/nado.py`: 29 conferências do nado, do chapéu e dos bichos na água. `testes/pesca.py`: 27 da vara e da aba Criar de pesca.
 - `testes/oficio.py`: 25 conferências de árvore, pedra, mina e ferramentas.
+- `testes/fogo.py`: 42 conferências de fogueira, fogão, panela e pratos.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
