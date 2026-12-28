@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pt import *
 JS=r"""async()=>{const g=__g,S=g.S,R=[],F=[],ok=(n,c,x='')=>R.push([!!c,n,String(x)]),P=S.eu,B=document.getElementById('img_'),esp=n=>new Promise(r=>setTimeout(r,n)),x=g.R.getContext();window.__para=true;
 const q=n=>{for(let i=0;i<n;i++)g.quadro(1/30)},foto=()=>{for(let i=0;i<3;i++)g.pinta(.03);F.push(g.R.domElement.toDataURL('image/jpeg',.9))},conta=()=>g.gzM.reduce((a,b)=>a+(b>200),0);
-B.click();ok('botão',g.GF.giz&&B.textContent==='Imagem: giz de cera',B.textContent);foto();g.comeca();S.h=10;S.chuva=0;S.fome=S.sede=S.ene=90;ok('começa em papel',conta()===0);
+ok('já abre em giz',g.GF.giz&&B.textContent==='Imagem: giz de cera',B.textContent);foto();g.comeca();S.h=10;S.chuva=0;S.fome=S.sede=S.ene=90;ok('começa em papel',conta()===0);
 P.x=3;P.z=214;q(5);for(let i=0;i<60;i++){q(1);g.andaGiz(1/30)}const a=conta();ok('cor nasce em volta',a>10,a);for(let i=0;i<120;i++){P.x=3-i*.25;q(1);g.andaGiz(1/30)}const b=conta();ok('andar pinta mais',b>a*1.3,a+' > '+b);
 S.fr.l.length=0;S.fr.l.push(g.novaNau('medio',6));g.noCais(0);Object.assign(S.nav,{x:-20,z:300,r:1.3});S.bordo={x:0,z:-8.24,r:0,l:1};g.J.y=1;g.CAM.yaw=1.3;g.CAM.pit=.28;for(let i=0;i<150;i++){q(1);g.andaGiz(1/30)}foto();ok('navegar pinta o mar',conta()>b*1.6,conta());g.J.y=0;
 S.bordo=null;S.nav.z=300;P.x=0;P.z=-9.5;q(5);for(let i=0;i<40;i++){q(1);g.andaGiz(1/30)}g.CAM.yaw=0;q(20);foto();g.entra();await esp(900);q(20);foto();ok('dentro de casa',g.den);g.sai();await esp(900);q(5);

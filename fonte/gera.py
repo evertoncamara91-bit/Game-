@@ -377,9 +377,32 @@ rep("O3.scale.set(k?-1:1,1,1);O3.updateMatrix();BB","{const e=alt(b.x,b.z)<AG+.6
 rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},fere,CB,")
 # ===== jogo dentro de um desenho de giz de cera (28/12/2026): opção no botão Imagem =====
 rep("// ---------- níveis: o automático desce sozinho",open(P+'giz.js').read()+"// ---------- níveis: o automático desce sozinho")
-rep("window.pronto=true;$('go').disabled=false;","if(GF.modo==='giz')ligaGiz(1);window.pronto=true;$('go').disabled=false;")
+rep("window.pronto=true;$('go').disabled=false;","if(GF.modo==='giz')ligaGiz(1);if(R.capabilities.isWebGL2)btG.hidden=false;window.pronto=true;$('go').disabled=false;")
 rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},ligaGiz,andaGiz,gzM,get gzP(){return gzP},")
 rep("body.semcanhao.bordo #arma{","body.giz #noite{opacity:.12!important}body.semcanhao.bordo #arma{")
+rep("dia:1,h:6.5","dia:1,h:8")
+# ===== telas em papel e giz (28/12/2026): troca as peças de madeira e couro, as letras e a logo =====
+import re as _re,base64 as _b6
+s=_re.sub(r'\bBarlow\b(?![A-Za-z0-9+/]{4})','GizT',s);s=s.replace('Rye,serif','GizB,serif')
+_u=lambda n,t:'url(data:'+t+';base64,'+_b6.b64encode(open(P+'ui/'+n,'rb').read()).decode()+')'
+for _n in ('bt','ba','base','pomo','placa','painel','ct','ce'):
+    s,_q=_re.subn(r'--'+_n+r':url\(data:image/webp;base64,[A-Za-z0-9+/=]+\)',lambda m:'--'+_n+':'+_u(_n+'.webp','image/webp'),s);assert _q==1,(_n,_q)
+s,_q=_re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis[^>]*>','',s);assert _q==1
+_i=s.index('</style>',s.index('/* luneta */'));s=s[:_i]+"@font-face{font-family:GizT;src:"+_u('letra.woff2','font/woff2')+" format('woff2');font-weight:100 900;size-adjust:97%;ascent-override:92%;descent-override:30%}@font-face{font-family:GizB;src:"+_u('titulo.woff2','font/woff2')+" format('woff2')}:root{--placav:"+_u('placav.webp','image/webp')+";--placaz:"+_u('placaz.webp','image/webp')+";--logo:"+_u('logo.webp','image/webp')+"}"+open(P+'papel.css').read()+s[_i:]
+rep("Ícones: game-icons.net, CC BY 3.0</small>","Ícones: game-icons.net, CC BY 3.0. Letras: Kalam e Caveat Brush, OFL</small>")
+# mapa: papel onde ainda não se pintou, cor onde já
+rep("g.drawImage(mapaBase,(ox+HALF-W/2/e)*ME,(oz+HALF-H/2/e)*ME,W/e*ME,H/e*ME,0,0,W,H);","g.drawImage(mapaBase,(ox+HALF-W/2/e)*ME,(oz+HALF-H/2/e)*ME,W/e*ME,H/e*ME,0,0,W,H);if(GF.giz)papelMapa(g,ox,oz,W,H,e);")
+rep("g.fillStyle=l.cla?'#ead8b4':'#2b170ce8';g.fill();g.lineWidth=sel?3.5:1.8;g.strokeStyle=sel?'#ff7a2b':'#b98f55'","g.fillStyle=l.cla?'#f7bd35':'#fffdf6';g.fill();g.lineWidth=sel?4:2.5;g.strokeStyle=sel?'#e2452e':'#23305e'")
+rep("g.fillStyle=l.cla?'#6b3514':'#f7e7c4';g.fill(P2","g.fillStyle='#23305e';g.fill(P2")
+rep("g.lineWidth=4;g.strokeStyle='#2b170c';g.lineJoin='round';g.strokeText('$'+l.p,x,y+r+14);g.fillStyle='#ffd15c'","g.lineWidth=4;g.strokeStyle='#fffdf6';g.lineJoin='round';g.strokeText('$'+l.p,x,y+r+14);g.fillStyle='#23305e'")
+rep("g.strokeStyle=t?'#f6bd38':'#fff2d6'","g.strokeStyle=t?'#f08a2c':'#23305e88'")
+# roleta de armas
+for _a,_b in (('#6d3a1c','#fffdf6'),('#99592c','#fbf5e6'),('#3f2a1c','#dcebf9'),('#5f452f','#cfe2f6'),('#c8822e','#f7c955'),('#f3c057','#f7bd35')):rep('stop-color="'+_a+'"','stop-color="'+_b+'"')
+rep('<circle r="197" fill="#2b1409"/><circle r="194" fill="#7a4622"/><circle r="194" fill="none" stroke="#c8953c" stroke-width="2.5"/><circle r="173" fill="#2b1409"/>','<circle r="197" fill="#23305e"/><circle r="193" fill="#2f7fd0"/><circle r="173" fill="#23305e"/>')
+rep('stroke="#e9c98a" stroke-opacity="${k?.55:.22}"','stroke="#2f7fd0" stroke-opacity="${k?.8:.35}"')
+rep('stroke="#1a0a03" stroke-opacity=".7" stroke-width="7"','stroke="#23305e" stroke-width="8"')
+rep("fill=\"${qualP(k)>.75?'#fff1cf':qualP(k)>.5?'#ffbf4a':'#ff7d55'}\"","style=\"fill:${qualP(k)>.75?'#23305e':qualP(k)>.5?'#b8720c':'#cf3b25'}\"")
+rep("qualP(k)>.75?'':qualP(k)>.5?'#ffbf4a':'#ff8d66'","qualP(k)>.75?'':qualP(k)>.5?'#ffe08a':'#ffd0c0'")
 rep("body.semcanhao.bordo #arma{display:none!important}","body.semcanhao.bordo #arma,body.nada #arma,body.nada #bconstr{display:none!important}")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

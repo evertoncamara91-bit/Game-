@@ -2,8 +2,8 @@ import sys,asyncio;sys.path.insert(0,__import__('os').path.dirname(__import__('o
 from pt import *
 # níveis da imagem: botão, descida automática, giro da tela, placa que falha, troca de cena
 JS=r"""async()=>{const g=__g,S=g.S,R=[],ok=(n,c,x='')=>R.push([c?'ok ':'FALHA',n,x]),q=(n)=>{for(let i=0;i<n;i++){g.quadro(1/30);g.pinta(1/30)}},esp=n=>new Promise(r=>setTimeout(r,n)),x=g.R.getContext(),cor=()=>{g.pinta(1/60);const b=new Uint8Array(4),w=x.drawingBufferWidth,h=x.drawingBufferHeight;let t=0;for(const [a,c] of [[.5,.5],[.2,.8],[.8,.3]]){x.readPixels(w*a|0,h*c|0,1,1,x.RGBA,x.UNSIGNED_BYTE,b);t+=b[0]+b[1]+b[2]}return t};window.__para=true;
-const B=document.getElementById('img_');ok('começa automática, no bonito',g.GF.modo==='auto'&&g.GF.n===1,B.textContent);
-const t=[];for(let i=0;i<5;i++){B.click();t.push(B.textContent+g.GF.n);await esp(5);ok('imagem não fica preta: '+B.textContent,cor()>60)}ok('botão passa pelos cinco',t.join()==='Imagem: giz de cera0,Imagem: leve0,Imagem: bonito1,Imagem: máximo2,Imagem: automática1',t.join());
+const B=document.getElementById('img_');ok('começa em giz',g.GF.giz&&g.GF.modo==='giz',B.textContent);B.click();ok('começa automática, no bonito',g.GF.modo==='auto'&&g.GF.n===1,B.textContent);
+const t=[];for(let i=0;i<5;i++){B.click();t.push(B.textContent+g.GF.n);await esp(5);ok('imagem não fica preta: '+B.textContent,cor()>60)}ok('botão passa pelos cinco',t.join()==='Imagem: leve0,Imagem: bonito1,Imagem: máximo2,Imagem: giz de cera0,Imagem: automática1',t.join());
 g.comeca();S.per=S.per||{};S.h=10;S.chuva=0;q(5);ok('jogo aparece',cor()>60);
 ok('desce sozinha',g.caiG()&&g.GF.n===0&&localStorage.getItem('mare_imga')==='0'&&!g.caiG());ok('leve aparece',cor()>60);
 g.GF.modo='2';g.nivelG(2);ok('escolha do dono não desce',!g.caiG()&&g.GF.n===2);

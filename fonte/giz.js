@@ -12,13 +12,13 @@ float K=.9;
 #else
 float K=dot(reflectedLight.directDiffuse,vec3(.333))*3.14159/(max(.004,dot(diffuseColor.rgb,vec3(.333)))*max(sm,1.4*nt));
 #endif
-vec3 tS=mix(vec3(1.),S/max(sm,.01),.65*(1.-nt));
+float lk=clamp(.5*dot(directionalLights[0].direction,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz)),.05,.20);vec3 tS=mix(vec3(1.),S/max(sm,.01),.65*(1.-nt));
 #ifdef GIZA
 {vec2 p=vOP.xz;float n=texture2D(nr,vec2(p.x*.021+ta*.004,p.y*.062-ta*.003)).a,m=texture2D(nr,vec2(p.x*.0071-ta*.002,p.y*.017)).a;a=mix(a,a*vec3(.62,.80,.95),smoothstep(.50,.53,m)*.55);a=mix(a,vec3(.62,.90,.98),smoothstep(.70,.73,n)*.6);}
 outgoingLight=a*tS*mix(1.,.17,nt)*mix(vec3(1.),vec3(.8,.9,1.5),nt);
 #else
 vec3 som=a*mix(vec3(.36,.42,.78),vec3(.17,.21,.46),nt)+mix(vec3(.010,.018,.065),vec3(.004,.008,.03),nt);
-outgoingLight=mix(som,a*mix(tS*(1.+.14*smoothstep(.62,.68,K)),vec3(1.1,.74,.40),nt),smoothstep(.20,.27,K));
+outgoingLight=mix(som,a*mix(tS*(1.+.14*smoothstep(.62,.68,K)),vec3(1.1,.74,.40),nt),smoothstep(lk,lk+.07,K));
 #endif
 #else
 outgoingLight=a;
@@ -31,10 +31,10 @@ gl_FragColor.a=.5;
 #endif
 `}
 // liga e desliga nos materiais (o que nasce depois é pego na passada seguinte)
-let gzT=0;function marcaGiz(){for(const c of [scene,casa])c.traverse(o=>{const m=o.material;if(!m||!m.isMeshLambertMaterial&&!m.isMeshPhongMaterial)return;const D=m.defines||={};if(GF.giz===('GIZ' in D))return;if(GF.giz){D.GIZ='';if(m===MATG)D.GIZG='';if(m.isMeshPhongMaterial)D[GF.mats.includes(m)?'GIZA':'GIZP']=''}else for(const k of ['GIZ','GIZG','GIZA','GIZP'])delete D[k];m.needsUpdate=true})}
+let gzT=0;function marcaGiz(){for(const c of [scene,casa,criaC])c.traverse(o=>{const m=o.material;if(!m||!m.isMeshLambertMaterial&&!m.isMeshPhongMaterial)return;const D=m.defines||={};if(GF.giz===('GIZ' in D))return;if(GF.giz){D.GIZ='';if(m===MATG)D.GIZG='';if(m.isMeshPhongMaterial)D[GF.mats.includes(m)?'GIZA':'GIZP']=''}else for(const k of ['GIZ','GIZG','GIZA','GIZP'])delete D[k];m.needsUpdate=true})}
 // ---- papel e cor: um quadradinho de 4 m para cada pedaço do mundo; só isto é salvo
 const GW=100,GH=160,gzM=new Uint8Array(GW*GH),gzX=new THREE.DataTexture(gzM,GW,GH,THREE.RedFormat);gzX.minFilter=gzX.magFilter=THREE.LinearFilter;gzX.unpackAlignment=1;gzX.needsUpdate=true;
-let gzS=null,gzR=0,gzG=0,gzP=0,gzV=.3;
+let gzS=null,gzR=0,gzG=0,gzP=0,gzV=.3,gzA=0;
 function leGiz(){if(gzS===S)return;gzS=S;gzR=0;gzM.fill(0);if(S.gz)try{const b=b64(S.gz);for(let i=0;i<gzM.length;i++)gzM[i]=b[i>>3]>>(i&7)&1?255:0}catch(e){}contaGiz();gzX.needsUpdate=true}
 function contaGiz(){let n=0;for(let i=0;i<gzM.length;i++)n+=gzM[i]>200;gzP=n/gzM.length}
 function andaGiz(dt){leGiz();if(!rodando||DEN||CRI)return;const P=S.eu,R0=S.bordo?52:S.mont?25:19;gzR+=(R0-gzR)*min(1,dt*.55);const r=gzR,ci=(P.x+200)/4-.5,cj=(P.z+200)/4-.5,q=r/4;let mu=false;
@@ -44,11 +44,11 @@ function andaGiz(dt){leGiz();if(!rodando||DEN||CRI)return;const P=S.eu,R0=S.bord
 const gzN=(()=>{const W=1536,H=384,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);let s=11;const r=()=>(s=s*16807%2147483647)/2147483647,bola=(x,y,q,f)=>{for(const d of [-W,0,W]){g.fillStyle=f;g.beginPath();g.arc(x+d,y,q,0,7);g.fill()}};
  for(let n=0;n<9;n++){const cx=(n+.2+r()*.6)*W/9,cy=H-26-r()*60,t=34+r()*62,B=[];for(let i=0;i<34;i++){const u=r(),v=(r()+r()+r())/1.5-1;B.push([cx+v*t*1.7*(1-.55*u),cy-u*t*1.05,t*(.14+.2*r())*(1.15-.5*u)])}B.sort((a,b)=>a[1]-b[1]);for(const [x,y,q] of B){bola(x,y,q,'#ffff00');bola(x-q*.12,y-q*.2,q*.9,'#ff0000')}}
  const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t})();
-const GZ={c:null,k:''},gzU={c:{value:null},d:{value:null},nr:{value:tNR},nu:{value:gzN},mp:{value:gzX},px:{value:new THREE.Vector2()},nf:{value:new THREE.Vector2()},pj:{value:new THREE.Vector2()},iv:{value:new THREE.Matrix4()},cp:{value:new V3()},eu:{value:new V3()},pc:{value:0},tu:{value:0},t:{value:0},nt:{value:0},ch:{value:0},cb:{value:new THREE.Color()},lw:{value:1},nb:{value:0},nm:{value:new THREE.Matrix4()},nc:{value:new V3()}};
-const pGZ=passe(gzU,`uniform sampler2D c,d,nr,nu,mp;uniform vec2 px,nf,pj;uniform mat4 iv;uniform vec3 cp,eu,cb;uniform float pc,tu,t,nt,ch,lw,nb;uniform mat4 nm;uniform vec3 nc;
+const GZ={c:null,k:'',s:2,n:0},gzU={c:{value:null},d:{value:null},nr:{value:tNR},nu:{value:gzN},mp:{value:gzX},px:{value:new THREE.Vector2()},nf:{value:new THREE.Vector2()},pj:{value:new THREE.Vector2()},of:{value:new THREE.Vector2()},iv:{value:new THREE.Matrix4()},cp:{value:new V3()},eu:{value:new V3()},pc:{value:0},tu:{value:0},t:{value:0},nt:{value:0},ch:{value:0},cb:{value:new THREE.Color()},lw:{value:1},nb:{value:0},ca:{value:0},nm:{value:new THREE.Matrix4()},nc:{value:new V3()}};
+const pGZ=passe(gzU,`uniform sampler2D c,d,nr,nu,mp;uniform vec2 px,nf,pj,of;uniform mat4 iv;uniform vec3 cp,eu,cb;uniform float pc,tu,t,nt,ch,lw,nb,ca;uniform mat4 nm;uniform vec3 nc;
 float zv(float d){return nf.x*nf.y/(nf.y-(nf.y-nf.x)*d);}
 vec3 srgb(vec3 x){x=clamp(x,0.,1.);return mix(x*12.92,1.055*pow(max(x,vec3(1e-5)),vec3(1./2.4))-.055,step(vec3(.0031308),x));}
-void main(){float D=texture2D(d,v).r,z=zv(D);vec4 C=texture2D(c,v);vec3 rd=(iv*vec4((v*2.-1.)/pj,-1.,0.)).xyz,W=cp+rd*z;bool ceu=D>.99995;
+void main(){float D=texture2D(d,v).r,z=zv(D);vec4 C=texture2D(c,v);vec3 rd=(iv*vec4((v*2.-1.+of)/pj,-1.,0.)).xyz,W=cp+rd*z;bool ceu=D>.99995;
 // onde o giz risca: chão, parede ou céu, sempre preso no mundo para não escorregar com a câmera
 vec2 q;float e;vec3 n=normalize(rd);if(ceu){q=vec2(atan(n.z,n.x),asin(clamp(n.y,-1.,1.)))*.5;e=log2(256.*px.y/pj.y);}
 else{vec3 Q=(nb>.5&&W.y>-.75&&distance(W.xz,nc.xy)<nc.z)?(nm*vec4(W,1.)).xyz:W;vec3 N=abs(cross(dFdx(Q),dFdy(Q)));q=N.y>N.x*.8&&N.y>N.z*.8?Q.xz:N.x>N.z?Q.zy:Q.xy;e=log2(256.*z*px.y*2./pj.y);}
@@ -63,14 +63,18 @@ float z0=min(z,1500.);a=abs(A[0].w+A[3].w-2.*z0)+abs(A[1].w+A[2].w-2.*z0);L=smoo
 L*=smoothstep(.20,.46,gf);
 vec3 pap=vec3(.962,.940,.890)*(1.+(g.a-.5)*.05);pap=mix(pap,vec3(.13,.14,.21)*(1.+(g.a-.5)*.3),nt*.92);
 // quanto deste pedaço já foi pintado
-float m=ceu?pc:texture2D(mp,(W.xz+200.)/vec2(400.,640.)).r;if(!ceu&&(abs(W.x)>200.||W.z<-200.||W.z>440.))m=pc;m=max(m,tu);if(!ceu)m=max(m,smoothstep(2.6,1.6,distance(W,eu)));
+float m=ceu?pc:texture2D(mp,(W.xz+200.)/vec2(400.,640.)).r;if(!ceu&&(abs(W.x)>200.||W.z<-200.||W.z>440.))m=pc;m=tu<0.?0.:max(m,tu);if(!ceu)m=max(m,smoothstep(2.6,1.6,distance(W,eu)*(tu<0.?1.25:1.)));
 float bd=(ceu?texture2D(nr,vec2(r.x*.5,r.y*2.6)).a*.75+texture2D(nr,q*.35).a*.25:texture2D(nr,vec2(r.x*.017,r.y*.15)).a*.6+texture2D(nr,q*.03).a*.25+s*.15),p=m<.004?0.:smoothstep(bd-.03,bd+.05,m*1.1-.05);
 // tinta: o papel aparece nas falhas do giz
-float luz_=dot(k,vec3(.3,.59,.11));float cg=s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe;vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));tin=mix(tin,mix(vec3(.10,.12,.30),k*.35,.35),L*.86);
+float luz_=dot(k,vec3(.3,.59,.11));float cg=s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe*(1.-ca*.6);vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));tin=mix(tin,mix(vec3(.10,.12,.30),k*.35,.35),L*.86);
 // papel: só o lápis, com risquinho onde tem sombra
 float hs=smoothstep(.45,.62,abs(fract((r.y)*k0*30.)-.5)*2.)*smoothstep(.50,.30,luz_)*.28*smoothstep(.3,.5,g.a);vec3 lap=mix(pap,mix(vec3(.30,.31,.38),vec3(.62,.64,.74),nt),clamp(L*.8+(ceu?nuv*0.:hs),0.,1.));
 gl_FragColor=vec4(mix(lap,tin,p),1.);}`);
-function pintaGiz(dt,cen){if((gzT-=dt)<0){gzT=.5;marcaGiz()}andaGiz(dt);const v2=gzU.px.value;R.getDrawingBufferSize(v2);const w=v2.x,h=v2.y,k=w+'x'+h;if(GZ.k!==k){GZ.k=k;GZ.c?.depthTexture?.dispose();GZ.c?.dispose();GZ.c=alvoG(w,h,{depthBuffer:true,depthTexture:new THREE.DepthTexture(w,h,THREE.UnsignedIntType),samples:2})}
- nuv.visible=false;estrelas.visible=luz>.05;const hd=domo.material.uniforms.hd;hd.value=0;R.setRenderTarget(GZ.c);R.clear();R.render(cen,cam);nuv.visible=estrelas.visible=true;const e=cam.projectionMatrix.elements,u=gzU;u.c.value=GZ.c.texture;u.d.value=GZ.c.depthTexture;v2.set(1/w,1/h);u.nf.value.set(cam.near,cam.far);u.pj.value.set(e[0],e[5]);u.iv.value.copy(cam.matrixWorld);u.cp.value.copy(cam.position);u.eu.value.copy(eu.position).y+=.9;
- u.nb.value=S.bordo?1:0;if(S.bordo){u.nm.value.copy(nv.matrixWorld).invert();u.nc.value.set(S.nav.x,S.nav.z,C.oz*1.35)}u.tu.value=!rodando||DEN?1:0;gzV+=(cl(.52+gzP*7)-gzV)*min(1,dt*.6);u.pc.value=gzV;u.t.value=aguaU.t.value;u.nt.value=DEN?0:luz;u.ch.value=S.chuva>0?1:0;u.cb.value.copy(ceuU.b.value);u.lw.value=max(.8,h/620);roda_(pGZ,null)}
-function ligaGiz(v){v=!!v&&GF.pode;if(v===GF.giz)return;GF.giz=v;if(v)nivelG(0);marcaGiz();document.body.classList.toggle('giz',v);nuv.visible=true}
+function pintaGiz(dt,cen,cam_=cam){if((gzT-=dt)<0){gzT=.5;marcaGiz()}andaGiz(dt);const v2=gzU.px.value;R.getDrawingBufferSize(v2);const w=v2.x,h=v2.y,k=w+'x'+h;if(GZ.k!==k){GZ.k=k;GZ.c?.depthTexture?.dispose();GZ.c?.dispose();GZ.c=alvoG(w,h,{type:THREE.UnsignedByteType,colorSpace:THREE.SRGBColorSpace,depthBuffer:true,depthTexture:new THREE.DepthTexture(w,h,THREE.UnsignedIntType),samples:GZ.s})}
+ nuv.visible=false;estrelas.visible=luz>.05;const hd=domo.material.uniforms.hd;hd.value=0;R.setRenderTarget(GZ.c);R.clear();R.render(cen,cam_);nuv.visible=estrelas.visible=true;const e=cam_.projectionMatrix.elements,u=gzU;u.c.value=GZ.c.texture;u.d.value=GZ.c.depthTexture;v2.set(1/w,1/h);u.nf.value.set(cam_.near,cam_.far);u.pj.value.set(e[0],e[5]);u.of.value.set(e[8],e[9]);u.iv.value.copy(cam_.matrixWorld);u.cp.value.copy(cam_.position);u.eu.value.copy(eu.position).y+=.9;
+ u.nb.value=S.bordo?1:0;if(S.bordo){u.nm.value.copy(nv.matrixWorld).invert();u.nc.value.set(S.nav.x,S.nav.z,C.oz*1.35)}gzA=min(1,gzA+dt*.22);u.ca.value=DEN?1:0;u.tu.value=CRI?-1:DEN?1:!rodando?gzA*gzA*(3-2*gzA):0;gzV+=(cl(.52+gzP*7)-gzV)*min(1,dt*.6);u.pc.value=gzV;u.t.value=aguaU.t.value;u.nt.value=DEN||CRI?0:luz;u.ch.value=S.chuva>0?1:0;u.cb.value.copy(ceuU.b.value);u.lw.value=max(.8,h/620);roda_(pGZ,null);
+ // confere uma vez se o aparelho desenhou mesmo; se não, tenta mais simples, e por fim volta para o visual antigo
+ if(++GZ.n===4){const x=R.getContext(),b=new Uint8Array(4);let t=0;for(const [a,c] of [[.5,.5],[.2,.8],[.8,.8],[.3,.3],[.7,.2]]){x.readPixels(w*a|0,h*c|0,1,1,x.RGBA,x.UNSIGNED_BYTE,b);t+=b[0]+b[1]+b[2]}if(!t){GZ.n=0;GZ.k='';if(GZ.s)GZ.s=0;else{GF.modo='auto';ligaGiz(0);nivelG(GF.teto);txG()}}}}
+// mapa: o que ainda não foi pintado aparece como papel
+let gzC=null;function papelMapa(g,ox,oz,W,H,e){if(!gzC){gzC=document.createElement('canvas');gzC.width=GW;gzC.height=GH}const c=gzC.getContext('2d'),I=c.createImageData(GW,GH);for(let i=0;i<gzM.length;i++){I.data[i*4]=251;I.data[i*4+1]=245;I.data[i*4+2]=230;I.data[i*4+3]=(255-gzM[i])*.80}c.putImageData(I,0,0);g.imageSmoothingEnabled=true;const s=e*4;g.drawImage(gzC,W/2-(ox+200)*e,H/2-(oz+200)*e,GW*s,GH*s)}
+function ligaGiz(v){v=!!v&&R.capabilities.isWebGL2;if(v===GF.giz)return;GF.giz=v;if(v)nivelG(0);marcaGiz();document.body.classList.toggle('giz',v);nuv.visible=true}

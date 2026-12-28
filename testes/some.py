@@ -7,7 +7,7 @@ RA=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 s=open(RA+'/index.html').read();a="window.__g={get MI(){return MI},";assert s.count(a)==1
 open(RA+'/_t.html','w').write(s.replace(a,a+"__x:{GEO,ART,gm,THREE,scene,TIPOS,instA,VI:VIlv,CAIXAS,HOZ,ENX,instL,vista},"))
 N=int(sys.argv[1]) if len(sys.argv)>1 else 40;SE=int(sys.argv[2]) if len(sys.argv)>2 else 1;PA=sys.argv[3] if len(sys.argv)>3 else ''
-JS=r"""([n0,n1,se,h])=>{const g=__g,S=g.S,V=g.__x.VI,R=g.R,gl=R.getContext();if(!window.__ini){window.__ini=1;window.__para=true;g.comeca();g.nivelG(1);S.chuva=0}S.h=h;const out=[],W=gl.drawingBufferWidth,H=gl.drawingBufferHeight;
+JS=r"""([n0,n1,se,h])=>{const g=__g,S=g.S,V=g.__x.VI,R=g.R,gl=R.getContext();if(!window.__ini){window.__ini=1;window.__para=true;g.comeca();g.ligaGiz(0);g.nivelG(1);S.chuva=0}S.h=h;const out=[],W=gl.drawingBufferWidth,H=gl.drawingBufferHeight;
 let sd=se*7919+n0*31;const rnd=()=>(sd=(sd*16807+11)%2147483647)/2147483647;
 const foto=off=>{V.off=off;V.t=0;V.suj=true;V.n=-1;g.cam.updateMatrixWorld();g.__x.vista(0);R.shadowMap.needsUpdate=true;R.setRenderTarget(null);R.info.reset();R.render(g.scene,g.cam);const p=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,p);return[p,R.info.render.triangles,R.info.render.calls]};
 for(let i=n0;i<n1;i++){const a=i%4;S.eu.x=a===0?rnd()*340-170:rnd()*110-55;S.eu.z=a===0?rnd()*330-170:a===3?rnd()*60+10:195+rnd()*62;g.CAM.yaw=rnd()*6.28;g.CAM.pit=.08+rnd()*.5;for(let k=0;k<12;k++)g.quadro(1/30);

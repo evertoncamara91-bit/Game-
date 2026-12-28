@@ -1,0 +1,41 @@
+/* ===== PAPEL E GIZ: a tela inteira no mesmo desenho do jogo (28/12/2026). Peças feitas por fonte/arte/papel.py ===== */
+:root{--cr:#23305e;--som:0 0 0 #0000;--ic:#23305e;--tinta:#23305e;--papel:#fbf5e6;--barro:#d8432c;--couro:#2f7fd0;--milho:#f7bd35;--b:#fbf5e6;--b2:#fbf5e6}
+html,body{background:#f5f0e3;color:#23305e}
+.ic{fill:#23305e;filter:none!important}
+.r{box-shadow:none;color:#23305e}.r:active,.r.sim{box-shadow:none;filter:brightness(.93)}.anel{background:conic-gradient(var(--c) calc(var(--v)*1%),#23305e33 0)}
+#fazer .ic,#por .ic,#tiro .ic,#minis i.ok .ic{fill:#fffaf0}#tiro em{color:#fffaf0;text-shadow:none}#fazer{--c:#f7bd35}
+#barco::before,body.bordo #arma::before,#troca::before{background:conic-gradient(var(--c,#8fbf4a) calc(var(--v,100)*1%),#23305e33 0)}
+/* placas */
+#din,#meta,#pista,#ini button,#pn h2,#cnome,#pronto,#itens{border-image:var(--placa) 34 fill/17px stretch;border-width:0;box-shadow:none;color:#23305e;text-shadow:none;filter:none}
+#din,#meta,#pista{box-shadow:none}#din::before,#din::after,#meta::before,#meta::after,#pista::before,#pista::after{display:none}#din,#meta,#pista{top:12px}
+#seta{color:#e2452e;filter:none}#dist,#pista em{color:#d8432c}#pista .ok{fill:#e0951b}#pista .caiu{fill:#d8432c}#rel{box-shadow:0 0 0 2px #23305e}
+.fl,#rot,#mn,#tag,#rima{border-image:var(--ct) 36 fill/14px stretch;box-shadow:none;color:#23305e;text-shadow:none}#tgt,#rima b{color:#d8432c}
+#aviso{color:#23305e;text-shadow:none;border-image:var(--ct) 36 fill/14px stretch;border-style:solid;border-width:0;padding:8px 18px;font-size:17px;line-height:1.2}#aviso:empty{display:none}
+#dica{color:#23305e;text-shadow:none;border-image:var(--ct) 36 fill/14px stretch;border-style:solid;border-width:0;padding:5px 16px;bottom:132px}.teclas{color:#23305e;text-shadow:0 0 3px #fbf5e6,0 0 6px #fbf5e6}
+/* guia */
+#joy{background:#fbf5e64d}#bus{filter:none}#joy i,#joy.gal i{box-shadow:none}#joy.gal i{filter:hue-rotate(-28deg) saturate(1.3)}#vt path{stroke:#2f7fd0;filter:none}
+/* cartões */
+#itens button,.t,.gp button,#sem button{border-image:var(--ct) 36 fill/15px stretch;box-shadow:none;color:#23305e}.t .ic,.t .cst .ic,.cst .ic,#sem .ic{fill:#23305e;filter:none}
+.t.p:not(:disabled){border-image-source:var(--ce);color:#23305e}.t.p:not(:disabled) .ic{fill:#4a6596;filter:none}.t:disabled,.t.p{box-shadow:none}.t:disabled{filter:none;opacity:.5}
+.t .pr,.cst .nao,.cst .f{color:#cf3b25}.cst .nao .ic{fill:#cf3b25}.t b{color:#23305e;background:#f7bd35;box-shadow:0 0 0 2.5px #23305e;border-radius:12px 14px 11px 15px}
+#itens [aria-pressed=true],#sem [aria-pressed=true]{box-shadow:none;background:none;border-image-source:var(--ct);outline:3.5px solid #f08a2c;outline-offset:0;border-radius:16px}
+.br u,#tag .br u,#rcen .br u{background:linear-gradient(90deg,var(--c) calc(var(--v)*1%),#23305e22 0);box-shadow:inset 0 0 0 1.5px #23305e}
+/* quadros */
+#pn{background:#f5f0e3a6}#pn section{border-image:var(--painel) 62 fill/42px stretch;box-shadow:none;color:#23305e;padding:44px 42px 38px}#pn h2{color:#fffaf0;border-image:var(--placav) 34 fill/17px stretch;font-size:25px;padding:8px 40px 10px;filter:none}
+.sep{text-shadow:none;font-size:16px}.sep::after{border-top:3px dotted #2f7fd0}.nb u{background:linear-gradient(90deg,var(--c) calc(var(--v)*1%),#23305e1f 0);box-shadow:inset 0 0 0 2px #23305e}.volta{border-image:var(--placaz) 34 fill/15px stretch;background:none;color:#fffaf0;padding:6px 20px 6px 14px}.volta .ic{fill:#fffaf0}
+.pap{box-shadow:none;border-image:var(--painel) 41/18px stretch}#pn.mapa section{background:#fbf5e6}#breu{background:#fbf5e6}
+#gun em,#arma em{background:#fbf5e6;color:#23305e;box-shadow:0 0 0 2px #23305e}#arma em .ic{fill:#23305e}
+.moe{background:#f7bd35;box-shadow:inset 0 0 0 2.5px #23305e}
+#dano{background:radial-gradient(ellipse at center,#0000 45%,#e2452eb3 115%)}
+#ldi,#lve{background:#fbf5e6;color:#23305e;box-shadow:0 0 0 2px #23305e}#vid{box-shadow:0 0 0 200vmax #fbf5e6,inset 0 0 0 5px #23305e,inset 0 0 0 11px #2f7fd0,inset 0 0 0 14px #23305e}#lfo{background:#23305e22;box-shadow:0 0 0 2px #23305e}
+/* roleta */
+#roda{background:#f5f0e399}#rsv,#rsv image{filter:none}.rt{fill:#fffaf0}.rn{stroke:#fffdf6;fill:#23305e}#rsv .vz .ff{fill:#fbf5e6;fill-opacity:.75}#rcen{background:#fbf5e6;box-shadow:0 0 0 4px #23305e;color:#23305e}#rcen .br .ic{fill:#23305e}#rcen small{color:#cf3b25}#rima{color:#23305e}
+/* criar a pessoa */
+#pe{border-image:var(--painel) 62 fill/38px stretch;filter:none;padding:30px 28px 26px}#pec,#pec h3{color:#23305e;text-shadow:none}#pec h3{font-size:16px}.co>*{border-color:#23305e;box-shadow:none}.co>[aria-pressed=true]{border-color:#23305e;box-shadow:0 0 0 4px #f08a2c}.gp button[aria-pressed=true]{outline:4px solid #f08a2c;outline-offset:0;border-radius:15px}
+#abas .r[aria-selected=true]{box-shadow:0 0 0 4px #f08a2c}#nome{color:#23305e;text-shadow:none;font-size:24px}#pronto{color:#fffaf0;border-image:var(--placav) 34 fill/17px stretch;filter:none;font-size:23px}
+/* abertura */
+#ini{background:none;padding:14px 44px 22px;gap:4px}#ini h1{width:min(70%,calc(var(--h)*1.45));aspect-ratio:3;background:var(--logo) left bottom/contain no-repeat;font-size:0;color:#0000;text-shadow:none;margin-bottom:auto;order:0}
+#ini p{width:fit-content;color:#23305e;font-size:18px;border-image:var(--ct) 36 fill/14px stretch;border-style:solid;border-width:0;padding:7px 18px}#ini button{box-shadow:none;border-radius:0;color:#23305e}#ini #go{color:#fffaf0;border-image-source:var(--placav);font-size:24px;padding:8px 44px 10px;min-height:62px}#ini small{color:#23305e!important;text-shadow:0 0 3px #fbf5e6,0 0 5px #fbf5e6}
+#ini #img_{font-size:16px;padding:4px 22px}
+body.giz #noite{opacity:0!important}
+#tiro em{color:#fffaf0!important;background:none!important;box-shadow:none!important}.t .pr[style]{color:#23305e;border-radius:8px;padding:0 8px;font-size:13px}#ini p{max-width:none;white-space:nowrap}

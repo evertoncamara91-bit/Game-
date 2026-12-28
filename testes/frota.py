@@ -27,7 +27,7 @@ T=[
 ("com carpinteiro conserta até 60 e gasta material","const a=g.nauA();S.prof.carp=1;for(let i=0;i<4;i++)g.acFr('rep:casco');return a.c===60&&S.inv.madeira<9&&S.inv.corda<9||[a.c,S.inv.madeira]"),
 ("porão respeita o limite","const a=g.nauA();a.p={};S.inv.madeira=500;for(let i=0;i<30;i++)g.acFr('poe:madeira');return a.p.madeira===100&&S.inv.madeira===400||a.p.madeira"),
 ("painel do barco abre no mar","$('barco').click();q(1);const o=g.temPainel()==='barco'&&$('pn').textContent.includes('Casco');g.fecha();return o"),
-("fora do porto o estaleiro não conserta","const a=g.nauA();a.c=50;S.din=900;g.acFr('rev:');return a.c===50&&S.din===900"),
+("fora do porto o estaleiro não conserta","const a=g.nauA();S.nav.x=20;S.nav.z=345;a.c=50;S.din=900;g.acFr('rev:');return a.c===50&&S.din===900"),
 ("no porto a revisão conserta","Object.assign(S.nav,{x:6,z:270});const a=g.nauA();g.acFr('rev:');return a.c===100&&a.v===100&&S.din<900"),
 ("troca de vela","const a=g.nauA(),d=S.din;g.acFr('vela:3');return a.vt===3&&S.din<d"),
 ("vende a carga do porão","const a=g.nauA(),d=S.din;a.p={rum:10};g.acFr('vporao:');return a.p.rum===0&&S.din===d+50"),

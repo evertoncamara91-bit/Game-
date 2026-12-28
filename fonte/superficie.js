@@ -1,7 +1,7 @@
 // ===================== SUPERFÍCIES: mapa de normais, rugosidade, luz que atravessa, sombra suave, ar =====================
 // GF.n = nível da imagem: 0 leve, 1 bonito, 2 máximo. Tudo que é caro só existe do 1 para cima (define RICO)
 const lsG=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-const GF={modo:lsG('mare_img')||'auto',n:0,teto:TOQUE?1:2,mats:[]};
+const GF={modo:lsG('mare_img2')||'giz',n:0,teto:TOQUE?1:2,mats:[]};
 {const x=R.getContext();GF.pode=R.capabilities.isWebGL2&&!!(x.getExtension('EXT_color_buffer_float')||x.getExtension('EXT_color_buffer_half_float'));const a=lsG('mare_imga');GF.n=!GF.pode?0:GF.modo==='giz'?0:GF.modo==='auto'?min(GF.teto,a===null?GF.teto:+a):+GF.modo}
 // uma textura só, sem emenda: R e G = inclinação (mapa de normais), B = rugosidade, A = altura
 const tNR=(()=>{const n=256,H=new Float32Array(n*n),h=(a,b)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s)},v=(x,y,p)=>{const i=floor(x),j=floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),w=g*g*(3-2*g),q=(a,b)=>h((a%p+p)%p+p*3.1,(b%p+p)%p+7.7);return lerp(lerp(q(i,j),q(i+1,j),u),lerp(q(i,j+1),q(i+1,j+1),u),w)};

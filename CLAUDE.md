@@ -9,7 +9,8 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 
 ## Decisões do dono
 - 3D low poly bonito, câmera atrás do personagem. Pixel art foi testada e recusada.
-- Tela com poucos botões grandes, pouco texto, visual de madeira e couro.
+- Visual do jogo (28/12/2026): desenho de giz de cera em papel, no mundo, nos menus e na abertura. É o padrão. O visual antigo só existe no botão "Imagem".
+- Tela com poucos botões grandes, pouco texto, peças de papel e giz (madeira e couro saíram).
 - O controle da esquerda é o "guia do personagem": no centro para, mais longe anda mais rápido, com o círculo de limite.
 - Roda no navegador, sem instalar. Unity fica para decidir na etapa online.
 - O jogo precisa continuar leve no celular e sem funções confusas.
@@ -49,7 +50,8 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 12. `fonte/nado.js` (28/12/2026): personagem, bandido e cavalo nadam (fundo maior que `PEITO`=1,1); `supA(x,z)` = altura da água ali; `nadando` = estado, classe `nada` no body. Dentro d'água só há `Subir a bordo`, `Subir no cais` e `Pegar o chapéu`. Pular do barco: `pula`. Regra do dono: bicho que não nada NÃO entra na água (`seco`; gado passa em água rasa, cavalo e capivara nadam). O cachorro saiu do jogo a pedido do dono: não trazer de volta. O chapéu cai ao entrar na água, boia e dá para pegar (`S.chp`); trocar de roupa devolve. Chapéu de bandido (na água ou derrubado) dá para usar: `usaCh`.
 13. `fonte/pesca.js` (28/12/2026): só pesca com a vara na mão (`S.varas`, `vrM`). Loja: $22, 60 pescas; feita: 18 pescas, pega menos. Mercado de pesca na barraca da praia (Dona Iara) e perto da ponte do rio (Seu Nico, `BPT`). Feita no alforje: linha = 2 fibras + 1 tecido; vara = 2 galhos + 1 linha. Galho e fibra vêm de cortar árvore; tecido, de rasgar a roupa (um por dia), revirar achados, bandidos ou compra.
 14. Brilho (28/12/2026): o dono reclamou de brilhos na tela. Nada de poeira brilhante, auréola grande em lampião, espuma acesa à noite ou reflexo que acende triângulo inteiro. Tetos: `CALMA` (água) e o teto suave no fim de `rica`. Rio e mar ficam lisos em z=200 (emenda). Pixel quebrado é barrado em `torta`, `pCL` e `pFI`.
-15. Giz de cera (28/12/2026): `fonte/giz.js`, opção "giz de cera" no botão Imagem (`GF.modo==='giz'`, `ligaGiz`). O mundo começa em papel branco com lápis e ganha cor por onde se passa (`gzM`, 100x160 quadradinhos de 4 m, salvo em `S.gz`). Cor em dois tons no trecho `GIZ` do `opaque_fragment`; contorno, risco e papel em `pGZ`; o grão é o `tNR` (nenhuma textura nova pesada, regra do dono). Risco preso no mundo, e preso no navio quando se está a bordo. É TESTE: o dono decide se vira o visual do jogo. Ideias aprovadas para depois: dano que mostra o papel e botão de foto. O link pode ir na bio do Instagram dele; o jogo NÃO deve citar o dono nem a arte dele.
+15. Giz de cera (28/12/2026): `fonte/giz.js`, opção "giz de cera" no botão Imagem (`GF.modo==='giz'`, `ligaGiz`). O mundo começa em papel branco com lápis e ganha cor por onde se passa (`gzM`, 100x160 quadradinhos de 4 m, salvo em `S.gz`). Cor em dois tons no trecho `GIZ` do `opaque_fragment`; contorno, risco e papel em `pGZ`; o grão é o `tNR` (nenhuma textura nova pesada, regra do dono). Risco preso no mundo, e preso no navio quando se está a bordo. É o visual padrão desde 28/12/2026 (`mare_img2`). No quadro 4 o jogo confere se o aparelho desenhou; se não, tenta mais simples e por fim volta ao antigo. O mapa mostra em papel o que não foi pintado (`papelMapa`). Ideias aprovadas para depois: dano que mostra o papel e botão de foto. O link pode ir na bio do Instagram dele; o jogo NÃO deve citar o dono nem a arte dele.
+16. Telas (28/12/2026): `python3 fonte/arte/papel.py` desenha as peças em `fonte/ui/` (botões, placas, quadro, logo) e reduz as letras (Kalam `GizT` e Caveat Brush `GizB`, licença OFL); `fonte/papel.css` entra por último e manda nos estilos antigos. Cor de tinta `#23305e`, papel `#fbf5e6`. Peça nova: usar `--placa`, `--placav`, `--placaz`, `--ct`, `--ce`, `--painel`.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
@@ -94,7 +96,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/fisica.py`: 108 conferências de sólidos, flutuação, danos e das sete embarcações.
 - `testes/nado.py`: 29 conferências do nado, do chapéu e dos bichos na água. `testes/pesca.py`: 22 da vara de pesca.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
-- `testes/imagem.py`: 20 conferências dos níveis da imagem.
+- `testes/imagem.py`: 21 conferências dos níveis da imagem.
 - `testes/some.py 80 3 /tmp`: compara fotos com e sem o corte do que não se vê, em lugares ao acaso; tem que dar "com diferença 0".
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
