@@ -39,7 +39,7 @@ html,body{background:#f5f0e3;color:#23305e}
 #ini #img_{font-size:16px;padding:4px 22px}
 body.giz #noite{opacity:0!important}
 #tiro em{color:#fffaf0!important;background:none!important;box-shadow:none!important}.t .pr[style]{color:#23305e;border-radius:8px;padding:0 8px;font-size:13px}#ini p{max-width:none;white-space:nowrap}
-/* mapa com a arte */
-.ml{position:absolute;top:26px;bottom:26px;left:max(26px,env(safe-area-inset-left));z-index:1;display:flex;flex-direction:column;color:#23305e}#mld{left:auto;right:26px;top:74px;bottom:84px}.ml h3{margin:0 0 6px;font:400 21px/1.1 GizB,serif;color:#e2452e}.ml>div{overflow:auto;touch-action:pan-y;scrollbar-width:none;display:grid;gap:6px;align-content:start;padding:3px}
-.ml button{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border:0 solid;background:none;border-image:var(--ct) 36 fill/13px stretch;color:#23305e;font:700 14px/1.1 GizT,sans-serif;text-align:left}.ml button[aria-pressed=true]{border-image-source:var(--ce);box-shadow:0 0 0 3px #e2452e;border-radius:12px}.ml .ic{width:21px;height:21px;margin:0;flex:none;fill:#23305e;filter:none}.ml span{flex:1}.ml b{color:#cf3b25}
-#mn{bottom:30px;font-size:15px;text-align:center}.ml~#mn,#mn.can{left:auto;right:26px;max-width:var(--lp)}
+/* alforje: abas e categorias */
+.ab2{display:flex;gap:10px;pointer-events:auto;max-width:calc(100% - 96px)}.ab2 button{border:0 solid;background:none;font:400 23px/1.1 GizB,serif;padding:9px 26px 11px;min-height:46px;color:#23305e;border-image:var(--placa) 34 fill/17px stretch;opacity:.9}.ab2 [aria-selected=true]{color:#fffaf0;border-image-source:var(--placav);opacity:1}
+.cat{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;margin:0 0 10px;padding:6px 20px;border:0 solid;background:none;border-image:var(--ct) 36 fill/15px stretch;color:#23305e;font:700 18px/1.1 GizT,sans-serif;text-align:left}.cat .ic{width:28px;height:28px;margin:0;fill:#23305e;filter:none}.cat span{flex:1}.cat b{min-width:26px;padding:3px 7px;text-align:center;font-size:15px;background:#f7bd35;box-shadow:0 0 0 2.5px #23305e;border-radius:12px 14px 11px 15px}
+.cat i{width:11px;height:11px;border:solid #2f7fd0;border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg)}.cat[aria-expanded=true] i{transform:translateY(3px) rotate(225deg)}.t .onde{font-size:13px;color:#4a6596}

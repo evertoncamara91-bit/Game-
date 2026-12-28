@@ -52,8 +52,10 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 14. Brilho (28/12/2026): o dono reclamou de brilhos na tela. Nada de poeira brilhante, auréola grande em lampião, espuma acesa à noite ou reflexo que acende triângulo inteiro. Tetos: `CALMA` (água) e o teto suave no fim de `rica`. Rio e mar ficam lisos em z=200 (emenda). Pixel quebrado é barrado em `torta`, `pCL` e `pFI`.
 15. Giz de cera (28/12/2026): `fonte/giz.js`, opção "giz de cera" no botão Imagem (`GF.modo==='giz'`, `ligaGiz`). O mundo começa em papel branco com lápis e ganha cor por onde se passa (`gzM`, 100x160 quadradinhos de 4 m, salvo em `S.gz`). Cor em dois tons no trecho `GIZ` do `opaque_fragment`; contorno, risco e papel em `pGZ`; o grão é o `tNR` (nenhuma textura nova pesada, regra do dono). Risco preso no mundo, e preso no navio quando se está a bordo. É o visual padrão desde 28/12/2026 (`mare_img2`). No quadro 4 o jogo confere se o aparelho desenhou; se não, tenta mais simples e por fim volta ao antigo. Ideias aprovadas para depois: dano que mostra o papel e botão de foto. O link pode ir na bio do Instagram dele; o jogo NÃO deve citar o dono nem a arte dele.
 16. Telas (28/12/2026): `python3 fonte/arte/papel.py` desenha as peças em `fonte/ui/` (botões, placas, quadro, logo) e reduz as letras (Kalam `GizT` e Caveat Brush `GizB`, licença OFL); `fonte/papel.css` entra por último e manda nos estilos antigos. Cor de tinta `#23305e`, papel `#fbf5e6`. Peça nova: usar `--placa`, `--placav`, `--placaz`, `--ct`, `--ce`, `--painel`.
-17. Mapa (28/12/2026): `fonte/mapa.js` mostra a arte do dono inteira, SEM zoom (regra dele), só com a marca de onde se está; destinos e terras à venda em listas dos lados. `python3 fonte/arte/mapa.py` faz `mapa.webp` (terceiro arquivo do artifact) a partir de `fonte/arte/mapa_guia.jpg`: o que existe em cor, o resto no lápis. Região nova: polígono em `COR` e pontos em `MGR`. O terreno grande futuro segue essa arte.
+17. Mapa (28/12/2026): `fonte/mapa.js` mostra a arte do dono inteira, SEM zoom (regra dele), só com a marca de onde se está: nada de nomes, listas, lojas ou ícones (terra se vê pela placa no lugar). `python3 fonte/arte/mapa.py` faz `mapa.webp` (terceiro arquivo do artifact) a partir de `fonte/arte/mapa_guia.jpg`: o que existe em cor, o resto no lápis. Região nova: polígono em `COR` e pontos em `MGR`. O terreno grande futuro segue essa arte.
 18. Projeto só no papel, ler antes de fazer cada parte (o dono edita): Black Flag e equipamentos https://claude.ai/artifact/1L3qzphoKHzMgZv5kJRJ1X ; lojas, casas e fazenda https://claude.ai/artifact/1omtaNuKwd7UW4XWMWLyUg ; economia com preços testados https://claude.ai/artifact/CxEdnVguJkeFKpgwFzuhQq .
+
+19. Alforje (28/12/2026): `fonte/criar.js`, abas Alforje e Criar; receitas por categoria em `CATS`, uma aberta de cada vez. Receita de bancada aparece só como lembrete de onde se faz.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
@@ -96,9 +98,9 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/frota.py`: 41 conferências da frota, do estaleiro e do navio inimigo. `testes/macaco.py 1 mar`: toques ao acaso no mar.
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
 - `testes/fisica.py`: 108 conferências de sólidos, flutuação, danos e das sete embarcações.
-- `testes/nado.py`: 29 conferências do nado, do chapéu e dos bichos na água. `testes/pesca.py`: 22 da vara de pesca.
+- `testes/nado.py`: 29 conferências do nado, do chapéu e dos bichos na água. `testes/pesca.py`: 27 da vara e da aba Criar de pesca.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
-- `testes/mapa.py`: 11 conferências do mapa.
+- `testes/mapa.py`: 9 conferências do mapa.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
 - `testes/some.py 80 3 /tmp`: compara fotos com e sem o corte do que não se vê, em lugares ao acaso; tem que dar "com diferença 0".
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.

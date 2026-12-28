@@ -408,6 +408,13 @@ _a=s.index("// mapa desenhado à mão");_b=s.index("const LUG=()=>[",_a);s=s[:_a
 _a=s.index("function mapa(c){");_b=s.index("// ===================== OBJETIVOS",_a);s=s[:_a]+open(P+'mapa.js').read()+"\n"+s[_b:]
 rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},naArte,LUG,")
 _a=s.index("// mapa: o que ainda não foi pintado aparece como papel");_b=s.index("\n",s.index("function papelMapa(",_a));s=s[:_a]+s[_b+1:]
+# ===== alforje com aba Criar (28/12/2026): receitas por categoria =====
+rep("const TAPA=ART._tapa||{};",open(P+'criar.js').read()+"const TAPA=ART._tapa||{};")
+rep("VC=-1;BAUM=0;","VC=-1;BAUM=0;ABA=0;CAT=null;")
+rep("let h=`<header><h2>${T}</h2>","let h=`<header>${painel==='alf'?abasA():`<h2>${T}</h2>`}")
+rep("if(painel==='alf')h+=`<div class=\"gr\">","if(painel==='alf')h+=ABA?painelCri():`<div class=\"gr\">")
+rep("'','','data-t')}</div>`+painelV();","'','','data-t')}${tlV()}</div>`;")
+rep("if(D.fr&&acFr(D.fr))return;","if(clicaC(D))return desenha();if(D.fr&&acFr(D.fr))return;")
 rep("body.semcanhao.bordo #arma{display:none!important}","body.semcanhao.bordo #arma,body.nada #arma,body.nada #bconstr{display:none!important}")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
