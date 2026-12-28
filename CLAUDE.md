@@ -22,7 +22,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 
 ## Onde está o quê
 - Este repositório: `evertoncamara91-bit/Game-`, ramo `main`. É a fonte oficial: ao terminar uma mudança testada, enviar para cá e atualizar o artifact.
-- Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html` e `arte.json`).
+- Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html`, `modelos.json` e `arte.json`).
 - Lista do que fazer: https://claude.ai/artifact/PzYVc9Xpy8hMCPLXFjJPDg (única lista; marcar lá o que terminar e passar para "Já pronto").
 
 - Ideias só guardadas, fora do jogo: `IDEIAS.md`.
@@ -43,7 +43,11 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 
 9. `fonte/arte/frota.py`: mastros separados, caravela, nau, exploração, combate e as velas deles. Troca só essas peças no `arte.json`. Rodar com `--semcavalo`. Se rodar `porto.py`, rodar este depois.
 
-Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
+10. Peso (28/12/2026): o jogo baixa `modelos.json`, GERADO por `node fonte/arte/dieta.mjs` a partir de `arte.json` + `fonte/arte/externos/*.json` (precisa de `cd testes && npm install`). Cada modelo leva até duas versões simples para longe. `arte.json` é a fonte e a reserva para navegador sem descompressão.
+    `fonte/leve.js`: `vista(dt)` (chamada em `pinta`) decide o que se desenha: cone da câmera (`fora`), escondido atrás de morro ou casa (`oculto`, horizonte de 256 fatias; caixas das casas em `TAPA`, medidas pela dieta), distância (`DVI`) e versão simples (`nivelL`). Coisas repetidas têm a lista completa em `m.mm`: mudar sempre por `poeI`, nunca direto. Escondido = camada 5 (`layers.mask` 32), não usar `visible`. `VIlv.off=true` desliga o corte (só para teste).
+11. Modelo de fora (Tripo3D etc.): `python3 fonte/arte/tripo.py modelo.glb nome --altura 1.2 --tri 2500` grava `externos/x_nome.json` (`--passa` = atravessável, `xp_nome`). Lugar no mapa em `fonte/objetos.json`: `[{"k":"x_nome","x":2,"z":224,"r":30,"s":1,"y":0}]`. Depois dieta e gera. Só objetos parados. Guia para o dono: `MODELOS.md`.
+
+Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
 
 ## Nomes que mais aparecem no código
@@ -85,6 +89,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
 - `testes/fisica.py`: 108 conferências de sólidos, flutuação, danos e das sete embarcações.
 - `testes/imagem.py`: 19 conferências dos níveis da imagem.
+- `testes/some.py 80 3 /tmp`: compara fotos com e sem o corte do que não se vê, em lugares ao acaso; tem que dar "com diferença 0".
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 

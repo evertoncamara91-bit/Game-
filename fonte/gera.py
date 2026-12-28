@@ -280,5 +280,32 @@ rep("lim=h0>19||","lim=abs(X)>197||h0>19||")   # nada de capim além da borda do
 # o cão não anda sobre a água: espera em terra e reaparece perto do dono quando ele volta
 rep("if(b.k!=='Pug'&&alt(b.x,b.z)<-.3){","if(b.k==='Pug'){if(alt(b.x,b.z)<AG-.1&&deck(b.x,b.z)==null&&!naPt(b.x,b.z)){b.x-=sin(b.r)*o.v*dt;b.z-=cos(b.r)*o.v*dt;o.v=0}}else if(alt(b.x,b.z)<-.3){")
 rep("let tx=P.x-sin(P.r)*2.2","if(D>45&&!S.bordo&&alt(P.x-sin(P.r)*6,P.z-cos(P.r)*6)>AG){b.x=P.x-sin(P.r)*6;b.z=P.z-cos(P.r)*6}let tx=P.x-sin(P.r)*2.2")
+# ===== modelos leves: modelos.json (feito por fonte/arte/dieta.mjs), versões simples ao longe e só o que está à vista =====
+_a=s.index("const ART=await(async()=>{");_b=s.index("const LIN=Float32Array.from",_a);import os as _os
+s=s[:_a]+"""const ART=await(async()=>{const r=await fetch('modelos.json');if(!r.ok)throw new Error('modelos '+r.status);const tot=TAMANHO,rd=r.body.getReader(),ch=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('go').textContent='Montando o porto… '+min(99,floor(n/tot*100))+'%'}
+  // aparelho antigo sem descompressão no navegador: usa o arquivo completo
+  if(typeof DecompressionStream==='undefined'){const q=await fetch('arte.json');if(!q.ok)throw new Error('modelos '+q.status);return q.json()}
+  const z=b64(JSON.parse(await new Blob(ch).text()).z),B=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),U=new Uint8Array(B),h=new DataView(B).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(U.subarray(4,4+h))),A=H.r;let o=4+h;const I=U.subarray(o,o+=H.nt*6),P=U.subarray(o,o+=H.nv*9),C=U.subarray(o,o+=H.nt*3);for(const k in H.m)A[k]={e:H.m[k][0],L:H.m[k].slice(1),I,P,C,nt:H.nt,nv:H.nv};return A})();
+// abre um modelo do pacote: pontos, índices e cor por triângulo
+function abreM(a,l){if(a.p)return{q:new Int16Array(b64(a.p).buffer),c:b64(a.c)};const [n,v,t0,v0]=a.L[l],V=new Int16Array(v*3),q=new Int16Array(n*9),c=new Uint8Array(n*3),nt=a.nt*3,nv=a.nv;let novo=0;for(let j=0;j<3;j++){let s=0;for(let i=0,o=v0+j*nv;i<v;i++,o++){const z=a.P[o]|a.P[o+nv*3]<<8|a.P[o+nv*6]<<16;s+=z>>1^-(z&1);V[i*3+j]=s}let r=0;for(let i=0,o=t0*3+j;i<n;i++,o+=3)r=c[i*3+j]=r+a.C[o]&255}
+  for(let i=0,o=t0*3;i<n*3;i++,o++){const w=novo-(a.I[o]|a.I[o+nt]<<8);if(w===novo)novo++;q[i*3]=V[w*3];q[i*3+1]=V[w*3+1];q[i*3+2]=V[w*3+2]}return{q,c}}
+""".replace("TAMANHO",str(_os.path.getsize(R_+'modelos.json')))+s[_b:]
+rep("function gm(k){if(GEO[k])return GEO[k];const a=ART[k],q=new Int16Array(b64(a.p).buffer),c=b64(a.c),p=","const GEOL={};function gm(k,l=0){if(l){const g=GEOL[k+l];if(g)return g}else if(GEO[k])return GEO[k];const a=ART[k],{q,c}=abreM(a,l),p=")
+rep("g.computeVertexNormals();return GEO[k]=g}","g.computeVertexNormals();g.userData={k,l,nl:a.L?a.L.length:1};return l?GEOL[k+l]=g:GEO[k]=g}")
+rep("const c=DCO[k]||=b64(ART[k].c),","const c=DCO[k]||=abreM(ART[k],0).c,")
+rep("O3.updateMatrix();m.setMatrixAt(k,O3.matrix);m.instanceMatrix.needsUpdate=true};","O3.updateMatrix();if(m.mm){O3.matrix.toArray(m.mm,k*16);VIlv.suj=true;return}m.setMatrixAt(k,O3.matrix);m.instanceMatrix.needsUpdate=true};")
+rep("if(a.k>=0){instA[a.t].setMatrixAt(a.k,a.m);instA[a.t].instanceMatrix.needsUpdate=true}","if(a.k>=0){const m=a.l?instL[a.t][a.l]:instA[a.t];m.setMatrixAt(a.k,a.m);m.instanceMatrix.needsUpdate=true}")
+rep("instA.forEach(m=>m.count=0);for(const a of ARV)","instL.forEach(L=>L.forEach(m=>m.count=0));for(const a of ARV)")
+rep("const m=instA[a.t];a.k=m.count++;m.setMatrixAt(a.k,a.m)}instA.forEach(m=>m.instanceMatrix.needsUpdate=true)}","a.l=nivelL(instA[a.t].geometry,d,a.s);const m=instL[a.t][a.l];a.k=m.count++;m.setMatrixAt(a.k,a.m)}for(const L of instL)L.forEach(sobeM)}")
+rep("poda(dt);fauna(dt);","fauna(dt);")
+_a=s.index("let podT=0;function poda(dt){");_b=s.index("a.l=nivelL(",_a);s=s[:_a]+"function poda(){const c=cam.position;instL.forEach(L=>L.forEach(m=>m.count=0));for(const a of ARV){const x=a.x-c.x,z=a.z-c.z,d=hypot(x,z),g=instA[a.t].geometry,r=raioG(g)*a.s;if(!a.q||d>scene.fog.far||d>30&&fora(x,z,d,r)||oculto(a.x,a.m.elements[13]+r*.6,a.z,r,true)){a.k=-1;continue}"+s[_b:]
+rep("const cen=DEN?casa:scene;","const cen=DEN?casa:scene;if(!DEN){cam.updateMatrixWorld();vista(dt)}")
+# objetos trazidos de fora (fonte/arte/tripo.py): lista de lugares em fonte/objetos.json
+rep("const SOLK=/^(","const SOLK=/^(x_.*|")
+rep("fixaSolidos();let qF=0","for(const o of "+open(P+'objetos.json').read().strip()+"){if(!ART[o.k])continue;const m=mod(o.k);m.position.set(o.x,chao(o.x,o.z)+(o.y||0),o.z);m.rotation.y=(o.r||0)*PI/180;m.scale.setScalar(o.s||1)}fixaSolidos();let qF=0")
+rep("fixaSolidos();let qF=0","fixaSolidos();\n"+"const TAPA=ART._tapa||{};"+open(P+'leve.js').read()+"scene.children.slice().forEach(o=>o.isInstancedMesh&&enxuga(o));let qF=0")
+# o chão em blocos: o que está atrás da câmera não vai para o desenho
+rep("const m=new THREE.Mesh(q,MATC);m.receiveShadow=true;scene.add(m)}","""const A=q.attributes.position.array,Q=q.attributes.color.array,G=new Map();for(let t=0;t<A.length;t+=9){const k=floor((A[t]+A[t+3]+A[t+6])/150)*99+floor((A[t+2]+A[t+5]+A[t+8])/150);(G.get(k)||G.set(k,[]).get(k)).push(t)}for(const L of G.values()){const a=new Float32Array(L.length*9),b=new Float32Array(L.length*9);L.forEach((t,i)=>{for(let j=0;j<9;j++){a[i*9+j]=A[t+j];b[i*9+j]=Q[t+j]}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('color',new THREE.BufferAttribute(b,3));g.computeVertexNormals();const m=new THREE.Mesh(g,MATC);m.receiveShadow=true;scene.add(m)}}""")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
