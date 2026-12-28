@@ -2,7 +2,7 @@
 import sys,asyncio,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pt import *
-JS=r"""async()=>{const g=__g,S=g.S,R=[],ok=(t,c,x='')=>R.push([t,!!c,String(x)]);window.__para=true;g.comeca();const q=(n=3)=>{for(let i=0;i<n;i++)g.quadro(1/30)},esp=t=>new Promise(r=>setTimeout(r,t)),t=()=>g.atual&&g.atual.t;S.gado.length=0;S.bic.length=0;S.chuva=0;S.h=9;q();
+JS=r"""async()=>{const g=__g,S=g.S,R=[],ok=(t,c,x='')=>R.push([t,!!c,String(x)]);window.__para=true;g.comeca();const q=(n=3)=>{for(let i=0;i<n;i++)g.quadro(1/30)},esp=t=>new Promise(r=>setTimeout(r,t)),t=()=>g.atual&&g.atual.t;S.gado.length=0;S.bic.length=0;S.chuva=0;S.cli={k:'sol',h:9999};S.h=9;q();
 const vai=(x,z,r=0)=>{S.mont=false;S.cav.x=-190;S.cav.z=-190;S.eu.x=x;S.eu.z=z;S.eu.r=r;S.ene=100;q(9)},bt=k=>{const b=document.querySelector(`#pn [data-vp="${k}"]`);if(!b||b.disabled)return false;b.click();return true},tx=()=>document.querySelector('#pn').textContent,cria=()=>{g.abre('alf');document.querySelector('#pn [data-aba="1"]').click();const c=document.querySelector('#pn [data-cat=fogo]');if(c.getAttribute('aria-expanded')!=='true')c.click()};
 const F=()=>{if(!g.atual)throw Error(JSON.stringify([S.eu,S.fgs,g.acoes().map(a=>a.t),R.filter(r=>!r[1])]));return g.atual.f()};const zera=()=>{for(const k in S.inv)S.inv[k]=0};
 let L=null;for(let x=-6;x<14&&!L;x+=2)for(let z=8;z<18&&!L;z+=2){vai(x,z);if(g.lugarFg())L=[x,z]}ok('achou lugar no campo',L,L);
