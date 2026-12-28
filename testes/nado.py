@@ -14,6 +14,8 @@ g.sacar();q(3);ok('não saca arma na água',!g.MI.on);
 P.x=-20;g.CAM.yaw=Math.PI;g.J.y=1;q(900);ok('volta e sai andando',!na(),'z '+P.z.toFixed(1));g.J.y=0;
 // chapéu
 {S.per={...(S.per||{}),nome:'T',sx:0,rs:0,pe:0xd9a074,cab:1,cc:0x3b2416,ol:0x5a3a1e,bb:5,mk:0,po:1,al:1,tp:0,c1:0xb8432a,c2:0x7a4a26,cx:0xe9d9b0,bt:0,c3:0x3f5f86,bo:0x5b3018,ch:1,c5:0xd9b06c,ln:1,c4:0xe9b93f};S.chp=null;vai(-14,zf-14);q(8);ok('chapéu na cabeça em terra',!S.chp);vai(-14,zf+3);q(3);ok('chapéu cai na água',!!S.chp);g.CAM.yaw=.6;g.CAM.d=6;q(50);foto();ok('oferece pegar o chapéu',g.atual&&g.atual.t==='Pegar o chapéu',g.atual&&g.atual.t);P.x+=9;q(20);const d=Math.hypot(S.chp.x-P.x,S.chp.z-P.z);ok('chapéu fica boiando para trás',d>4&&(!g.atual||g.atual.t!=='Pegar o chapéu'),d.toFixed(1));P.x=S.chp.x+1;P.z=S.chp.z;q(8);if(g.atual)g.atual.f();q(5);ok('pegou o chapéu',!S.chp)}
+// chapéu de bandido
+{S.band=S.dia+9;const X=g.CB.x+30,Z=g.CB.z+22,b=g.mkBandido(X,Z,{chefe:1});vai(X+3,Z);S.vida=100;q(5);b.vida=1;g.fere(b,50,{x:1,z:0});q(70);const c0=S.per.ch;vai(b.x+.6,b.z);q(60);if(g.atual&&/chapéu/.test(g.atual.t))g.atual.f();q(5);ok('usa o chapéu do bandido',S.per.ch===2&&c0===1&&!S.chp,c0+' > '+S.per.ch+' '+(g.atual&&g.atual.t))}
 // rio e ponte
 {const x=g.rioX?g.rioX(40):86+24*Math.sin(40/48)+9*Math.sin(40/19);vai(x,40);q(20);ok('rio: nada',na()===fundo(x,40)>1.1,'fundo '+fundo(x,40).toFixed(1))}
 // cais
@@ -27,7 +29,7 @@ S.fr.l.length=0;S.fr.l.push(g.novaNau('bote',1));g.noCais(0);Object.assign(S.nav
 // cavalo
 {const x=86+24*Math.sin(60/48)+9*Math.sin(60/19);S.cav.x=x-22;S.cav.z=60;vai(x-22,60);S.mont=true;g.CAM.yaw=Math.PI/2;g.CAM.d=9;g.J.y=1;let mi=9,fm=0;q(330,()=>{const f=fundo(S.cav.x,S.cav.z);if(f>fm){fm=f;}});g.J.y=0;ok('cavalo atravessa o rio',S.cav.x>x+6,'fundo '+fm.toFixed(1));S.cav.x=x;S.cav.z=60;q(12);foto();S.mont=false}
 // bandido
-{vai(-14,zf+3);const b=g.mkBandido(-17,zf+5,{});b.luta=14;q(40);const y=b.g.position.y;ok('bandido boia',y>agua(b.x,b.z)-1.6,y.toFixed(2));g.CAM.yaw=1.4;g.CAM.d=7;b.tx=b.x+20;q(20);foto();for(const n of g.BN)n.morto=20;q(3)}
+{const z=g.CB.z,x=86+24*Math.sin(z/48)+9*Math.sin(z/19);S.band=S.dia+9;S.vida=100;vai(x,z);const b=g.mkBandido(x+1,z+5,{});b.luta=14;q(30);const y=b.g.position.y;ok('bandido boia',fundo(b.x,b.z)>1.1&&y>agua(b.x,b.z)-1.7&&y<agua(b.x,b.z),y.toFixed(2)+' fundo '+fundo(b.x,b.z).toFixed(1));g.CAM.yaw=.3;g.CAM.d=7;foto();ok('chapéu dele também cai',b.per.ch===0||!b.per.ch);for(const n of g.BN)n.morto=20;q(3)}
 // bichos soltos por 4 minutos de jogo, com susto
 {vai(0,20);let molhou={},tot={};const ria=(x,z)=>g.riaD?g.riaD(x,z):9;S.mont=true;S.cav.x=0;S.cav.z=30;for(let k=0;k<24;k++){const T=[...g.BC,...S.gado.map(b=>({b:{...b,k:'boi',__r:b}}))],o=T[k%T.length],b=o.b.__r||o.b;S.cav.x=b.x+4;S.cav.z=b.z+2;g.J.y=1;g.CAM.yaw=Math.atan2(b.x-S.cav.x,b.z-S.cav.z);q(150,i=>{if(i<20)return;for(const o of g.BC)if(o.b.k!=='Horse'){tot[o.b.k]=(tot[o.b.k]||0)+1;if(fundo(o.b.x,o.b.z)>.15&&!g.noSeco?.(o.b.x,o.b.z))molhou[o.b.k]=(molhou[o.b.k]||0)+1}for(const b of S.gado){tot.boi=(tot.boi||0)+1;if(fundo(b.x,b.z)>.6)molhou.boi=(molhou.boi||0)+1}})}g.J.y=0;ok('bichos não entram na água',Object.values(molhou).every(v=>v<20),JSON.stringify(molhou)+' de '+JSON.stringify(tot))}
 // jogado na água, sai sozinho

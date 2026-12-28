@@ -10,7 +10,7 @@ const tNR=(()=>{const n=256,H=new Float32Array(n*n),h=(a,b)=>{const s=sin(a*127.
   const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t})();
 const GMAR={value:0},NORMG=`
 uniform sampler2D nr;varying vec3 vOP;
-vec3 torta(vec3 N,vec2 dH,float fd){vec3 X=dFdx(-vViewPosition),Y=dFdy(-vViewPosition),A=cross(Y,N),B=cross(N,X);float D=dot(X,A)*fd;return normalize(abs(D)*N-sign(D)*(dH.x*A+dH.y*B));}
+vec3 torta(vec3 N,vec2 dH,float fd){vec3 X=dFdx(-vViewPosition),Y=dFdy(-vViewPosition),A=cross(Y,N),B=cross(N,X);float D=dot(X,A)*fd;vec3 M=abs(D)*N-sign(D)*(dH.x*A+dH.y*B);float q=dot(M,M);return q>1e-16&&abs(D)>1e-9&&q<1e12?M*inversesqrt(q):N;}
 `;
 // o = {e: tamanho do desenho, a: força do relevo, b: brilho, l: luz que atravessa a folha, chao}
 function rica(m,o){const k0=m.customProgramCacheKey(),f0=m.onBeforeCompile;m.defines={...m.defines};if(GF.n)m.defines.RICO='';GF.mats.push(m);
@@ -27,8 +27,10 @@ if(dot(qx,qx)<.04&&dot(qy,qy)<.04)normal=torta(normal,vec2(dot(sl,qx),dot(sl,qy)
 ${o.chao?'molh=smoothstep(.62,.06,vOP.y-gmar)*smoothstep(205.,214.,vOP.z);diffuseColor.rgb*=1.-.34*molh;rug=mix(rug,.05+.3*tx.b,molh);':''}}
 #endif`}`).replace('#include <envmap_fragment>',`#if defined(RICO)&&NUM_DIR_LIGHTS>0
 {vec3 Lz=directionalLights[0].direction,Vz=normalize(vViewPosition);float li=min(3.,dot(reflectedLight.directDiffuse,vec3(.333))/max(.03,dot(diffuseColor.rgb,vec3(.333))));float ex=mix(90.,6.,rug);
-outgoingLight+=directionalLights[0].color*li*pow(max(dot(normal,normalize(Lz+Vz)),0.),ex)*(1.2-rug)*(${n(o.b)}+molh*.22);
-${o.l?`outgoingLight+=diffuseColor.rgb*directionalLights[0].color*${n(o.l)}*(pow(max(dot(-Lz,Vz),0.),5.)+.06*max(dot(-Lz,normal),0.));`:''}}
+outgoingLight+=directionalLights[0].color*li*pow(max(dot(normal,normalize(Lz+Vz)),0.),ex)*(1.2-rug)*(${n(o.b*.6)}+molh*.1);
+${o.l?`outgoingLight+=diffuseColor.rgb*directionalLights[0].color*${n(o.l)}*(pow(max(dot(-Lz,Vz),0.),5.)+.06*max(dot(-Lz,normal),0.));`:''}
+// teto suave: nenhuma folha, areia ou parede passa de claro a estourado
+float mx=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));if(mx>.85)outgoingLight*=(.85+.22*(1.-exp((.85-mx)/.3)))/mx;}
 #endif
 #include <envmap_fragment>`)};
   m.customProgramCacheKey=()=>'rica'+JSON.stringify(o)+k0;return m}
@@ -37,7 +39,7 @@ rica(MAT,{e:.42,a:.05,b:.1});rica(MAT2,{e:.42,a:.04,b:.1});
 {const C=THREE.ShaderChunk;const a='gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );';if(!C.fog_fragment.includes(a))throw new Error('névoa');
  C.fog_fragment=C.fog_fragment.replace(a,`vec3 corN=fogColor;
 #if NUM_DIR_LIGHTS > 0
-{float ks=max(dot(normalize(-vViewPosition),directionalLights[0].direction),0.);corN+=directionalLights[0].color*(.05*pow(ks,4.)+.1*pow(ks,24.));fogFactor=clamp(fogFactor+.1*pow(ks,6.)*smoothstep(12.,90.,vFogDepth),0.,1.);}
+{float ks=max(dot(normalize(-vViewPosition),directionalLights[0].direction),0.);corN+=directionalLights[0].color*(.035*pow(ks,4.)+.05*pow(ks,24.));fogFactor=clamp(fogFactor+.1*pow(ks,6.)*smoothstep(12.,90.,vFogDepth),0.,1.);}
 #endif
 gl_FragColor.rgb=mix(gl_FragColor.rgb,corN,fogFactor);`);
  // material sem luz não tem directionalLights: fica com a névoa simples
@@ -53,6 +55,8 @@ if(nb<.5)shadow=1.;else{float pen=clamp(1.+(shadowCoord.z-bl/nb)*110.,1.1,4.6);s
 float getShadow(`)}
 // água: ondinha fina, brilho e reflexo do que está em volta. RFX vem do imagem.js
 const RFX={t:{value:null},m:{value:new THREE.Matrix4()},k:{value:0},ab:{value:new THREE.Color()},ac:{value:new THREE.Color()}};
+// o sol na água não pode acender um triângulo inteiro: o brilho tem teto baixo
+const CALMA='#include <lights_fragment_end>\nreflectedLight.directSpecular=.09*(1.-exp(-reflectedLight.directSpecular*2.));';
 function ricaAgua(m){const k0=m.customProgramCacheKey(),f0=m.onBeforeCompile;m.defines={...m.defines};if(GF.n)m.defines.RICO='';GF.mats.push(m);
   m.onBeforeCompile=(s,r)=>{f0.call(m,s,r);Object.assign(s.uniforms,{nr:{value:tNR},rfT:RFX.t,rfM:RFX.m,rfK:RFX.k,rfA:RFX.ab,rfC:RFX.ac,ta:aguaU.t});
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n#ifdef RICO\nvarying vec3 vOP;varying vec4 vRf;uniform mat4 rfM;\n#endif').replace('#include <project_vertex>','#ifdef RICO\nvOP=(modelMatrix*vec4(transformed,1.)).xyz;vRf=rfM*vec4(vOP,1.);\n#endif\n#include <project_vertex>');
@@ -63,9 +67,9 @@ void main() {
 vec2 ond=vec2(0.);`).replace('#include <normal_fragment_maps>',`#ifdef RICO
 {vec2 q=vOP.xz*.055+vec2(ta*.012,ta*.017),w=vOP.zx*.021-vec2(ta*.009,-ta*.007);ond=((texture2D(nr,q).rg*2.-1.)+(texture2D(nr,w).rg*2.-1.))*(1.-smoothstep(40.,190.,vViewPosition.z)*.75);
 normal=torta(normal,vec2(dot(ond,dFdx(vOP.xz)),dot(ond,dFdy(vOP.xz)))*.13,faceDirection);}
-#endif`).replace('#include <envmap_fragment>',`#ifdef RICO
+#endif`).replace('#include <lights_fragment_end>',CALMA).replace('#include <envmap_fragment>',`#ifdef RICO
 {vec3 Vz=normalize(vViewPosition),up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);float nv=max(dot(normalize(mix(up,normal,.45)),Vz),0.),F=.04+.62*pow(1.-nv,4.);
-vec3 ceu=mix(rfC,rfA,.35);vec2 uv=vRf.xy/vRf.w+ond*.028;vec4 rf=texture2D(rfT,clamp(uv,.002,.998));vec3 c=mix(ceu,min(rf.rgb,vec3(3.)),rfK);outgoingLight=mix(outgoingLight,c,F);diffuseColor.a=mix(diffuseColor.a,1.,F);
+vec3 ceu=mix(rfC,rfA,.35);vec2 uv=vRf.xy/vRf.w+ond*.028;vec4 rf=texture2D(rfT,clamp(uv,.002,.998));vec3 c=mix(ceu,min(rf.rgb,vec3(1.1)),rfK);outgoingLight=mix(outgoingLight,c,F);diffuseColor.a=mix(diffuseColor.a,1.,F);
 #if NUM_DIR_LIGHTS>0
 outgoingLight+=vec3(.12,.42,.36)*directionalLights[0].color*.1*pow(max(dot(-directionalLights[0].direction,Vz),0.),4.)*max(0.,1.-dot(normal,up))*4.;
 #endif

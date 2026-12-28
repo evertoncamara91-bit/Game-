@@ -45,12 +45,14 @@ function cavaloA(b,x0,z0,o){if(alt(b.x,b.z)<-4.4&&alt(b.x,b.z)<alt(x0,z0)&&deck(
 function espumaB(x,z,v){if(v>.4&&random()<.16)pof(x+(random()-.5),supA(x,z)+.05,z+(random()-.5),(random()-.5)*.7,.8,(random()-.5)*.7,.5,.13,0xf2fffb)}
 // ---- chapéu: cai ao entrar na água, boia, vai com a correnteza e dá para pegar de volta
 const CHF=[],tmpC=new V3();let chSem=false;
-function soltaCh(p,x,y,z,r,meu){const g=gp([CHAP[p.ch]],palF(p));g.computeBoundingBox();const m=new THREE.Group(),h=new THREE.Mesh(g,MAT);h.position.y=-g.boundingBox.min.y+.04;h.castShadow=h.receiveShadow=true;m.add(h);m.position.set(x,y,z);m.scale.setScalar(p.al||1);scene.add(m);const c={m,x,y,z,r,vy:y>supA(x,z)+.2?1.2:0,t:0,meu,mx:-sin(r)*.5+(random()-.5)*.5,mz:-cos(r)*.5+(random()-.5)*.5};CHF.push(c);return c}
+function soltaCh(p,x,y,z,r,meu){const g=gp([CHAP[p.ch]],palF(p));g.computeBoundingBox();const m=new THREE.Group(),h=new THREE.Mesh(g,MAT);h.position.y=-g.boundingBox.min.y+.04;h.castShadow=h.receiveShadow=true;m.add(h);m.position.set(x,y,z);m.scale.setScalar(p.al||1);scene.add(m);const c={m,p,x,y,z,r,vy:y>supA(x,z)+.2?1.2:0,t:0,meu,mx:-sin(r)*.5+(random()-.5)*.5,mz:-cos(r)*.5+(random()-.5)*.5};CHF.push(c);return c}
 function tiraCh(o,meu){o.c.updateWorldMatrix(true,false);o.c.getWorldPosition(tmpC);tmpC.y+=.24;if(meu){tmpC.x=S.eu.x;tmpC.z=S.eu.z;tmpC.y=min(tmpC.y,supA(tmpC.x,tmpC.z)+3.5)}const c=soltaCh(o.per,tmpC.x,tmpC.y,tmpC.z,random()*6,meu);if(meu)S.chp={x:c.x,z:c.z};else veste(o,{...o.per,ch:0},o.ex)}
 function chapeus(dt){const p=FICHA(S.per||{bb:5,cc:0x2b1c14});if(S.chp&&!CHF.some(c=>c.meu))soltaCh(p,S.chp.x,supA(S.chp.x,S.chp.z),S.chp.z,1,true);
  if(!!S.chp!==chSem){chSem=!!S.chp;veste(EU,chSem?{...p,ch:0}:p)}
- for(let i=CHF.length-1;i>=0;i--){const c=CHF[i];c.t+=dt;if(c.meu&&!S.chp||!c.meu&&c.t>60){scene.remove(c.m);CHF.splice(i,1);continue}
+ for(let i=CHF.length-1;i>=0;i--){const c=CHF[i];c.t+=dt;if(c.meu&&!S.chp||!c.meu&&c.t>240){scene.remove(c.m);CHF.splice(i,1);continue}
   const s=supA(c.x,c.z),h=naPt(c.x,c.z)||deck(c.x,c.z)!=null?alt(c.x,c.z):alt(c.x,c.z),bo=h<s-.02,y=max(h,s);if(c.y>y+.02&&c.t<4){c.vy-=5*dt;c.y=max(y,c.y+c.vy*dt)}else c.y=y;
   if(bo){const [vx,vz]=corre(c.x,c.z),k=.45;c.mx*=1-dt*.5;c.mz*=1-dt*.5;const nx=cl(c.x+(vx*k+c.mx)*dt,-185,185),nz=min(415,c.z+(vz*k+c.mz)*dt);c.x=nx;c.z=nz;c.r+=dt*.25}
   if(c.meu){S.chp.x=c.x;S.chp.z=c.z}const T=performance.now()/1000;c.m.position.set(c.x,c.y,c.z);c.m.rotation.set(bo?sin(T*1.5+i)*.1:0,c.r,bo?cos(T*1.2)*.1:0)}}
-function acaoCh(A){if(S.chp&&!S.mont){const d=hypot(S.chp.x-S.eu.x,S.chp.z-S.eu.z);if(d<2.4&&CHF.some(c=>c.meu&&c.t>1.5))A.push({d:d-1,t:'Pegar o chapéu',s:.35,pode:true,f:()=>{S.chp=null;som(520,.08,'triangle',.08,700);salvar()}})}return A}
+// chapéu de bandido: serve em você; o que estava na cabeça fica no lugar
+function usaCh(c){const p=FICHA(S.per||{bb:5,cc:0x2b1c14}),P=S.eu;CHF.splice(CHF.indexOf(c),1);scene.remove(c.m);if(EU.per.ch){soltaCh(p,P.x+cos(P.r)*.7,eu.position.y+1.2,P.z-sin(P.r)*.7,random()*6)}S.per={...p,ch:c.p.ch,c5:c.p.c5};S.chp=null;chSem=false;veste(EU,S.per);som(520,.08,'triangle',.08,700);salvar()}
+function acaoCh(A){if(!S.mont)for(const c of CHF){if(c.meu||c.t<1.5)continue;const d=hypot(c.x-S.eu.x,c.z-S.eu.z);if(d<2.2)A.push({d:d-1,t:'Usar este chapéu',s:.45,pode:true,f:()=>usaCh(c)})}if(S.chp&&!S.mont){const d=hypot(S.chp.x-S.eu.x,S.chp.z-S.eu.z);if(d<2.4&&CHF.some(c=>c.meu&&c.t>1.5))A.push({d:d-1,t:'Pegar o chapéu',s:.35,pode:true,f:()=>{S.chp=null;som(520,.08,'triangle',.08,700);salvar()}})}return A}
