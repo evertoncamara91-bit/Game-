@@ -39,3 +39,7 @@ html,body{background:#f5f0e3;color:#23305e}
 #ini #img_{font-size:16px;padding:4px 22px}
 body.giz #noite{opacity:0!important}
 #tiro em{color:#fffaf0!important;background:none!important;box-shadow:none!important}.t .pr[style]{color:#23305e;border-radius:8px;padding:0 8px;font-size:13px}#ini p{max-width:none;white-space:nowrap}
+/* mapa com a arte */
+.ml{position:absolute;top:26px;bottom:26px;left:max(26px,env(safe-area-inset-left));z-index:1;display:flex;flex-direction:column;color:#23305e}#mld{left:auto;right:26px;top:74px;bottom:84px}.ml h3{margin:0 0 6px;font:400 21px/1.1 GizB,serif;color:#e2452e}.ml>div{overflow:auto;touch-action:pan-y;scrollbar-width:none;display:grid;gap:6px;align-content:start;padding:3px}
+.ml button{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border:0 solid;background:none;border-image:var(--ct) 36 fill/13px stretch;color:#23305e;font:700 14px/1.1 GizT,sans-serif;text-align:left}.ml button[aria-pressed=true]{border-image-source:var(--ce);box-shadow:0 0 0 3px #e2452e;border-radius:12px}.ml .ic{width:21px;height:21px;margin:0;flex:none;fill:#23305e;filter:none}.ml span{flex:1}.ml b{color:#cf3b25}
+#mn{bottom:30px;font-size:15px;text-align:center}.ml~#mn,#mn.can{left:auto;right:26px;max-width:var(--lp)}

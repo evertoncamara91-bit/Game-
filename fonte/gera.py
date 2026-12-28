@@ -403,6 +403,11 @@ rep('stroke="#e9c98a" stroke-opacity="${k?.55:.22}"','stroke="#2f7fd0" stroke-op
 rep('stroke="#1a0a03" stroke-opacity=".7" stroke-width="7"','stroke="#23305e" stroke-width="8"')
 rep("fill=\"${qualP(k)>.75?'#fff1cf':qualP(k)>.5?'#ffbf4a':'#ff7d55'}\"","style=\"fill:${qualP(k)>.75?'#23305e':qualP(k)>.5?'#b8720c':'#cf3b25'}\"")
 rep("qualP(k)>.75?'':qualP(k)>.5?'#ffbf4a':'#ff8d66'","qualP(k)>.75?'':qualP(k)>.5?'#ffe08a':'#ffd0c0'")
+# ===== mapa: a arte do dono no lugar do mapa antigo (28/12/2026). Imagem: fonte/arte/mapa.py grava mapa.webp =====
+_a=s.index("// mapa desenhado à mão");_b=s.index("const LUG=()=>[",_a);s=s[:_a]+s[_b:]
+_a=s.index("function mapa(c){");_b=s.index("// ===================== OBJETIVOS",_a);s=s[:_a]+open(P+'mapa.js').read()+"\n"+s[_b:]
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},naArte,LUG,")
+_a=s.index("// mapa: o que ainda não foi pintado aparece como papel");_b=s.index("\n",s.index("function papelMapa(",_a));s=s[:_a]+s[_b+1:]
 rep("body.semcanhao.bordo #arma{display:none!important}","body.semcanhao.bordo #arma,body.nada #arma,body.nada #bconstr{display:none!important}")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
