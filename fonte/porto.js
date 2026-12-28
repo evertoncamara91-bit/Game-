@@ -3,7 +3,7 @@
 const SEGV=[],LUZP=[],PJ=[];
 function casaP(k,x,z,r,w,p,{y,seg=true,dx=0,dz=0,luz=[]}={}){const h=y??alt(x,z);const m=mod(k);m.position.set(x,h,z);m.rotation.y=r;const loc=(a,b)=>[x+cos(r)*a+sin(r)*b,z-sin(r)*a+cos(r)*b],[cx,cz]=loc(dx,dz);if(seg)SEGV.push(...parede({x:cx,z:cz,r},w,p));if(min(w,p)>3&&k!=='estaleiro'){const R0=min(w,p)/2-.15,e=abs(w-p)/2,H=/taverna|casat|farol/.test(k)?8:6;for(const q of e>.6?[-1,0,1]:[0]){const [u,v]=w>p?loc(dx+q*e,dz):loc(dx,dz+q*e);OBS.push({x:u,z:v,r:R0,h:H})}}for(const [a,b,c] of luz){const [u,v]=loc(a,c);LUZP.push(u,h+b,v)}PJ.push({k,x,z,r});m.loc=loc;return m}
 const TAV=casaP('taverna',-17,203,PI/2-.08,8.8,6.6,{luz:[[-2,4.3,5.1],[2.3,4.3,3.7],[2.4,1.7,3.3],[-.85,2.2,3.5]]}),FER=casaP('ferraria',17,192.5,-.12,6.4,5.4,{luz:[[1.2,1.55,2.8],[5.2,1.5,-.4]]}),EST_=casaP('estaleiro',17.5,214.5,-PI/2+.06,10.2,7.8,{seg:false,luz:[[-1.7,3.5,4.2]]}),TRA=casaP('trapiche',-14.5,218.5,PI/2+.05,9.4,6.8,{luz:[[1.75,2.5,3.7],[-3.2,1.9,3.5],[3.2,1.9,3.5]]});
-casaP('casat',-9,186.5,.2,5.1,5.2,{luz:[[0,3.85,2.9],[1.15,1.5,2.6]]});casaP('casap',-29,192,.5,5.9,4.9,{luz:[[-1.4,1.55,2.5]]});casaP('casat',-33,208.5,PI/2-.35,5.1,5.2,{luz:[[0,3.85,2.9]]});const ARMR=casaP('armeiro',12.6,182,-PI/2+.1,6.9,5.5,{luz:[[-.55,2,4.35],[-1.2,2.2,3.1]]});casaP('casap',-45,197,.9,5.9,4.9,{luz:[[-1.4,1.55,2.5]]});
+casaP('casat',-9,186.5,.2,5.1,5.2,{luz:[[0,3.85,2.9],[1.15,1.5,2.6]]});casaP('casap',-27,182.5,.12,5.9,4.9,{luz:[[-1.4,1.55,2.5]]});casaP('casat',-33,208.5,PI/2-.35,5.1,5.2,{luz:[[0,3.85,2.9]]});const ARMR=casaP('armeiro',12.6,182,-PI/2+.1,6.9,5.5,{luz:[[-.55,2,4.35],[-1.2,2.2,3.1]]});casaP('casap',-44,212.5,.9,5.9,4.9,{luz:[[-1.4,1.55,2.5]]});
 for(const [x,z,r] of [[-33,234.5,.15],[-45,230,.45]])casaP('palafita',x,z,r,5.4,6.4,{y:AG+.35,dz:.7,luz:[[1.2,2.6,2.4],[-2,2.9,2.5]]});
 casaP('barraca',8.4,201.5,-PI/2-.1,3.8,2.4);casaP('barraca2',8.8,207.2,-PI/2+.12,3.8,2.4);
 const FAR=[-118,262];casaP('farol',...FAR,.5,4.6,4.6,{luz:[[0,13.9,0]]});
@@ -24,7 +24,7 @@ let BOTE=null;
  for(const k in I){const M=inst(k,I[k].length);if(k==='bote')BOTE=[M,I[k]];I[k].forEach(([x,y,z,r,e])=>poeI(M,M.count++,x,y,z,r,e))}
  // pedras grandes nos costões e em volta da vila
  const R1=rng(21),PG_=[];for(let t=0;t<900&&PG_.length<(TOQUE?46:70);t++){const x=(R1()-.5)*390,z=176+R1()*150,h=alt(x,z);if(h<-3.4||h>16||abs(x+14)<46&&z>172||abs(x-rioX(z))<30||hypot(x-FAR[0],z-FAR[1])<11||PG_.some(q=>hypot(q[0]-x,q[1]-z)<7))continue;PG_.push([x,z,.8+R1()*1.7])}
- for(const q of [[-52,186,2.3],[-56,192,1.6],[-47,180,1.8],[26,181,1.7],[29,186,1.2],[-40,181,1.3],[ILH.x+17,ILH.z-6,1.5],[ILH.x-14,ILH.z+13,1.8],[ILH.x+8,ILH.z+17,1.3],[-96,356,3.2],[-91,363,2.2],[122,318,2.8]])PG_.push(q);
+ for(const q of [[-53,177,2.1],[-60,207,1.6],[-47,180,1.8],[26,181,1.7],[29,186,1.2],[-40,181,1.3],[ILH.x+17,ILH.z-6,1.5],[ILH.x-14,ILH.z+13,1.8],[ILH.x+8,ILH.z+17,1.3],[-96,356,3.2],[-91,363,2.2],[122,318,2.8]])PG_.push(q);
  const M=inst('pedrao',PG_.length);PG_.forEach(([x,z,e])=>{poeI(M,M.count++,x,alt(x,z)-.3*e,z,x*3,e);OBS.push({x,z,r:2*e,sol:1})});
  // pedrinhas claras do caminho
  const L1=[];for(let i=0;i<150;i++){const t=R1(),z=lerp(177,222,t),x=lerp(2,6,sm(200,221,z))+(R1()-.5)*(hypot(0,z-203)<10?11:4.2);if(fbm(x/5,z/5)<.47||hypot(x-VI.poco[0],z-VI.poco[1])<1.9)continue;L1.push([x,z])}
