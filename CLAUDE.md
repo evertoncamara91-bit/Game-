@@ -38,9 +38,12 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 7. `fonte/inimigo.js`: navio inimigo, dano por bala, rendição dos dois lados.
    Ruído procedural (fim do `gera.py`, 27/12/2026): `relevo`/`crista`/`torce` (serra e campo), `LIVRE` zera o relevo em lotes, estradas, riachos e lugares fixos (lugar fixo novo entra em `FIX`; lote novo entra em `RET`), `BORDA` (ilha), grão do chão em `MATC`, ondas em `_o` (a mesma fórmula vai para o navio e para o desenho: mudar só ali), vento em rajadas e ondas quebrando em `ambiente`, tiro variado em `estouro`.
    Imagem (27/12/2026), a pedido do dono: `fonte/superficie.js` (entra logo depois de `MAT`/`MAT2`: mapa de normais e rugosidade em `rica(material,{e,a,b,l})`, água em `ricaAgua`, névoa que espalha a luz do sol, sombra suave) e `fonte/imagem.js` (entra antes do `laco`: céu HDR gerado, reflexo planar, oclusão, raios de sol, desfoque de movimento, cor, facho do farol, poeira, gotas da proa). Quem desenha o quadro é `pinta(dt)`. Níveis em `GF.n`: 0 leve (desenho direto, sem acabamento), 1 bonito (começo no celular), 2 máximo (começo no PC). No automático `caiG` desce de nível abaixo de 33 quadros por segundo, antes dos cortes antigos do `qN`. Botão "Imagem" na tela de abertura. Material novo que precise do acabamento: passar por `rica`. O céu HDR é gerado pelo jogo, não é foto.
+   Física (28/12/2026): `fonte/cascos.js` é GERADO por `fonte/arte/frota.py` (medidas dos cascos, usadas pelo desenho e pela física). `fonte/fisica.js`: sólidos feitos do próprio desenho (`fixaSolidos` no fim da carga; modelo novo que deva barrar o personagem entra em `SOLK`), `ROP` = pedras para o casco, `flutua` = seis boias (sobe e desce, arfagem, balanço), peso e alagamento em `afunda_`, água dentro dos barcos abertos (`porao`, `nivelP`, tampa invisível), furos/remendos (`A.fu`), rasgos da vela (`A.fv`, material `panoM`), mastro que lasca e tomba (`mastros`), redemoinho do remo (`poca`). Remada em `frota.js` (`remada`, `rema`), resistência da água em `navega`.
 8. `fonte/arte/porto.py`: modelos do porto, do navio e das armas (Blender via `bpy`). Lê `fonte/arte_base.json` e grava `arte.json`.
 
-Ordem: `python3 fonte/arte/porto.py` (só se mudou modelo), depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
+9. `fonte/arte/frota.py`: mastros separados, caravela, nau, exploração, combate e as velas deles. Troca só essas peças no `arte.json`. Rodar com `--semcavalo`. Se rodar `porto.py`, rodar este depois.
+
+Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
 
 ## Nomes que mais aparecem no código
@@ -71,8 +74,8 @@ Regra do dono (26/12/2026): trancar a embarcação é função do capitão ou de
 5. Nau.
 6. Uma embarcação de exploração.
 7. Uma embarcação de combate.
-Prontos (27/12/2026): botinho (`bote`), barco de uma vela (`barco`) e navio médio (`medio`). Classe nova = uma entrada em `CLS` (porto.js) mais o modelo; o inimigo usa as mesmas classes.
-Passos da página já no jogo: 1 a 4. Próximo: 5 (tripulação nos postos), depois duelo, âncora e cadeado, demais classes, online.
+Prontos as sete (28/12/2026): `bote`, `barco`, `caravela`, `medio`, `nau`, `explora`, `combate`. As quatro novas foram adiantadas a pedido do dono. Classe nova = uma entrada em `CLS` (porto.js) mais o modelo; o inimigo usa as mesmas classes.
+Passos da página já no jogo: 1 a 4. Próximo: 5 (tripulação nos postos), depois duelo, âncora e cadeado, online.
 
 ## Testes
 Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor na raiz: `python3 -m http.server 8771`.
@@ -80,6 +83,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
 - `testes/frota.py`: 41 conferências da frota, do estaleiro e do navio inimigo. `testes/macaco.py 1 mar`: toques ao acaso no mar.
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
+- `testes/fisica.py`: 108 conferências de sólidos, flutuação, danos e das sete embarcações.
 - `testes/imagem.py`: 19 conferências dos níveis da imagem.
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.

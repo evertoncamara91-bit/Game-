@@ -9,21 +9,23 @@ const VTIPO=[{n:'Remendada',v:.9,d:3,$:20},{n:'Algodão',v:1,d:8,$:60},{n:'Linho
 const PROF={carp:{n:'Carpinteiro naval',i:'serra',$:150,d:'conserta em alto-mar'},canhao:{n:'Artilheiro',i:'canhao',$:120,d:'recarrega mais rápido'},velas:{n:'Mestre de velas',i:'vela',$:100,d:'manobra e poupa a vela'},vigia:{n:'Vigia',i:'luneta',$:80,d:'vê a carga no mapa'}};
 function novaNau(k,n=0){const c=CLS[k];return{k,c:100,v:100,vt:1,m:[100,100].slice(0,c.mast),a:0,p:{},b:{},n:n||(k==='medio'?6:0),bp:k==='bote'?0:20,bi:k==='bote'?0:10,mu:'p',sg:0,st:'doca'}}
 if(!S.fr){S.fr={l:[Object.assign(novaNau('medio'),{st:'mar'})],at:0};S.meta+=2}S.prof||={};
-if(S.bordo&&!(S.fr.at>=0))S.bordo=null;
+if(S.fr.at>=0&&S.fr.l[S.fr.at]?.st==='fundo')S.fr.at=-1;if(S.bordo&&!(S.fr.at>=0))S.bordo=null;
 function nauA(){return S.fr&&S.fr.at>=0?S.fr.l[S.fr.at]:undefined}
 const noPorto=()=>{const A=nauA();return A&&hypot(S.nav.x-6,S.nav.z-268)<48},soma=o=>Object.values(o).reduce((a,n)=>a+ceil(n/10),0),mastA=A=>A.m.length?min(...A.m):100;
 // ---------- quanto a embarcação rende com o que tem hoje
-function efN(A){const c=CLS[A.k];let s=1;if(!c.remos){const v=A.v;s=(v>60?1:v>30?lerp(.5,1,(v-30)/30):v>0?.5:0)*VTIPO[A.vt].v;if(A.m.length===2)s*=(A.m[0]>0?.55:0)+(A.m[1]>0?.45:0);else if(A.m[0]<=0)s=0}return s*(1-.45*A.a/100)*(1-.15*min(1,soma(A.p)/c.porao))}
-function danoN(p,tp){const A=nauA();if(!A||p<=0)return;const a=A.c;A.c=max(0,A.c-p);if(a>60&&A.c<=60)aviso('O casco furou. Está entrando água.',4);else if(a>30&&A.c<=30)aviso('Casco muito avariado! Conserte ou volte ao porto.',4.5);NAU.roll+=(random()-.5)*.06;hudT_=0}
+function efN(A){const c=CLS[A.k];let s=1;if(!c.remos){const v=A.v;s=(v>60?1:v>30?lerp(.5,1,(v-30)/30):v>0?.5:0)*VTIPO[A.vt].v;s*=c.mw.reduce((q,w,i)=>q+(A.m[i]>0?w:0),0)}return s*(1-.45*A.a/100)*(1-.15*min(1,soma(A.p)/c.porao))}
+function danoN(p,tp,on){const A=nauA();if(!A||p<=0)return;const a=A.c;A.c=max(0,A.c-p);if(on)novoFuro(A.fu||=[],on[0],on[1],on[2],(C.oz>5?.95:.42)*(tp==='i'?.7:1));if(a>60&&A.c<=60)aviso('O casco furou. Está entrando água.',4);else if(a>30&&A.c<=30)aviso('Casco muito avariado! Conserte ou volte ao porto.',4.5);NAU.roll+=(random()-.5)*.06;hudT_=0}
 let hudT_=0,avG=0;
 function avariaN(dt,A,f){if(!S.bordo){return}const c=CLS[A.k];NAU.rc=max(0,NAU.rc-dt);
   if(rodando&&!painel){if(!c.remos&&NAU.ve&&NAU.v>1){const a=A.v;A.v=max(0,A.v-dt/(VTIPO[A.vt].d*600)*100*(.6+.8*VTO.f*VTO.f)*(S.prof.velas?.7:1));if(a>30&&A.v<=30)aviso('As velas estão rasgando. Troque no estaleiro.',4)}
     for(let i=0;i<A.m.length;i++)if(A.m[i]>0&&A.m[i]<30&&VTO.f>.8&&NAU.v>5&&random()<dt*.015)quebraM(A,i);
     if(A.c<60){A.a=min(100,A.a+dt*(A.c<=0?5:A.c<30?lerp(1.2,.35,A.c/30):lerp(.35,.1,(A.c-30)/30)));avG-=dt;if(A.a>45&&avG<0){avG=20;aviso(A.a>75?'Está quase afundando! Tire a água.':'Tem muita água a bordo.',3.5)}if(A.a>=100){afundaN(A);return}}}
-  hudT_-=dt;if(hudT_<0){hudT_=.2;hudN()}}
+  hudT_-=dt;if(hudT_<0){hudT_=.2;hudN()}
+  // onda que passa por cima da borda entra no barco: carregado e com mar forte, molha
+  if(rodando&&!painel&&NAU.F?.ok&&!NAU.nf){const F=NAU.F,T=aguaU.t.value;let e=0,X,Z;for(const [x,z] of [[-1,0],[1,0],[-.8,.6],[.8,.6],[-.9,-.7],[.9,-.7],[0,1.12]]){const b=z*C.oz,B_=bdN(C,b),a=x*B_[1],[u,v]=nvM(a,b),h=onda(u,v,T)-(F.y+a*F.q-b*F.p+B_[2]);if(h>e){e=h;X=u;Z=v}}if(e>.02&&A.a<96){A.a=min(98,A.a+dt*min(e,.5)*(C.oz>5?14:34));if(random()<dt*16)pof(X,AG+onda(X,Z,T)+.15,Z,(random()-.5)*2,1+random()*2,(random()-.5)*2,.9,.14+random()*.1,0xf4fffb);if((NAU.ag=(NAU.ag||0)-dt)<0&&A.a>6){NAU.ag=25;aviso('Está entrando água pela borda.',3)}}}}
 function quebraM(A,i){A.m[i]=0;estouro(.35,.5,.4);aviso('Um mastro caiu e levou as velas dele!',4);NAU.roll+=.12;for(let k=0;k<14;k++){const [x,z]=nvM((random()-.5)*3,random()*5-2);pof(x,AG+4+random()*5,z,(random()-.5)*4,random()*3,(random()-.5)*4,1.2,.12+random()*.1,k%3?0xa9713d:0xf1e2c0)}hudT_=0}
 function afundaN(A){if(TRO||A.st==='fundo')return;const n=CLS[A.k].n,sg=A.sg;A.st='fundo';som(120,1.2,'sawtooth',.08,40);for(let k=0;k<26;k++){const [x,z]=nvM((random()-.5)*C.ox*2,(random()-.5)*C.oz*2);pof(x,AG+.2,z,(random()-.5)*3,1.5+random()*4,(random()-.5)*3,1.8,.2+random()*.3,0xf4fffb)}
-  breu(()=>{S.bordo=null;NAU.v=NAU.w=0;for(const k in A.p)A.p[k]=sg?floor(A.p[k]/2):0;A.sg=0;A.c=0;A.a=0;S.fr.at=-1;Object.assign(S.eu,{x:-3,z:222,r:PI});S.mont=false;vel=0;camOk=false;CAM.d=15;TP.k=null;modoB();salvar();aviso(n+' afundou. '+(sg?'O seguro salvou metade da carga. ':'')+'O estaleiro faz o reboque.',7)})}
+  NAU.nf=.01;NAU.v*=.3;setTimeout(()=>breu(()=>{NAU.nf=0;S.bordo=null;NAU.v=NAU.w=0;for(const k in A.p)A.p[k]=sg?floor(A.p[k]/2):0;A.sg=0;A.c=0;A.a=0;S.fr.at=-1;Object.assign(S.eu,{x:-3,z:222,r:PI});S.mont=false;vel=0;camOk=false;CAM.d=15;TP.k=null;modoB();salvar();aviso(n+' afundou. '+(sg?'O seguro salvou metade da carga. ':'')+'O estaleiro faz o reboque.',7)}),2300)}
 // ---------- carga
 const cabeP=(A,k,n)=>{const c=CLS[A.k],h=A.p[k]||0;return cl(n,0,ceil(h/10)*10-h+(c.porao-soma(A.p))*10)};
 function carga(k,n){const A=nauA();if(!A)return 0;const q=cabeP(A,k,n);if(q>0){A.p[k]=(A.p[k]||0)+q;flut(k,'+'+q);SOM.ok()}if(q<n)aviso('O porão encheu.',2.5);return q}
@@ -33,7 +35,17 @@ const hB_=new V3(),oB_=new V3();
 function sentaB(B){const y0=C.senta+.1-.95;nv.localToWorld(eu.position.set(0,y0,B.z));eu.quaternion.copy(nv.quaternion).multiply(qB.setFromEuler(eB.set(0,0,0)));const o=EU;if(o.saia)o.saia.visible=false;P1(o.pE,-1.42,0,.1,1.25);P1(o.pD,-1.42,0,-.1,1.25);o.q.rotation.set(0,0,0);o.q.position.y=o.b.position.y=.95;const l=C.remos?sin(NAU.rm||0)*.2*(NAU.ri||0):0;o.b.rotation.set(.08+l,0,0);o.c.rotation.set(-.05-l,0,0);
   if(C.remos)for(const m of C.remos){hB_.set(-.58,0,0).applyEuler(m.rotation).add(m.position);const h=pega(hB_.x,hB_.y-y0,hB_.z-B.z,[0,.6,.8],[m.s*-.3,-.5,.8],m.s>0?-1:1);alcanca(o,m.s>0?o.bE:o.bD,h,1,m.s*.6,-1,-.2)}
   else{const L=C.leme,q=sin(L.rotation.y),w=cos(L.rotation.y);alcanca(o,o.bD,pega(q*1.0-.04,1.25+.3-y0,-3.85+w*1.02-B.z,[0,.4,.9],[.2,-.6,.7],1),1,-.6,-1,-.2);P1(o.bE,-.75,0,.15,-.7)}}
-function rema(dt,f){NAU.ri=(NAU.ri||0)+((f>0?1:0)-(NAU.ri||0))*min(1,dt*4);const a=NAU.rm||0;NAU.rm=a+dt*(2.2+NAU.v*.55)*(NAU.ri>.03?1:0);const p=NAU.rm,k=NAU.ri;for(const m of C.remos)m.rotation.set(0,(m.s>0?0:PI)+m.s*(cos(p)*.52*k),-.2-max(0,sin(p))*-.26*k-(sin(p)<0?.16*k:0));if(k>.4&&sin(a)>0&&sin(p)<=0){som(420,.1,'triangle',.03,160);for(const m of C.remos){const [x,z]=nvM(m.s*2.3,.9);for(let i=0;i<3;i++)pof(x,AG+.1,z,(random()-.5),.8+random(),(random()-.5),.6,.09,0xf4fffb)}}}
+// a pá entra, empurra a água para trás e sai: o bote ganha um tranco por remada e desliza entre uma e outra.
+// para virar, o remo de fora puxa mais; em curva fechada o de dentro rema ao contrário
+function remada(dt,f,da,ef,ms){NAU.ri=(NAU.ri||0)+((f>0?1:0)-(NAU.ri||0))*min(1,dt*5);const p=NAU.rm||0,na=max(0,-sin(p))*NAU.ri;NAU.px=na;let F=0;for(const m of C.remos){m.f=(m.f??1)+((f>0?cl(1-m.s*da*.95,-.8,1):1)-(m.f??1))*min(1,dt*5);F+=m.f*.5}
+  const v=NAU.v,r=.18+.1*v*v;NAU.v=max(0,v+dt*(na*7.4*f**.8*F*ef-(v>0?r:0))/ms)}
+function rema(dt,f){const a=NAU.rm||0,k=NAU.ri||0;NAU.rm=a+dt*(2.5+1.5*f+NAU.v*.14)*(k>.03?1:0);const p=NAU.rm,na=sin(p)<0;NAU.F.vp+=(na?-1:1)*dt*.05*k;
+  for(const m of C.remos){const e=m.f??1,g=cos(p)*.55*k*e,d=na?-.2-.44*Math.sqrt(-sin(p))*k:-.2+.12*sin(p)*k;m.rotation.set(0,(m.s>0?0:PI)+m.s*g,d);const R_=1.5*cos(d),x=m.s*(.84+R_*cos(g)),z=.42-R_*sin(g);
+   if(k<.4)continue;const [X,Z]=nvM(x,z),r=S.nav.r,em=-sin(a);
+   if(sin(a)>0&&na){som(420,.09,'triangle',.025,160);for(let i=0;i<4;i++)pof(X,AG+onda(X,Z,aguaU.t.value)+.08,Z,(random()-.5)*1.2,.8+random()*1.1,(random()-.5)*1.2,.6,.07+random()*.05,0xf4fffb)}
+   if(na&&random()<dt*14)pof(X,AG+onda(X,Z,aguaU.t.value)+.05,Z,-sin(r)*1.8*e+(random()-.5)*.5,.35+random()*.4,-cos(r)*1.8*e+(random()-.5)*.5,.7,.07,0xe6fbf6);
+   if(em>0&&!na)poca(X,Z,-sin(r)*1.5*e,-cos(r)*1.5*e,.95,m.s);
+   if(!na&&random()<dt*5)pof(X,AG+.45,Z,0,-.2,0,.45,.045,0xf4fffb)}}
 // ---------- botões no mar
 const TBALA={p:{n:'Penetrante',i:'balap'},i:{n:'De impacto',i:'balai'}},corN=v=>v>60?'#8fbf4a':v>30?'#f0a732':'#e2452a';
 {const b=document.createElement('button');b.className='r';b.id='barco';b.setAttribute('aria-label','Barco');b.innerHTML=ic('navio')+'<kbd>N</kbd>';b.onclick=()=>{if(rodando&&!painel&&S.bordo)abre('barco')};$('act').appendChild(b);
@@ -79,8 +91,8 @@ function acFr(s){const [k,v]=s.split(':'),A=nauA(),paga=n=>{if(S.din<n)return fa
   if(k==='rep'){const r=REP[v];if(podeRep(A).includes(v)&&temN(r.c)){gastaN(r.c);[0,140,280].forEach(t=>setTimeout(SOM.bate,t));if(v==='velas')A.v=min(60,A.v+r.q);else if(v==='mastro')A.m=A.m.map(m=>m>0&&m<60?min(60,m+r.q):m);else A.c=min(r.ate,A.c+r.q)}}
   if(k==='mu')trocaB();
   if(k==='tira'){const n=min(10,A.p[v]||0);A.p[v]-=n;S.inv[v]+=n;SOM.toque()}if(k==='poe'){if(BAUM){const h=A.b[v]||0,n=cl(min(10,S.inv[v]),0,ceil(h/10)*10-h+(CLS[A.k].bau-soma(A.b))*10);A.b[v]=h+n;S.inv[v]-=n}else{const n=cabeP(A,v,min(10,S.inv[v]));A.p[v]=(A.p[v]||0)+n;S.inv[v]-=n}SOM.toque()}if(k==='btira'){const n=min(10,A.b[v]||0);A.b[v]-=n;S.inv[v]+=n;SOM.toque()}if(k==='bmodo')BAUM=1-BAUM;
-  if(k==='rev'&&aqN()&&paga(revN(A))){A.c=A.v=100;A.m=A.m.map(()=>100);A.a=0;[0,140,280,420].forEach(t=>setTimeout(SOM.bate,t))}
-  if(k==='vela'&&aqN()){const p=precoV(A,+v)-floor(precoV(A,A.vt)*A.v/100*.5);if(S.din>=p){S.din-=p;A.vt=+v;A.v=100;SOM.ok()}}
+  if(k==='rev'&&aqN()&&paga(revN(A))){A.fu=[];A.fv=[];A.c=A.v=100;A.m=A.m.map(()=>100);A.a=0;[0,140,280,420].forEach(t=>setTimeout(SOM.bate,t))}
+  if(k==='vela'&&aqN()){const p=precoV(A,+v)-floor(precoV(A,A.vt)*A.v/100*.5);if(S.din>=p){S.din-=p;A.vt=+v;A.v=100;A.fv=[];SOM.ok()}}
   if(k==='canh'&&aqN()&&A.n<CLS[A.k].CANH.length&&paga(120)){A.n++;vesteN(A.k);SOM.bate()}if(k==='bala'&&aqN()&&paga(v==='p'?30:40)){A['b'+v]+=10;SOM.ok()}
   if(k==='item'&&paga({corda:4,lona:6,madeira:5,bomba:80}[v])){S.inv[v]++;SOM.ok()}
   if(k==='guarda'&&aqN()){A.st='doca';S.fr.at=-1;SOM.ok()}if(k==='usa'){if(A&&!noPorto())aviso('Traga a outra embarcação de volta primeiro.',3);else{if(A)A.st='doca';noCais(+v);SOM.meta()}}

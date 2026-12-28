@@ -60,7 +60,7 @@ async def main():
                 r=await p2.evaluate("()=>{const S=__g.S;return S.fr.l.length===1&&S.fr.l[0].k==='medio'&&S.fr.at===0&&S.meta===3||[S.fr,S.meta]}")
             else:
                 r=await pg.evaluate(PRE+js+"}")
-                if r=='espera':await pg.wait_for_timeout(1600);r=True
+                if r=='espera':await pg.wait_for_timeout(4200 if 'aufr' in n else 1600);r=True
             print('ok ' if r is True else 'RUIM',n,'' if r is True else r,flush=True)
             if r is not True:ruim.append(n)
         print(len(T)-len(ruim),'de',len(T),errs);await b.close()

@@ -113,7 +113,7 @@ rep("const LUG=()=>[","const LUG=()=>[{x:VI.x,z:VI.z,i:'loja',n:'Porto'},{x:TAV.
 # estilos do timão
 rep("</style>\n<div id=\"pn\"","body.bordo #cav,body.bordo #bconstr{display:none!important}body.bordo #arma{right:102px;bottom:18px;width:60px;height:60px}body.branca #carga,body.branca #mira{display:none!important}#troca img.ic,#arma img.ic{width:76%;height:76%}.t img.ic{width:60px;height:60px;margin:0}body.leme #arma{right:116px;bottom:18px;width:76px;height:76px}\n</style>\n<div id=\"pn\"")
 # código do porto
-c=open(P+'porto.js').read()+open(P+'arsenal.js').read()+open(P+'mar.js').read()+open(P+'frota.js').read()+open(P+'inimigo.js').read()
+c=open(P+'cascos.js').read()+open(P+'fisica.js').read()+open(P+'porto.js').read()+open(P+'arsenal.js').read()+open(P+'mar.js').read()+open(P+'frota.js').read()+open(P+'inimigo.js').read()
 i=s.index("// ===================== CÉU, CÂMERA E PAINEL DE CIMA");s=s[:i]+c+"\n"+s[i:]
 rep("miniaturas();refazGado();","if(S.bordo)CAM.d=S.bordo.l?34:14;miniaturas();refazGado();")
 rep("document.body.classList.add('on');","document.body.classList.add('on');modoB();")
@@ -264,5 +264,21 @@ rep("if(qF/qT<33){qN++;","if(qF/qT<33&&(CRI||!caiG())){qN++;")
 rep("{quadro(dt);CRI?R.render(criaC,camR):R.render(DEN?casa:scene,cam)}","{quadro(dt);pinta(dt)}")
 rep("#ini button:active{","#ini #img_{position:absolute;right:max(20px,env(safe-area-inset-right));top:16px;min-height:44px;padding:4px 26px;font-size:15px}\n#ini button:active{")
 rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},pinta,GF,nivelG,caiG,RFX,alt,")
+# ===== física: sólidos no choque do personagem e água calma junto do seu barco =====
+rep("function bate(o,r){for(const c of OBS){const R0=c.r;if(!R0)continue;","function bate(o,r){for(const c of OBS){const R0=c.r;if(!R0||c.sol)continue;")
+rep("cerca(o,r);o.x=cl(o.x,-192,192)","cerca(o,r);empurraS(o,r);o.x=cl(o.x,-192,192)")
+rep("let qF=0,qT=0,qN=0;function laco","fixaSolidos();let qF=0,qT=0,qN=0;function laco")
+rep("*.08)*(1.+.45*mz)+mr*","*.08)*(1.+.45*mz)*smoothstep(bc.z*.9,bc.z*2.2+3.,distance(position.xz,bc.xy))+mr*")
+rep("window.__g={get MI(){return MI},","window.__g={get MI(){return MI},SOL,ROP,CLE,CSC,bate,empurraS,flutua,larg,bdN,POC,novoFuro,furaVela,")
+rep("const aguaU={t:{value:0},m:{value:0},a:{value:1}},","const aguaU={t:{value:0},m:{value:0},a:{value:1},bc:{value:new THREE.Vector3(-9999,-9999,1)}},")
+rep("s.uniforms.mr=aguaU.m;","s.uniforms.mr=aguaU.m;s.uniforms.bc=aguaU.bc;",2)
+rep("uniform float t,mr,oa;","uniform vec3 bc;uniform float t,mr,oa;");rep("uniform float t,mr;","uniform vec3 bc;uniform float t,mr;")
+rep("transformed.y+=sin(position.x*.55+t*1.3)*.09+sin(position.z*.7+t*1.7)*.08+mr*","transformed.y+=(sin(position.x*.55+t*1.3)*.09+sin(position.z*.7+t*1.7)*.08)*smoothstep(bc.z*.9,bc.z*2.2+3.,distance(position.xz,bc.xy))+mr*")
+rep("riscos(dt);vtHud();","riscos(dt);pocas(dt);vtHud();")
+rep("bate(P,S.mont?.75:.35)}","empurraG(P,S.mont?.75:.35);bate(P,S.mont?.75:.35)}");rep("P.z+=mvz*dt;bate(P,.35);","P.z+=mvz*dt;empurraG(P,.35);bate(P,.35);")
+rep("lim=h0>19||","lim=abs(X)>197||h0>19||")   # nada de capim além da borda do mapa
+# o cão não anda sobre a água: espera em terra e reaparece perto do dono quando ele volta
+rep("if(b.k!=='Pug'&&alt(b.x,b.z)<-.3){","if(b.k==='Pug'){if(alt(b.x,b.z)<AG-.1&&deck(b.x,b.z)==null&&!naPt(b.x,b.z)){b.x-=sin(b.r)*o.v*dt;b.z-=cos(b.r)*o.v*dt;o.v=0}}else if(alt(b.x,b.z)<-.3){")
+rep("let tx=P.x-sin(P.r)*2.2","if(D>45&&!S.bordo&&alt(P.x-sin(P.r)*6,P.z-cos(P.r)*6)>AG){b.x=P.x-sin(P.r)*6;b.z=P.z-cos(P.r)*6}let tx=P.x-sin(P.r)*2.2")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
