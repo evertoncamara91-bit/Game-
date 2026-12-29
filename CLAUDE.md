@@ -61,6 +61,8 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 22. Igreja (28/12/2026): `fonte/igreja.js`, prédio em que se ENTRA ANDANDO (sem tela preta): `IGM.baixo` fica sempre, `IGM.alto` (telhado) some quando se está dentro. Bom modelo para as casas que vão abrir. `locI(a,b)`/`denI(x,z)` = medidas da igreja (frente +z, altar -z). Gente com horário: `objI` diz o que cada um faz a cada hora, `rotaI` monta o caminho, `povoI` anda. Culto 9h-11h e 18h-20h, sino uma hora antes, às 6h e às 12h. Vazia no almoço do padre (12h30-14h20) e de noite. Arrombar: `abreGz(acertos,velocidade,f)`, serve para as casas; gazua (`S.inv.gazua`) vem de bandido até existir a ilha do submundo, onde também será vendido o aparelho caro de cofre. Quem vê (`quemVe`) corre (`flagra`) e denuncia: `S.proc` = multa, comércio da cidade não atende, paga-se ao padre ou passa em 4 dias. Freira (`FREI`) serve sopa das 11h às 17h. Velho doido: `VELHO`/`velho(dt)`, modelo próprio, bate com a muleta, nunca derruba.
 23. Clima (28/12/2026): `fonte/clima.js`. `S.cli`={k,h}; estação muda a cada 6 dias (`estacao()`), sem neve por enquanto (regra do dono). `S.chuva` continua sendo o que o resto do jogo lê. Peso de cada tempo em `PESO_C`, cor em `CORE`, `CLV` = valores suavizados (nuvem, chuva, neblina). Raio só no temporal de verão; no alto da serra pode acertar. Teste que não quer surpresa: `S.cli={k:'sol',h:9999};S.chuva=0`.
 24. Jóquei (28/12/2026): `fonte/joquei.js`, pista oval em (-44,141), entrada a leste. `jqD(x,z)` (no gera.py, junto do terreno) = distância até o fio do meio, e é o que aplaina o chão e tira árvore e capim. `posJ(s,raia)`/`sJ(x,z)`. Corrida de 2 voltas contra `RIV`, $10, prêmio 35/15, 3 por dia. Baia descansa o cavalo.
+25. Nascer e mapa (28/12/2026, regra do dono): `fonte/nasce.js`. Jogo novo, morte, desmaio e naufrágio levam a um ponto SORTEADO da praia, no mapa inteiro (`praias()`, `naPraia()`). Treino no estande não conta. O mapa é item (`S.inv.mapa`): $25 no armazém ou achado ao procurar dentro de casa (`achaMp`); sem ele o botão some (`semmapa` no body). Casa nova que abrir: chamar `achaMp`.
+26. Foz dos riachos: a água desce antes da margem e chega no nível do rio (`foz`/`fz` em `RS`, no gera.py). Riacho novo já sai certo.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
@@ -107,6 +109,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/oficio.py`: 25 conferências de árvore, pedra, mina e ferramentas.
 - `testes/fogo.py`: 42 conferências de fogueira, fogão, panela e pratos.
 - `testes/igreja.py`: 39 da igreja, do roubo e das pessoas. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
+- `testes/praia.py`: 17 de nascer na praia, mapa como item e foz dos riachos.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
