@@ -125,13 +125,7 @@ function acoesI(A,ad){const P=S.eu,h=S.h;if(S.mont)return;const viz=[...FIEL,PAD
  if(SBI){A.length=0;if(emCulto(h)&&S.reza!==S.dia)A.push({d:0,t:'Rezar',s:2,pode:true,f:rezaI});else A.push({d:0,t:'Levantar',s:.1,pode:true,f:levantaI});return}
  if(naIg(P.x,P.z)){const [a,b]=denI(P.x,P.z),lg=bancoI();if(lg)ad(...lg.p,1.7,'Sentar no banco',.3,()=>sentaI(lg),true,undefined,-.9);
   const c=locI(COF[0],COF[1]+.9);ad(...c,1.6,S.igr>S.dia-COFD?'Cofre vazio':S.inv.gazua>0?'Arrombar o cofre':'Cofre trancado',S.igr>S.dia-COFD||!S.inv.gazua?.1:.5,()=>{if(S.igr>S.dia-COFD)return aviso('Não sobrou nada aqui.',2.5);if(!S.inv.gazua)return aviso('Precisa de uma gazua. Os bandidos costumam andar com uma.',4);const q=quemVe();if(q)return flagra(q);abreGz(5,1.25,abriuC)},true,undefined,-.4)}}
-// ---------- arrombar: a agulha gira e é preciso parar no trecho claro. Serve para qualquer tranca: n = acertos, vel = rapidez
-const COFD=3;let GZN=null;
-function abreGz(n,vel,f){GZN={n,ok:0,vel,f,a:0,s:1,al:random()*5+.6,ab:.62,tr:0};abre('gaz')}
-const painelZ=()=>GZN?`<div class="gzp"><svg viewBox="-110 -110 220 220" class="gzd"><circle r="96" class="gz0"/><path class="gz1" d="${arcoZ()}"/>${Array.from({length:12},(_,i)=>`<line x1="0" y1="-92" x2="0" y2="-80" transform="rotate(${i*30})"/>`).join('')}<g class="gzq"><path d="M-5 14L0 -84 5 14z"/><circle r="13"/></g></svg><div class="gzi"><div class="gzb">${Array.from({length:GZN.n},(_,i)=>`<i class="${i<GZN.ok?'s':''}"></i>`).join('')}</div><span class="gzt">${ic('gazua')} ${S.inv.gazua}</span><button class="t gzv" data-vp="z_gira">Girar</button></div></div>`:'';
-const arcoZ=()=>{const a=GZN.al-GZN.ab/2-PI/2,b=a+GZN.ab,r=86;return`M${cos(a)*r} ${sin(a)*r}A${r} ${r} 0 0 1 ${cos(b)*r} ${sin(b)*r}`};
-function giraZ(){const g=GZN;if(!g||S.inv.gazua<1)return;const e=abs(wr(g.a-g.al));if(e<g.ab/2+.03){g.ok++;clique(900,.06);if(g.ok>=g.n){const f=g.f;GZN=null;fecha();SOM.madeira();f();return}g.s*=-1;g.vel*=1.12;g.ab=max(.34,g.ab*.9);g.al=(g.a+g.s*(1.6+random()*3.2)+PI*4)%(PI*2)}else{S.inv.gazua--;bateM();barulho();if(S.inv.gazua<1){GZN=null;fecha();aviso('A última gazua quebrou.',3)}else aviso('A gazua quebrou.',1.6)}}
-function gazT(dt){if(painel!=='gaz'){GZN=null;return}const g=GZN;if(!g)return;g.a=(g.a+g.s*g.vel*2.1*dt+PI*4)%(PI*2);const q=$('pn').querySelector('.gzq');if(q)q.setAttribute('transform',`rotate(${g.a*57.2958})`)}
+const COFD=3;
 // ---------- quem vê, quem corre para contar
 const todosI=()=>[...FIEL,PADRE,FREI,...AJUD,...GP2.filter(o=>!o.fi)];
 function quemVe(){const P=S.eu;let m=null,d=99;for(const o of todosI()){if(!o.g.visible||o.foge)continue;const [a,b]=denI(o.x,o.z),D=hypot(o.x-P.x,o.z-P.z),ve_=naIg(o.x,o.z,.2)||b>0&&b<IGR.p+9&&abs(a)<1.2+(b-IGR.p)*.12;if(ve_&&D<d){d=D;m=o}}return m}

@@ -26,7 +26,7 @@ const FAZV={linha:{n:'Linha de pesca',i:'corda',c:{fibra:2,tecido:1},f:()=>S.inv
 const btV=(k,i,n,pr,des,cst='',q='')=>`<button class="t ${des?'p':''}" data-vp="${k}" ${des?'disabled':''}>${q!==''?`<b>${q}</b>`:''}${ic(i)}<span>${n}</span>${cst}${pr?`<span class="pr">${pr}</span>`:''}</button>`;
 const painelM=()=>`<div class="sep">${ic('loja')}Comprar</div><div class="gr">${btV('c_vara','vara','Vara de pesca','$'+MERC.vara,S.din<MERC.vara||varas().length>2,'',varas().length)}${btV('c_linha','corda','Linha de pesca','$'+MERC.linha,S.din<MERC.linha,'',S.inv.linha)}${btV('c_tecido','tecido','Tecido','$'+MERC.tecido,S.din<MERC.tecido,'',S.inv.tecido)}</div>${varas().length?`<div class="sep">${ic('vara')}Suas varas</div><div class="gr">${tlV()}</div>`:''}<div class="sep">${ic('moeda')}Vender</div><div class="gr">${S.inv.peixe?btV('v_peixe','peixe','Peixe','+$'+VENDE.peixe*S.inv.peixe,false,'',S.inv.peixe):'<span>Nenhum peixe para vender</span>'}</div>`;
 function clicaV(k){const [a,b]=k.split('_');if(a==='f'){const o=FAZV[b];if(!tem(o.c)||b==='fogueira'&&naoFg())return;gasta(o.c);o.f();SOM.madeira();aviso(o.n+': '+(o.g||'pronta'))}
- else if(a==='r')repara(b);else if(a==='z')giraZ();else if(a==='g'){clicaG(b);if(b==='desm')return}
+ else if(a==='r')repara(b);else if(a==='g'){clicaG(b);if(b==='desm')return}
  else if(k==='rasga'){if(S.fez.rasga===S.dia)return;S.fez.rasga=S.dia;S.inv.tecido++;som(900,.2,'sawtooth',.05,300);aviso('+1 tecido',1.6)}
  else if(a==='c'){if(S.din<MERC[b]||b==='vara'&&varas().length>2)return;S.din-=MERC[b];if(b==='vara'){varas().unshift({l:1,d:100})}else S.inv[b]++;SOM.ok()}
  else if(k==='v_peixe'){S.din+=VENDE.peixe*S.inv.peixe;S.inv.peixe=0;S.fez.vendeu=1;SOM.meta()}salvar()}

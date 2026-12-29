@@ -459,7 +459,7 @@ rep("const ICA=[","const ICA=[[/no fogão/,'panela'],[/fogueira/,'fogo'],")
 rep("'Peixe assado enche mais que milho.'","'Peixe no espeto enche mais que milho. Leve um graveto.'")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,FGM,lugarFg,naoFg,abreFg,horaF,luzFg,achaPn,gastaFg,FOGO,refazFg,abreF:o=>abreFg(o),")
 # ===== igreja, cemitério, freira, velho doido e roubo do cofre (28/12/2026) =====
-rep("const TAPA=ART._tapa||{};",open(P+'igreja.js').read()+"const TAPA=ART._tapa||{};")
+rep("const TAPA=ART._tapa||{};",open(P+'tranca.js').read()+open(P+'igreja.js').read()+"const TAPA=ART._tapa||{};")
 rep("inv:{ensopado:0,","inv:{gazua:0,ensopado:0,")
 rep("const EST=ESTB;","const EST=[...ESTB,[[2,200],[-7,198]],[[-7,198],[-27,194]]];")
 rep("// tamanho de cada árvore: fina","for(const a of ARV)if(a.x>-66&&a.x<-26&&a.z>184&&a.z<204){a.x=-67-hash(a.x,a.z)*5;a.y=alt(a.x,a.z)}\n// tamanho de cada árvore: fina")
@@ -473,7 +473,7 @@ rep("if(painel==='fogo')h+=painelG();","if(painel==='fogo')h+=painelG();if(paine
 rep("if(random()<.45)S.inv.tecido++;","if(random()<.45)S.inv.tecido++;if(random()<(n.chefe?1:.22)){S.inv.gazua++;setTimeout(()=>flut('gazua','+1'),1200)}")
 rep("setTimeout(()=>ganha('bala',10),700);","setTimeout(()=>ganha('bala',10),700);setTimeout(()=>ganha('gazua',2),2100);")
 rep("const ICA=[","const ICA=[[/cofre|Cofre/,'gazua'],[/sopa/,'panela'],[/Rezar|Confessar/,'coracao'],")
-rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,RS,rioX,AG,IGR,locI,denI,naIg,FIEL,PADRE,FREI,POBR,AJUD,VELHO,IGM,emCulto,quemVe,flagra,abreGz,giraZ,get GZN(){return GZN},tocaSino,get sinoN(){return sinoN},povoI,barulho,velho,")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,RS,rioX,AG,IGR,locI,denI,naIg,FIEL,PADRE,FREI,POBR,AJUD,VELHO,IGM,emCulto,quemVe,flagra,abreGz,gazT,moveZ,soltaZ,okZ,TZ,get GZN(){return GZN},tocaSino,get sinoN(){return sinoN},povoI,barulho,velho,")
 # ===== clima: estações, chuva, neblina e raio (28/12/2026) =====
 rep("const TAPA=ART._tapa||{};",open(P+'clima.js').read()+"const TAPA=ART._tapa||{};")
 rep(" const MATC=new THREE.MeshLambertMaterial("," MATC=new THREE.MeshLambertMaterial(");rep("function corChao(","let MATC;function corChao(")
