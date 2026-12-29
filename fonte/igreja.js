@@ -136,7 +136,7 @@ let roT=0;function roubaT(dt,dentro){if(S.proc&&S.dia>=S.proc.d){S.proc=null;avi
 function abriuC(){const v=70+floor(random()*61);S.igr=S.dia;S.igd=v;S.din+=v;roT=7;flut('moeda','+$'+v);SOM.meta();if(random()<.5)setTimeout(()=>ganha('tecido',1),900);setTimeout(()=>{if(roT<=0&&!S.proc&&!todosI().some(o=>o.foge))S.igd=0},9000);salvar()}
 function pagaP(){const m=S.proc.m;if(S.din<m){aviso(`Faltam $${m-S.din}.`,3);return}S.din-=m;S.proc=null;SOM.ok();aviso('Padre Sabiá: Está perdoado. Não repita.',4);salvar()}
 // procurado: o comércio da cidade não atende
-const comercio=/armeiro|taverna|Forja|armazém|Carpintaria|estaleiro|Mercado|Balcão/;
+const comercio=/armeiro|taverna|Forja|armazém|Carpintaria|estaleiro|Mercado|Balcão|Moinho|Casa de panos/;
 function barraP(A){if(!S.proc||S.eu.z<165)return A;for(const a of A)if(comercio.test(a.t)){a.s=.1;a.f=()=>{SOM.toque();aviso('Aqui não atendem procurado. O padre pode resolver.',3.5)}}return A}
 Object.assign(NOME,{gazua:'Gazua'});IC.gazua='M150 60a92 92 0 1 0 40 176l22 22v44h44v44h44v44h46l60 62h62v-62L240 190A92 92 0 0 0 150 60zm-14 58a34 34 0 1 1 0 68 34 34 0 0 1 0-68z';
 

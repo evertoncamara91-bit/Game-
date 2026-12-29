@@ -5,8 +5,8 @@ from pt import *
 JS=r"""async()=>{const g=__g,S=g.S,R=[],ok=(t,c,x='')=>R.push([t,!!c,String(x)]);window.__para=true;g.comeca();const q=(n=3)=>{for(let i=0;i<n;i++)g.quadro(1/30)},t=()=>g.atual&&g.atual.t;S.gado.length=0;S.bic.length=0;S.cli={k:'sol',h:9999};S.chuva=0;S.h=3;S.vig=100;q(30);const C=g.CASC;ok('seis casas abrem',C.length===6);
 const vai=(x,z)=>{S.mont=false;S.cav.x=-190;S.cav.z=-190;S.eu.x=x;S.eu.z=z;S.eu.r=0;S.ene=S.fome=S.sede=100;q(12)};
 for(const s of C){const [x,z]=s.saida();vai(x,z);ok('dá para parar na porta '+s.id,Math.hypot(S.eu.x-x,S.eu.z-z)<.7&&t()==='Porta trancada',t()+' '+(S.eu.x-x).toFixed(2)+' '+(S.eu.z-z).toFixed(2))}
-const s=C[0];S.h=12;const some=()=>{for(const o of [...g.FIEL,g.PADRE,g.FREI,...g.GP2,...g.AJUD])o.foge=1};{const [x,z]=s.saida();vai(x,z)}some();g.portaC(s);ok('painel da senha',document.querySelectorAll('#pn [data-cs^=m]').length===3);
-const k=g.segC(s);const bt=v=>{const b=document.querySelector(`#pn [data-cs="${v}"]`);if(!b||b.disabled)return false;b.click();return true};
+const s=C[0];S.h=12;const some=()=>{for(const o of [...g.FIEL,g.PADRE,g.FREI,...g.GP2,...g.AJUD])o.foge=1};{const [x,z]=s.saida();vai(x,z)}some();g.portaC(s);ok('painel da senha',document.querySelectorAll('#pn [data-sn^=m]').length===3);
+const k=g.segC(s);const bt=v=>{const b=document.querySelector(`#pn [data-sn="${v}"]`);if(!b||b.disabled)return false;b.click();return true};
 const poe=(i,n)=>{let c=0;while(g.SENN[i]!==n&&c++<12)bt('m'+i)};poe(0,k[0]);poe(1,(k[1]+1)%10);poe(2,(k[2]+1)%10);bt('ok');ok('diz quantos acertou',/1 número certo/.test(document.querySelector('.snm').textContent),document.querySelector('.snm').textContent);bt('ok');poe(1,k[1]);poe(2,k[2]);ok('abre com a senha certa e entra',bt('ok')&&g.SL===s&&g.abertaC(s));
 q(20);ok('a casa de fora some e a de dentro aparece',!s.fora()[0].visible&&s.m?.visible);
 // paredes fechadas: anda em todas as direções e nunca sai

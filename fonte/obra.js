@@ -47,7 +47,7 @@ function salaMinha(o,c){const K=CASK[o.k],W=K.w/2-.2,Q=K.p/2-.2,mv=[],bar={barra
  o.bau.forEach((b,i)=>{const [a,z,r]=lugB(o,i,W,Q);mv.push(['bau',a,z,r,.32,b.t==='G'?.56:.42,b.t==='G'?1.25:.95])});
  const s={id:'m'+casS().indexOf(o),x:o.x,z:o.z,y:o.y+.04,r:o.r,w:W,p:Q,h:o.k==='barraco'?2.4:2.85,cor:o.k==='barraco'?0xc49a62:0xf0e4c8,bar,fora:()=>[c.G],mv,ex:K.w>6?[[box(2.2,.02,1.4),bar,[0,.012,.4]],[box(1.8,.025,1),0xe9dcc0,[0,.013,.4]]]:[],jan:o.k==='barraco'?[['e',.3]]:K.p>7?[['e',-1.2],['d',-1.2],['e',1.4],['d',1.4],['t',-W*.6],['t',W*.6]]:[['e',0],['d',0],['t',-W*.6],['t',W*.6]],acao:ad=>acoesM(ad,o,W,Q)};SALAS.push(s);return s}
 const lugB=(o,i,W,Q)=>{const n=max(2,floor((Q*2-1.6)/1.1)),e=i<n?-1:1,j=i%n;return[e*(W-.42),Q-.9-j*1.1-(e<0?0:1.4),-e*PI/2]};
-function acoesM(ad,o,W,Q){const K=CASK[o.k],nv=Object.keys(LUGM).some(k=>S.inv[k]>0&&!o.mv[k])||S.inv.bauP>0&&nB(o,'P')<K.bp||S.inv.bauG>0&&nB(o,'G')<K.bg||S.inv.tranca2>0&&o.tr<2||S.inv.tranca1>0&&o.tr<1;if(nv)ad(0,0,9,'Pôr os móveis no lugar',.8,()=>poeMov(o),true,9);
+function acoesM(ad,o,W,Q){const K=CASK[o.k],nv=Object.keys(LUGM).some(k=>S.inv[k]>0&&!o.mv[k])||S.inv.bauP>0&&nB(o,'P')<K.bp||S.inv.bauG>0&&nB(o,'G')<K.bg||S.inv.tranca2>0&&o.tr<2||S.inv.tranca1>0&&o.tr<1;if(o.k==='sede')ad(0,.9,1.7,'Falar com os empregados',.2,()=>abre('emp'),true,.1);if(nv)ad(0,0,9,'Pôr os móveis no lugar',.8,()=>poeMov(o),true,9);
  if(o.mv.cama)ad(-W+1.6,-Q+1.45,1.6,S.h>=19||S.h<5?'Dormir até as 6h':'Cochilar 2 horas',.5,()=>{if(S.h>=19||S.h<5)dormir();else{for(let i=0;i<8;i++)passa(.25,true);flut('dormir','')}});if(o.mv.fogaoI)ad(W-2.3,-Q+1.25,1.4,S.fgo>0?'Cozinhar no fogão':'Pôr lenha no fogão',.15,()=>abreFg('fogao'));
  o.bau.forEach((b,i)=>{const [a,z]=lugB(o,i,W,Q);ad(a+(a<0?.75:-.75),z,1.05,'Abrir o baú',.2,()=>{BAO=[o,i];abre('bau')},true,-.1)})}
 const nB=(o,t)=>o.bau.filter(b=>b.t===t).length;
@@ -93,5 +93,5 @@ function clicaO(v){const [a,b]=v.split(':');if(a==='aba'){BCA=+b;SOM.toque()}els
  else if(a==='des'){const o=OBA;for(const k in o.dep)S.inv[k]=(S.inv[k]||0)+floor(o.dep[k]/2);for(let e=1;e<o.et;e++){const m=etM(o.k,e);for(const k in m)S.inv[k]=(S.inv[k]||0)+floor(m[k]/2)}S.cas.splice(S.cas.indexOf(o),1);refazCas();fecha();SOM.bate();aviso('Obra desmanchada: metade do material voltou.',3);salvar();return}
  desenha();salvar()}
 function clicaB(v){const [a,k]=v.split(':'),[o,i]=BAO,b=o.bau[i];if(a==='t'){S.inv[k]=(S.inv[k]||0)+b.it[k];delete b.it[k]}else{const n=min(S.inv[k],capB(o,b)-cheioB(b));if(n<1){aviso('O baú está cheio.',2);return}S.inv[k]-=n;b.it[k]=(b.it[k]||0)+n}SOM.toque();desenha();salvar()}
-let diO=-1;function obraT(){if(diO!==S.dia){if(diO>=0)diaO();diO=S.dia;diaA()}for(const c of CASM)if(SL!==c.s||!c.s){const D=hypot(c.o.x-S.eu.x,c.o.z-S.eu.z);c.G.visible=D<170;if(c.t)c.t.visible=D<70}}
+let diO=-1;function obraT(){if(diO!==S.dia){if(diO>=0){diaO();diaF()}diO=S.dia;diaA()}for(const c of CASM)if(SL!==c.s||!c.s){const D=hypot(c.o.x-S.eu.x,c.o.z-S.eu.z);c.G.visible=D<170;if(c.t)c.t.visible=D<70}}
 refazCas();CASM.pr=1;
