@@ -42,7 +42,8 @@ function clicaG(b){const o=FGA,q=b[0],k=b.slice(1);
 // ---- panela: comprar, forjar, achar e consertar
 const CPAN={minerio:1,carvao:1},temPn=()=>S.pan&&S.pan.d>FOGO.refs*.5,novaPn=()=>S.pan={d:FOGO.refs,m:FOGO.refs};
 REC.forja.push({n:'Panela de ferro',d:'Para cozinhar no fogão',c:{ferro:2},ja:temPn,f:novaPn});RI['Panela de ferro']='panela';
-const painelN=()=>(temPn()?'':`<div class="sep">${ic('loja')}Comprar</div><div class="gr">${btV('g_panela','panela','Panela de ferro','$'+FOGO.panela,S.din<FOGO.panela)}</div>`)+(S.pan&&S.pan.d<S.pan.m*.95?`<div class="sep">${ic('martelo')}Consertar a panela</div><div class="gr rc">${btV('g_cpan','panela','Panela de ferro',Math.ceil(S.pan.d/FOGO.refs*100)+'%',!tem(CPAN),cst({c:CPAN}))}</div>`:'');
+const consP=()=>(S.pan&&S.pan.d<S.pan.m*.95?`<div class="sep">${ic('martelo')}Consertar a panela</div><div class="gr rc">${btV('g_cpan','panela','Panela de ferro',Math.ceil(S.pan.d/FOGO.refs*100)+'%',!tem(CPAN),cst({c:CPAN}))}</div>`:'');
+const painelN=()=>(temPn()?'':`<div class="sep">${ic('loja')}Comprar</div><div class="gr">${btV('g_panela','panela','Panela de ferro','$'+FOGO.panela,S.din<FOGO.panela)}</div>`)+consP();
 function achaPn(p){if(S.pan||random()>=p)return;S.pan={d:FOGO.velha,m:FOGO.refs*.5};setTimeout(()=>{flut('panela','');SOM.meta();aviso('Você achou uma panela velha.',4)},2600)}
 // revirar: a chance cresce a cada vez, e na terceira vem
 const revPn=()=>{if(!S.pan)achaPn(.34*(S.fez.rpn=(S.fez.rpn||0)+1))};
