@@ -54,6 +54,51 @@ async def main():
                 if k in('bote','medio'):
                     await b.evaluate("k=>{const g=__g,c=g.cam;const p=[...g.JPS.values()][0].nv.position,d=k==='bote'?7:28;c.position.set(p.x-d,p.y+d*.45,p.z-d*.6);c.lookAt(p.x,p.y+(k==='bote'?.8:6),p.z);c.updateMatrixWorld()}",k);F.append(await foto(2 if k=='bote' else 3))
             await a.evaluate("()=>{__g.S.bordo=null;__g.S.fr.at=-1;gira(3)}");await segue();ok('desceu do navio',await b.evaluate("![...__g.JPS.values()][0].nv.visible"))
+            # amigo: convite de perto, aceitar
+            await a.evaluate("()=>{const S=__g.S;S.bordo=null;[S.eu.x,S.eu.z]=__g.praias()[40];S.eu.r=Math.PI;S.vida=100;gira(6)}");await b.evaluate("()=>{const S=__g.S;S.bordo=null;S.vida=100;[S.eu.x,S.eu.z]=__g.praias()[40];S.eu.z-=2.6;S.eu.r=0;gira(6)}");await segue()
+            ok('de perto aparece o convite',await b.evaluate("__g.acoes().some(x=>/^Chamar Everton/.test(x.t))"))
+            await b.evaluate("__g.acoes().find(x=>/^Chamar Everton/.test(x.t)).f()");await a.wait_for_timeout(900)
+            ok('o outro recebe o convite',await a.evaluate("!__g.cxAM.hidden&&/Zeca/.test(__g.cxAM.textContent)"));Q=[await foto(6)]
+            await a.evaluate("__g.cxAM.querySelector('.s').click()");await a.wait_for_timeout(1500)
+            am="__g.amigoJ([...__g.JPS.values()][0])";ok('amigos dos dois lados',await a.evaluate(am) and await b.evaluate(am));ok('amizade fica guardada',await a.evaluate("Object.values(JSON.parse(localStorage.mare_ami)).length===1"))
+            ok('estranho não ganha voz nem convite sozinho',await c.evaluate("__g.JPS.size===0&&__g.bVz.hidden"))
+            # voz
+            await a.wait_for_timeout(1200);ok('botão da voz aparece',await a.evaluate("!__g.bVz.hidden"));await a.evaluate("__g.ligaVz()");nv="(()=>{const v=[...__g.JPS.values()][0].vz;return v&&v.ok?[v.pc.connectionState,v.nv||0,v.q?v.q.gain.value:-1]:0})()"
+            for _ in range(14):
+                await segue(4);v=await b.evaluate(nv)
+                if v and v[1]>7:break
+            ok('a voz chega no amigo',v and v[1]>7 and v[2]>.8,v)
+            await b.evaluate("__g.ligaVz()");await segue(14);v=await a.evaluate(nv);ok('e ele responde',v and v[1]>7,v);Q.append(await foto(7))
+            await b.evaluate("()=>{const S=__g.S;S.eu.x-=38;gira(4)}");await segue(8);v=await b.evaluate(nv);ok('longe fica baixo',v and 0<=v[2]<.15,v);await b.evaluate("()=>{const S=__g.S;S.eu.x+=38;gira(4)}")
+            await a.evaluate("__g.ligaVz()");await b.evaluate("__g.ligaVz()");await a.wait_for_timeout(2500);await segue(3);ok('desligar solta o microfone e fecha a voz',await a.evaluate("!__g.VOZ.st&&![...__g.JPS.values()][0].vz"))
+            # luta
+            await b.evaluate("()=>{const S=__g.S,g=__g;g.kitT();S.arm.sel='revolver';S.arm.p.revolver=6;g.sacarJ();gira(20);const P=[...g.JPS.values()][0];g.CAM.yaw=Math.atan2(P.x-S.eu.x,P.z-S.eu.z);S.eu.r=g.CAM.yaw;g.MI.p=-.05;gira(12)}");await segue()
+            ok('o outro vê a arma na mão',await a.evaluate("(()=>{const p=[...__g.JPS.values()][0];return p.W&&p.W.revolver&&p.W.revolver.visible})()"))
+            await a.evaluate("()=>{const g=__g,P=[...g.JPS.values()][0];g.CAM.yaw=Math.atan2(P.x-g.S.eu.x,P.z-g.S.eu.z)+.4;g.CAM.d=5;gira(20)}");A_=a
+            async def fotoa(n):
+                f=f'/tmp/jj{n}.png';await a.evaluate(FOTO.replace("__g.R.render(__g.den?__g.casa:__g.scene,__g.cam)","__g.pinta(.03)"));await a.screenshot(path=f);await a.evaluate("document.getElementById('foto')?.remove()");return Image.open(f).convert('RGB')
+            Q.append(await fotoa(8))
+            v0=await a.evaluate("__g.S.vida");mira="()=>{const g=__g,S=g.S,n=g.alvJ().find(n=>n.rem),c=g.cam;for(let i=0;i<14;i++){const x=n.x-c.position.x,z=n.z-c.position.z,y=n.g.position.y+1.05-c.position.y;g.CAM.yaw=Math.atan2(x,z);g.MI.p=Math.atan2(y,Math.hypot(x,z));g.MI.cd=0;g.quadro(1/30)}const q=S.arm.p.revolver;g.atiraJ();return [q,S.arm.p.revolver,g.MI.alvo&&!!g.MI.alvo.rem]}"
+            m=await b.evaluate(mira);await a.wait_for_timeout(700);await a.evaluate("gira()");v1=await a.evaluate("__g.S.vida");ok('tiro tira vida do outro',v1<v0-15,[v0,v1,m]);ok('quem atira não perde vida',await b.evaluate("__g.S.vida")>90)
+            await a.evaluate("__g.S.vida=100");n0=await a.evaluate("[...__g.JPS.values()][0].ja.length")
+            for arma in('carabina','espingarda','sabre','punho'):
+                await a.evaluate("()=>{__g.S.vida=400;gira(2)}");await b.evaluate("k=>{const g=__g,S=g.S;S.arm.sel=k;if(k in S.arm.p)S.arm.p[k]=2;g.MI.on=true;g.MI.gs=0;g.MI.rec=0;gira(8)}",arma);await segue(5)
+                if arma in('sabre','punho'):await b.evaluate("()=>{const g=__g,S=g.S,n=g.alvJ().find(n=>n.rem);S.eu.x=n.x;S.eu.z=n.z-1.2;g.CAM.yaw=0;S.eu.r=0;g.MI.cd=0;g.atiraJ();for(let i=0;i<40;i++)g.quadro(1/30)}")
+                else:await b.evaluate(mira.replace('.p.revolver','.p.'+arma))
+                await a.wait_for_timeout(700);await a.evaluate("gira()");v=await a.evaluate("__g.S.vida");ok(arma+' machuca',v<397,v)
+                if arma in('carabina','sabre'):await segue(3);Q.append(await fotoa(9))
+            # derrubar
+            await a.evaluate("()=>{__g.S.vida=20;__g.S.din=500}");x0=await a.evaluate("[__g.S.eu.x,__g.S.eu.z]");await b.evaluate("__g.fereJ(60)");await a.wait_for_timeout(1800);x1=await a.evaluate("[__g.S.eu.x,__g.S.eu.z]")
+            ok('derrubado acorda em outra praia, sem perder dinheiro',abs(x0[0]-x1[0])+abs(x0[1]-x1[1])>20 and await a.evaluate("__g.S.vida===100&&__g.S.din===500"),[x0,x1]);await b.wait_for_timeout(500)
+            await b.evaluate("__g.fereJ(60)");await a.wait_for_timeout(800);ok('logo que acorda ninguém machuca',await a.evaluate("__g.S.vida")==100)
+            # canhão entre navios
+            for q,z,r in((a,330,0),(b,330,0)):
+                await q.evaluate("([x,z,r])=>{const g=__g,S=g.S;if(g.MI.on)g.sacarJ();S.fr.l=[Object.assign(g.novaNau('medio'),{st:'mar'})];S.fr.at=0;Object.assign(S.nav,{x,z,r});S.bordo={x:0,z:g.CLS.medio.lz+.7,r:0};g.vesteN('medio');gira(6)}",[40 if q is a else 5,z,r])
+            await segue(10);c0=await a.evaluate("__g.S.fr.l[0].c")
+            for _ in range(3):
+                await b.evaluate("()=>{const g=__g;g.CAM.yaw=Math.PI/2;g.NAU.rc=0;g.CANH_?.forEach?.(c=>c.rec=0);g.bordadaJ();for(let i=0;i<60;i++)g.quadro(1/30)}");await segue(3)
+            await a.wait_for_timeout(800);c1=await a.evaluate("__g.S.fr.l[0].c");ok('canhão fura o navio do outro',c1<c0,[c0,c1]);ok('quem atirou não fura o próprio',await b.evaluate("__g.S.fr.l[0].c")==100)
+            for q in(a,b):await q.evaluate("()=>{const S=__g.S;S.bordo=null;S.fr.at=-1;gira(3)}")
             # recado estragado não derruba
             await a.evaluate("()=>{const w=__g.JJ.ws[0];w.manda(new Uint8Array([0x30,4,0,1,65,9]))}");await segue(2);ok('recado estranho é ignorado',await b.evaluate("__g.JJ.ws[0].ok"))
             # tela
@@ -63,7 +108,7 @@ async def main():
             await a.evaluate("__g.saiJJ()");await b.wait_for_timeout(1200);ok('quem sai some',await b.evaluate("__g.JPS.size")==0);await b.evaluate("()=>{__g.abreJJ();__g.saiJJ();__g.abreJJ()}");F.append(await foto(5))
             ok('sem erro',not(A[2]or B[2]or C[2]),(A[2]+B[2]+C[2])[:3])
             if len(sys.argv)>1:
-                w,h=F[0].size;o=Image.new('RGB',(w*2,h*3));[o.paste(m,(i%2*w,i//2*h)) for i,m in enumerate(F)];o.thumbnail((1700,1300));o.save(sys.argv[1],quality=85)
+                w,h=F[0].size;o=Image.new('RGB',(w*2,h*3));F=(Q if len(sys.argv)>2 else F)[:6];[o.paste(m,(i%2*w,i//2*h)) for i,m in enumerate(F)];o.thumbnail((1700,1300));o.save(sys.argv[1],quality=85)
     finally:br.kill()
     print(sum(c for _,c in R),'de',len(R),[t for t,c in R if not c])
 asyncio.run(main())

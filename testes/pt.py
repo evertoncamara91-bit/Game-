@@ -4,7 +4,7 @@ W,H=844,390
 from playwright.async_api import async_playwright
 FOTO="()=>{const c=__g.R.domElement;__g.R.render(__g.den?__g.casa:__g.scene,__g.cam);let i=document.getElementById('foto');if(!i){i=new Image();i.id='foto';i.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';c.after(i)}i.src=c.toDataURL('image/jpeg',.9);return i.decode()}"
 async def abre(p,movel=True,w=W,h=H):
-    b=await p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
+    b=await p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist","--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream","--autoplay-policy=no-user-gesture-required"])
     c=await b.new_context(viewport={"width":w,"height":h},has_touch=movel,is_mobile=movel,device_scale_factor=1.5)
     pg=await c.new_page();errs=[];pg.on("pageerror",lambda e:(errs.append((e.stack or str(e))[:700]),print('ERR',(e.stack or str(e))[:700])));pg.on("console",lambda m:print("C",m.text[:500]) if m.type=="error" and 'ERR_FAILED' not in m.text else None)
     async def route(r):
