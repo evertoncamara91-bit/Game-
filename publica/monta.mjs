@@ -1,7 +1,8 @@
 // Monta a versão para os amigos: baixa o jogo já testado, tira ferramentas de teste, encurta e embaralha o código
-import {transform} from 'esbuild';import {mkdir,writeFile} from 'node:fs/promises';
+import {transform} from 'esbuild';import {mkdir,writeFile,readFile} from 'node:fs/promises';
 const V=process.env.VERSAO||'f93d36da29780134d9961f655570ad53f0828a4d',B=`https://raw.githubusercontent.com/evertoncamara91-bit/Game-/${V}/`,DBG=!!process.env.DBG;
-const pega=async f=>{const r=await fetch(B+f);if(!r.ok)throw Error(f+' '+r.status);return Buffer.from(await r.arrayBuffer())};
+// no Vercel os arquivos do jogo estão na pasta de cima; fora dali, baixa do GitHub
+const pega=async f=>{try{return await readFile(new URL('../'+f,import.meta.url))}catch(e){}for(let i=0;;i++){const r=await fetch(B+f);if(r.ok)return Buffer.from(await r.arrayBuffer());if(i>4)throw Error(f+' '+r.status);await new Promise(k=>setTimeout(k,4000*(i+1)))}};
 const troca=(s,a,b)=>{if(s.split(a).length!==2)throw Error('nao achei: '+a);return s.replace(a,()=>b)};
 let h=(await pega('index.html')).toString();
 if(!DBG)h=troca(h,"if(location.hash==='#debug')window.__g=","if(false)window.__g=");

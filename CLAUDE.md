@@ -84,7 +84,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 43. Giz: `mo` = chuva lava a cor de casas, árvores e coisas (chão e mato só um pouco) e ela volta quando seca; `ln` = pela luneta, o que não foi visto aparece borrado e em cor.
 44. Molas da tranca (`TMOL`): mole, média, dura, a que volta e a emperrada, embaralhadas a cada vez que se abre. Mola fraca demais fica mais difícil, não mais fácil: não baixar `mo` de 1.
 45. Roteiro de teste (`fonte/roteiro.js`, pedido do dono em 29/12/2026): cartão em cima com UMA coisa por vez, "Ir" leva até o lugar, depois Sim ou Não; resultado se copia no alforje. É ferramenta de teste, não quadro de tarefa. Toda novidade entra em `ROTP`. Guardado em `mare_rot`.
-46. `publica/`: monta a versão dos amigos no Vercel (`node monta.mjs`: baixa do GitHub na versão `VERSAO`, tira roteiro, Material de teste e `#debug`, embaralha o código). Em 29/12/2026 o Vercel recusou criar o projeto (falta permissão na conexão).
+46. `publica/`: monta a versão dos amigos no Vercel (`node monta.mjs`: baixa do GitHub na versão `VERSAO`, tira roteiro, Material de teste e `#debug`, embaralha o código). Projeto `mare-brava` no Vercel, conta evertoncamara91-4353, pasta raiz `publica`: cada envio ao ramo `main` sobe sozinho, então só enviar o que foi testado.
 Antes de criar nome novo em um arquivo destes, conferir se já existe no `index.html`: tudo é um módulo só.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
