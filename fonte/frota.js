@@ -6,7 +6,7 @@ Object.assign(IC,{navio:'M54 338h404l-50 96H112z M242 52h28v262h-28z M286 82c74 
 IC.acucar='M196 60c40 20 80 20 120 0l-22 74h-76z M212 150h88c74 50 122 130 122 210 0 66-60 96-166 96S90 426 90 360c0-80 48-160 122-210z';IC.rum=IC.garrafa;IC.tecido=IC.lona;
 Object.assign(NOME,{corda:'Corda',lona:'Lona',bomba:'Bomba manual',acucar:'Açúcar',rum:'Rum',tecido:'Tecido',especiaria:'Especiaria'});Object.assign(VENDE,{acucar:3,rum:5,tecido:8,especiaria:14});
 const VTIPO=[{n:'Remendada',v:.9,d:3,$:20},{n:'Algodão',v:1,d:8,$:60},{n:'Linho grosso',v:1.05,d:15,$:140},{n:'Lona de corsário',v:1.1,d:10,$:260}];
-const PROF={carp:{n:'Carpinteiro naval',i:'serra',$:150,d:'conserta em alto-mar'},canhao:{n:'Artilheiro',i:'canhao',$:120,d:'recarrega mais rápido'},velas:{n:'Mestre de velas',i:'vela',$:100,d:'manobra e poupa a vela'},vigia:{n:'Vigia',i:'luneta',$:80,d:'vê a carga no mapa'}};
+const PROF={carp:{n:'Carpinteiro naval',i:'serra',$:150,d:'conserta melhor em alto-mar'},canhao:{n:'Artilheiro',i:'canhao',$:120,d:'recarrega mais rápido'},velas:{n:'Mestre de velas',i:'vela',$:100,d:'manobra e poupa a vela'},vigia:{n:'Vigia',i:'luneta',$:80,d:'vê a carga no mapa'}};
 function novaNau(k,n=0){const c=CLS[k];return{k,c:100,v:100,vt:1,m:[100,100].slice(0,c.mast),a:0,p:{},b:{},n:n||(k==='medio'?6:0),bp:k==='bote'?0:20,bi:k==='bote'?0:10,mu:'p',sg:0,st:'doca'}}
 if(!S.fr){S.fr={l:[Object.assign(novaNau('medio'),{st:'mar'})],at:0};S.meta+=2}S.prof||={};
 if(S.fr.at>=0&&S.fr.l[S.fr.at]?.st==='fundo')S.fr.at=-1;if(S.bordo&&!(S.fr.at>=0))S.bordo=null;
@@ -56,17 +56,15 @@ let hN_='';function hudN(){const A=nauA();if(!A||!S.bordo)return;const p=min(A.c
 const barraN=(i,n,v,c=corN(v))=>`<div class="nb">${ic(i)}<span>${n}</span><u style="--v:${v};--c:${c}"></u><b>${Math.round(v)}%</b></div>`,barrasN=A=>`<div class="nbs">${barraN('casco','Casco',A.c)}${CLS[A.k].remos?'':barraN('vela','Velas',A.v)+barraN('mastro','Mastros',mastA(A))}${barraN('sede','Água',A.a,'#3b8fb0')}</div>`;
 const bt=(cmd,i,n,pr,des,q='',cst='')=>`<button class="t" data-fr="${cmd}" ${des?'disabled':''}>${q!==''?`<b>${q}</b>`:''}${i.startsWith('n_')?`<img class="ic" alt="" src="${THUMB[i]}">`:ic(i)}<span>${n}</span>${cst}${pr?`<span class="pr">${pr}</span>`:''}</button>`,cstN=c=>`<span class="cst">${Object.entries(c).map(([k,n])=>`<span class="${S.inv[k]+(nauA()?.p[k]||0)<n?'f':''}">${ic(k)}${n}</span>`).join('')}</span>`;
 const temN=c=>Object.entries(c).every(([k,n])=>S.inv[k]+(nauA()?.p[k]||0)>=n),gastaN=c=>{const P=nauA().p;for(const k in c){const a=min(P[k]||0,c[k]);if(a)P[k]-=a;S.inv[k]-=c[k]-a}};
-const REP={casco:{i:'casco',n:'Consertar casco',c:{madeira:2,ferro:1,corda:1},ate:60,q:12},velas:{i:'vela',n:'Remendar velas',c:{lona:2,corda:1},ate:60,q:15},mastro:{i:'mastro',n:'Amarrar mastro',c:{madeira:3,ferro:1,corda:2},ate:60,q:15},emer:{i:'casco',n:'Remendo no casco',c:{madeira:2},ate:30,q:6}};
-function podeRep(A){const L=[];if(S.prof.carp){if(A.c<60)L.push('casco');if(!CLS[A.k].remos&&A.v<60)L.push('velas');if(A.m.some(m=>m>0&&m<60))L.push('mastro')}else if(A.c<30)L.push('emer');return L}
-function painelB(){const A=nauA();if(!A)return'';const c=CLS[A.k],no=soma(A.p),L=podeRep(A);let h=barrasN(A),a='';
+const REP={casco:{i:'casco',n:'Consertar casco',c:{madeira:2,ferro:1,corda:1},ate:60,q:12},velas:{i:'vela',n:'Remendar velas',c:{lona:2,corda:1},ate:60,q:15},mastro:{i:'mastro',n:'Amarrar mastro',c:{madeira:3,ferro:1,corda:2},ate:60,q:15},emer:{i:'casco',n:'Remendo no casco',c:{madeira:2},ate:60,q:6}};
+function podeRep(A){const L=[];if(S.prof.carp){if(A.c<60)L.push('casco');if(!CLS[A.k].remos&&A.v<60)L.push('velas');if(A.m.some(m=>m>0&&m<60))L.push('mastro')}else if(A.c<60)L.push('emer');return L}
+function painelB(){const A=nauA();if(!A)return'';if(XF.a)return painelCa();const c=CLS[A.k],no=soma(A.p),L=podeRep(A);let h=barrasN(A),a='';
   if(A.a>0)a+=bt('balde','balde','Tirar água com balde','')+(S.inv.bomba&&S.prof.carp?bt('bomba','bomba','Bomba manual',''):'');
   for(const k of L){const r=REP[k];a+=bt('rep:'+k,r.i,r.n,'',!temN(r.c),'',cstN(r.c))}
   if(C.CANH.some(x=>x.visible))a+=bt('mu',TBALA[A.mu].i,'Bala '+TBALA[A.mu].n.toLowerCase(),'trocar',false,A['b'+A.mu]);
   if(!noPorto()&&(efN(A)<.2||A.c<30||A.a>40))a+=bt('reb','ancora','Pedir reboque','$'+reb(A));
   if(a)h+=`<div class="gr acn">${a}</div>`;
-  h+=`<div class="sep">${ic('barril')}Porão ${no} de ${c.porao}</div><div class="gr po">${Object.entries(A.p).filter(([,n])=>n>0).map(([k,n])=>bt('tira:'+k,k,NOME[k],'',false,n)).join('')||'<span>Vazio</span>'}</div>`;
-  const M=Object.keys(NOME).filter(k=>S.inv[k]>0&&k!=='bala'&&k!=='cartucho'&&k!=='bomba');if(M.length)h+=`<div class="sep">${ic('saco')}Sua mochila</div><div class="gr po">${M.map(k=>bt('poe:'+k,k,NOME[k],'',cabeP(A,k,1)<1,S.inv[k])).join('')}</div>`;
-  if(c.bau&&S.bordo){const nb=soma(A.b);h+=`<div class="sep">${ic('saco')}Baú do comandante ${nb} de ${c.bau}</div><div class="gr po">${Object.entries(A.b).filter(([,n])=>n>0).map(([k,n])=>bt('btira:'+k,k,NOME[k],'',false,n)).join('')}${nb<c.bau&&M.length?bt('bmodo',BAUM?'certo':'seta',BAUM?'Guardando no baú':'Guardar no baú',''):''}</div>`}return h}
+h+=`<div class="sep">${ic('barril')}Porão ${no} de ${c.porao}${c.bau&&S.bordo?', baú '+soma(A.b)+' de '+c.bau:''}</div><div class="gr">${bt('xa:1','saco','Ver e trocar a carga','')}</div>`;return h}
 let BAUM=0;
 // ---------- estaleiro
 let EP='';const precoV=(A,i)=>ceil(VTIPO[i].$*(CLS[A.k].vp||1)),reb=A=>max(10,Math.round(CLS[A.k].$*.1)),segu=A=>max(5,Math.round(CLS[A.k].$*.05));
@@ -85,6 +83,7 @@ let VC=-1;const vale=n=>floor(CLS[n.k].$*.5*(.3+.7*n.c/100));
 function noCais(i){const n=S.fr.l[i];S.fr.at=i;n.st='mar';const c=CLS[n.k].cais;Object.assign(S.nav,{x:c[0],z:c[1],r:PI/2});NAU.v=NAU.w=0;NAU.ve=false;rt.length=0;vesteN(n.k);gunH=''}
 function acFr(s){const [k,v]=s.split(':'),A=nauA(),paga=n=>{if(S.din<n)return false;S.din-=n;return true};if(k!=='vende')VC=-1;
   if(k==='ep'){EP=v;SOM.toque();$('pn').querySelector('.cp')&&($('pn').querySelector('.cp').scrollTop=0)}
+  if(k[0]==='x'&&k.length===2){clicaX(k,v);hN_='';return}
   if(k==='rend'){acRend(v);return true}
   if(k==='balde'){A.a=max(0,A.a-6);som(300,.16,'triangle',.06,120)}if(k==='bomba'){A.a=max(0,A.a-25);som(200,.3,'triangle',.07,90)}
   if(k==='rep'){const r=REP[v];if(podeRep(A).includes(v)&&temN(r.c)){gastaN(r.c);[0,140,280].forEach(t=>setTimeout(SOM.bate,t));if(v==='velas')A.v=min(60,A.v+r.q);else if(v==='mastro')A.m=A.m.map(m=>m>0&&m<60?min(60,m+r.q):m);else A.c=min(r.ate,A.c+r.q)}}

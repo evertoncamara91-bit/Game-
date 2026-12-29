@@ -29,9 +29,12 @@ outgoingLight+=totalEmissiveRadiance*.5;}
 #ifdef GIZG
 gl_FragColor.a=.5;
 #endif
+#ifdef GIZC
+gl_FragColor.a=.8;
+#endif
 `}
 // liga e desliga nos materiais (o que nasce depois é pego na passada seguinte)
-let gzT=0;function marcaGiz(){for(const c of [scene,casa,criaC])c.traverse(o=>{const m=o.material;if(!m||!m.isMeshLambertMaterial&&!m.isMeshPhongMaterial)return;const D=m.defines||={};if(GF.giz===('GIZ' in D))return;if(GF.giz){D.GIZ='';if(m===MATG)D.GIZG='';if(m.isMeshPhongMaterial)D[GF.mats.includes(m)?'GIZA':'GIZP']=''}else for(const k of ['GIZ','GIZG','GIZA','GIZP'])delete D[k];m.needsUpdate=true})}
+let gzT=0;function marcaGiz(){for(const c of [scene,casa,criaC])c.traverse(o=>{const m=o.material;if(!m||!m.isMeshLambertMaterial&&!m.isMeshPhongMaterial)return;const D=m.defines||={};if(GF.giz===('GIZ' in D))return;if(GF.giz){D.GIZ='';if(m===MATG)D.GIZG='';if(m===MATC)D.GIZC='';if(m.isMeshPhongMaterial)D[GF.mats.includes(m)?'GIZA':'GIZP']=''}else for(const k of ['GIZ','GIZG','GIZC','GIZA','GIZP'])delete D[k];m.needsUpdate=true})}
 // ---- papel e cor: um quadradinho de 4 m para cada pedaço do mundo; só isto é salvo
 const GW=100,GH=160,gzM=new Uint8Array(GW*GH),gzX=new THREE.DataTexture(gzM,GW,GH,THREE.RedFormat);gzX.minFilter=gzX.magFilter=THREE.LinearFilter;gzX.unpackAlignment=1;gzX.needsUpdate=true;
 let gzS=null,gzR=0,gzG=0,gzP=0,gzV=.3,gzA=0;
@@ -44,8 +47,8 @@ function andaGiz(dt){leGiz();if(!rodando||DEN||CRI)return;const P=S.eu,R0=S.bord
 const gzN=(()=>{const W=1536,H=384,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);let s=11;const r=()=>(s=s*16807%2147483647)/2147483647,bola=(x,y,q,f)=>{for(const d of [-W,0,W]){g.fillStyle=f;g.beginPath();g.arc(x+d,y,q,0,7);g.fill()}};
  for(let n=0;n<9;n++){const cx=(n+.2+r()*.6)*W/9,cy=H-26-r()*60,t=34+r()*62,B=[];for(let i=0;i<34;i++){const u=r(),v=(r()+r()+r())/1.5-1;B.push([cx+v*t*1.7*(1-.55*u),cy-u*t*1.05,t*(.14+.2*r())*(1.15-.5*u)])}B.sort((a,b)=>a[1]-b[1]);for(const [x,y,q] of B){bola(x,y,q,'#ffff00');bola(x-q*.12,y-q*.2,q*.9,'#ff0000')}}
  const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t})();
-const GZ={c:null,k:'',s:2,n:0},gzU={c:{value:null},d:{value:null},nr:{value:tNR},nu:{value:gzN},mp:{value:gzX},px:{value:new THREE.Vector2()},nf:{value:new THREE.Vector2()},pj:{value:new THREE.Vector2()},of:{value:new THREE.Vector2()},iv:{value:new THREE.Matrix4()},cp:{value:new V3()},eu:{value:new V3()},pc:{value:0},tu:{value:0},t:{value:0},nt:{value:0},ch:{value:0},cb:{value:new THREE.Color()},lw:{value:1},nb:{value:0},ca:{value:0},nm:{value:new THREE.Matrix4()},nc:{value:new V3()}};
-const pGZ=passe(gzU,`uniform sampler2D c,d,nr,nu,mp;uniform vec2 px,nf,pj,of;uniform mat4 iv;uniform vec3 cp,eu,cb;uniform float pc,tu,t,nt,ch,lw,nb,ca;uniform mat4 nm;uniform vec3 nc;
+const GZ={c:null,k:'',s:2,n:0},gzU={c:{value:null},d:{value:null},nr:{value:tNR},nu:{value:gzN},mp:{value:gzX},px:{value:new THREE.Vector2()},nf:{value:new THREE.Vector2()},pj:{value:new THREE.Vector2()},of:{value:new THREE.Vector2()},iv:{value:new THREE.Matrix4()},cp:{value:new V3()},eu:{value:new V3()},pc:{value:0},tu:{value:0},t:{value:0},nt:{value:0},ch:{value:0},cb:{value:new THREE.Color()},lw:{value:1},nb:{value:0},ca:{value:0},mo:{value:0},ln:{value:0},nm:{value:new THREE.Matrix4()},nc:{value:new V3()}};
+const pGZ=passe(gzU,`uniform sampler2D c,d,nr,nu,mp;uniform vec2 px,nf,pj,of;uniform mat4 iv;uniform vec3 cp,eu,cb;uniform float pc,tu,t,nt,ch,lw,nb,ca,mo,ln;uniform mat4 nm;uniform vec3 nc;
 float zv(float d){return nf.x*nf.y/(nf.y-(nf.y-nf.x)*d);}
 vec3 srgb(vec3 x){x=clamp(x,0.,1.);return mix(x*12.92,1.055*pow(max(x,vec3(1e-5)),vec3(1./2.4))-.055,step(vec3(.0031308),x));}
 void main(){float D=texture2D(d,v).r,z=zv(D);vec4 C=texture2D(c,v);vec3 rd=(iv*vec4((v*2.-1.+of)/pj,-1.,0.)).xyz,W=cp+rd*z;bool ceu=D>.99995;
@@ -59,20 +62,24 @@ if(ceu){float y=dot(k,vec3(.3,.59,.11));k=max(vec3(0.),y+(k-y)*mix(1.6,1.2,nt));
 k=srgb(k);
 // contorno: salto de distância e troca de cor, falhado pelo grão
 float L=0.;vec2 o=px*lw;vec2 wb=(g.rg-.5)*px*2.2;if(!ceu||n.y<.6){float a=0.,b=0.,mn=z,gr=C.a;vec4 A[4];for(int i=0;i<4;i++){vec2 u=v+wb+vec2(i<2?1.:-1.,i==0||i==2?1.:-1.)*o;float w=zv(texture2D(d,u).r);A[i]=vec4(texture2D(c,u).rgb,w);mn=min(mn,w);gr=min(gr,texture2D(c,u).a);}
-float z0=min(z,1500.);a=abs(A[0].w+A[3].w-2.*z0)+abs(A[1].w+A[2].w-2.*z0);L=smoothstep(.045,.11,a/mn);b=length(sqrt(max(A[0].rgb,0.))-sqrt(max(A[3].rgb,0.)))+length(sqrt(max(A[1].rgb,0.))-sqrt(max(A[2].rgb,0.)));if(!ceu)L=max(L,smoothstep(.34,.62,b)*.6*smoothstep(60.,20.,z));L*=step(.93,gr);L*=mix(1.,.45,smoothstep(40.,220.,mn));}
+float z0=min(z,1500.);a=abs(A[0].w+A[3].w-2.*z0)+abs(A[1].w+A[2].w-2.*z0);L=smoothstep(.045,.11,a/mn);b=length(sqrt(max(A[0].rgb,0.))-sqrt(max(A[3].rgb,0.)))+length(sqrt(max(A[1].rgb,0.))-sqrt(max(A[2].rgb,0.)));if(!ceu)L=max(L,smoothstep(.34,.62,b)*.6*smoothstep(60.,20.,z));L*=step(.7,gr);L*=mix(1.,.45,smoothstep(40.,220.,mn));}
 L*=smoothstep(.20,.46,gf);
 vec3 pap=vec3(.962,.940,.890)*(1.+(g.a-.5)*.05);pap=mix(pap,vec3(.13,.14,.21)*(1.+(g.a-.5)*.3),nt*.92);
 // quanto deste pedaço já foi pintado
-float m=ceu?pc:texture2D(mp,(W.xz+200.)/vec2(400.,640.)).r;if(!ceu&&(abs(W.x)>200.||W.z<-200.||W.z>440.))m=pc;m=tu<0.?0.:max(m,tu);if(!ceu)m=max(m,smoothstep(2.6,1.6,distance(W,eu)*(tu<0.?1.25:1.)));
+float m=ceu?pc:texture2D(mp,(W.xz+200.)/vec2(400.,640.)).r;if(!ceu&&(abs(W.x)>200.||W.z<-200.||W.z>440.))m=pc;// chuva: a tinta das casas, árvores e coisas escorre e volta o lápis; chão e mato perdem só um pouco. Quando seca, a cor volta
+if(!ceu&&mo>.001){float ch=C.a>.72&&C.a<.86?.16:C.a<.72?.30:W.y<-.35+(W.z>262.?2.7:0.)?.0:1.;float es=texture2D(nr,vec2((W.x+W.z)*.31,W.y*.045)).a*.6+texture2D(nr,W.xz*.043+.2).a*.4;m*=1.-ch*smoothstep(es*.55,es*.55+.42,mo);}
+m=tu<0.?0.:max(m,tu);if(!ceu)m=max(m,smoothstep(2.6,1.6,distance(W,eu)*(tu<0.?1.25:1.)));
 float bd=(ceu?texture2D(nr,vec2(r.x*.5,r.y*2.6)).a*.75+texture2D(nr,q*.35).a*.25:texture2D(nr,vec2(r.x*.017,r.y*.15)).a*.6+texture2D(nr,q*.03).a*.25+s*.15),p=m<.004?0.:smoothstep(bd-.03,bd+.05,m*1.1-.05);
 // tinta: o papel aparece nas falhas do giz
 float luz_=dot(k,vec3(.3,.59,.11));float cg=s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe*(1.-ca*.6);vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));tin=mix(tin,mix(vec3(.10,.12,.30),k*.35,.35),L*.86);
 // papel: só o lápis, com risquinho onde tem sombra
 float hs=smoothstep(.45,.62,abs(fract((r.y)*k0*30.)-.5)*2.)*smoothstep(.50,.30,luz_)*.28*smoothstep(.3,.5,g.a);vec3 lap=mix(pap,mix(vec3(.30,.31,.38),vec3(.62,.64,.74),nt),clamp(L*.8+(ceu?nuv*0.:hs),0.,1.));
+// pela luneta, onde ainda não se passou aparece um borrão colorido: dá para ver que há alguém, sem nitidez
+if(ln>.5&&!ceu&&p<.99){vec3 bl=vec3(0.);float a=g.a*6.;for(int i=0;i<14;i++){float t=float(i)*2.4+a,q=sqrt((float(i)+.5)/14.)*13.*lw;bl+=texture2D(c,v+vec2(cos(t),sin(t))*px*q).rgb;}bl=srgb(bl/14.);float y=dot(bl,vec3(.3,.59,.11));bl=mix(vec3(y),bl,.72);bl=mix(pap,bl,.80);lap=mix(bl,vec3(.30,.31,.38),L*.16);}
 gl_FragColor=vec4(mix(lap,tin,p),1.);}`);
 function pintaGiz(dt,cen,cam_=cam){if((gzT-=dt)<0){gzT=.5;marcaGiz()}andaGiz(dt);const v2=gzU.px.value;R.getDrawingBufferSize(v2);const w=v2.x,h=v2.y,k=w+'x'+h;if(GZ.k!==k){GZ.k=k;GZ.c?.depthTexture?.dispose();GZ.c?.dispose();GZ.c=alvoG(w,h,{type:THREE.UnsignedByteType,colorSpace:THREE.SRGBColorSpace,depthBuffer:true,depthTexture:new THREE.DepthTexture(w,h,THREE.UnsignedIntType),samples:GZ.s})}
  nuv.visible=false;estrelas.visible=luz>.05;const hd=domo.material.uniforms.hd;hd.value=0;R.setRenderTarget(GZ.c);R.clear();R.render(cen,cam_);nuv.visible=estrelas.visible=true;const e=cam_.projectionMatrix.elements,u=gzU;u.c.value=GZ.c.texture;u.d.value=GZ.c.depthTexture;v2.set(1/w,1/h);u.nf.value.set(cam_.near,cam_.far);u.pj.value.set(e[0],e[5]);u.of.value.set(e[8],e[9]);u.iv.value.copy(cam_.matrixWorld);u.cp.value.copy(cam_.position);u.eu.value.copy(eu.position).y+=.9;
- u.nb.value=S.bordo?1:0;if(S.bordo){u.nm.value.copy(nv.matrixWorld).invert();u.nc.value.set(S.nav.x,S.nav.z,C.oz*1.35)}gzA=min(1,gzA+dt*.22);u.ca.value=DEN?1:0;u.tu.value=CRI?-1:DEN?1:!rodando?gzA*gzA*(3-2*gzA):0;gzV+=(cl(.52+gzP*7)-gzV)*min(1,dt*.6);u.pc.value=gzV;u.t.value=aguaU.t.value;u.nt.value=DEN||CRI?0:luz;u.ch.value=S.chuva>0?1:0;u.cb.value.copy(ceuU.b.value);u.lw.value=max(.8,h/620);roda_(pGZ,null);
+ u.nb.value=S.bordo?1:0;if(S.bordo){u.nm.value.copy(nv.matrixWorld).invert();u.nc.value.set(S.nav.x,S.nav.z,C.oz*1.35)}gzA=min(1,gzA+dt*.22);u.ca.value=DEN?1:0;u.mo.value=DEN||SL||dnI||CRI||!rodando?0:CLV.mo||0;u.ln.value=MI.L||LNT.on?1:0;u.tu.value=CRI?-1:DEN?1:!rodando?gzA*gzA*(3-2*gzA):0;gzV+=(cl(.52+gzP*7)-gzV)*min(1,dt*.6);u.pc.value=gzV;u.t.value=aguaU.t.value;u.nt.value=DEN||CRI?0:luz;u.ch.value=S.chuva>0?1:0;u.cb.value.copy(ceuU.b.value);u.lw.value=max(.8,h/620);roda_(pGZ,null);
  // confere uma vez se o aparelho desenhou mesmo; se não, tenta mais simples, e por fim volta para o visual antigo
  if(++GZ.n===4){const x=R.getContext(),b=new Uint8Array(4);let t=0;for(const [a,c] of [[.5,.5],[.2,.8],[.8,.8],[.3,.3],[.7,.2]]){x.readPixels(w*a|0,h*c|0,1,1,x.RGBA,x.UNSIGNED_BYTE,b);t+=b[0]+b[1]+b[2]}if(!t){GZ.n=0;GZ.k='';if(GZ.s)GZ.s=0;else{GF.modo='auto';ligaGiz(0);nivelG(GF.teto);txG()}}}}
 // mapa: o que ainda não foi pintado aparece como papel

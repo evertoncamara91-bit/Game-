@@ -20,7 +20,7 @@ async def main():
             await cd.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':P});await pg.wait_for_timeout(ms);await cd.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await pg.wait_for_timeout(40)
         for k in ['barco','caravela','medio','nau','explora','combate']:
             for lado in (1.57,-1.57):
-                r=await ev("mar(a[0]);Object.assign(S.nav,{x:20,z:330,r:.8});if(!g.CANH.some(c=>c.s===Math.sign(a[1])))return null;g.CAM.tq=1e12;g.CAM.yaw=S.nav.r+a[1];q(2);return [g.nauA().bp,g.nauA().mu]",[k,lado])
+                r=await ev("mar(a[0]);Object.assign(S.nav,{x:20,z:330,r:.8});if(!g.CANH.some(c=>c.s===Math.sign(a[1])))return null;g.CAM.tq=1e12;g.CAM.yaw=S.nav.r+a[1];q(2);g.nauA().bi=0;return [g.nauA().bp,g.nauA().mu]",[k,lado])
                 if r is None:continue
                 T=[]
                 for ms in (50,700):

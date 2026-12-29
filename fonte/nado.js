@@ -2,7 +2,7 @@ const TAU=PI*2;
 // ===================== NADO: quem sabe nada, quem não sabe não entra =====================
 // supA = altura da água ali (onda e maré). chaoP = chão para quem afunda no máximo m metros
 const supA=(x,z)=>AG+onda(x,z,aguaU.t.value),chaoP=(x,z,m)=>naPt(x,z)||deck(x,z)!=null?chao(x,z):max(alt(x,z),supA(x,z)-m),PEITO=1.1,TREG=1.25;
-let nadando=false,ndQ=0,ndY=null,ndP=0,ndO=0;
+let ndF=0,ndA=0,nadando=false,ndQ=0,ndY=null,ndP=0,ndO=0;
 // corpo de quem nada: q = quanto a pose vale, k = 0 parado de pé na água, 1 crawl. Devolve a inclinação do corpo
 function poseN(o,f,k,q){const L=(m,x,y,z,j)=>{m.rotation.x=lerp(m.rotation.x,x,q);m.rotation.y=lerp(m.rotation.y,y,q);m.rotation.z=lerp(m.rotation.z,z,q);m.j.rotation.x=lerp(m.j.rotation.x,j,q)},t=performance.now()/1000+o.p*3,s=sin(t*2.6),c=cos(t*2.6);
  o.q.rotation.y=lerp(o.q.rotation.y,sin(f)*.12*k,q);
@@ -20,7 +20,7 @@ const perdeCh=()=>{if(!S.chp&&EU.per.ch)tiraCh(EU,true)};
 function nado(dt){if(!DEN)chapeus(dt);const P=S.eu,f=funda(P.x,P.z),era=nadando;if(S.bordo||S.mont||DEN)nadando=false;else if(nadando)nadando=f>PEITO-.16;else nadando=f>PEITO&&!naPt(P.x,P.z)&&deck(P.x,P.z)==null;
  if(nadando!==era){document.body.classList.toggle('nada',nadando);if(nadando){if(MI.on)guarda();if(RO.on)fechaR();esguicho(P.x,P.z,vel>3?14:7,vel>3?1.2:.7);perdeCh()}}
  ndQ+=((nadando?1:0)-ndQ)*min(1,dt*7);if(ndQ<.004)ndQ=0;if(!nadando)return;
- ndP+=dt*(1.2+vel*2.1)*cl(vel*2);if(rodando&&!painel){S.ene=max(5,S.ene-dt*(vel>.5?.5:.06));const [cx,cz]=corre(P.x,P.z);P.x+=cx*dt*.3;P.z+=cz*dt*.3;
+ ndP+=dt*(1.2+vel*2.1)*cl(vel*2);if(rodando&&!painel){const v_=cl(vel/2.7);if(vel>.4){S.ene=max(0,S.ene-dt*(.7+1.5*v_*v_));if(S.ene<=4&&(ndF-=dt)<0){ndF=1.1;MI.sd=0;S.vida=max(0,S.vida-2.5);som(190,.2,'sine',.06,110);if(!ndA){ndA=1;aviso('Sem fôlego! Pare e boie, ou procure uma escada.',4)}if(S.vida<=0){S.vida=1;cai({x:P.x,z:P.z+1})}}}else if(S.ene<30)S.ene=min(30,S.ene+dt*1.6);if(S.ene>14)ndA=0;const [cx,cz]=corre(P.x,P.z);P.x+=cx*dt*.3;P.z+=cz*dt*.3;
   // o casco do navio parado não deixa passar por dentro
   if(nv.visible&&nauA()){const [a,b]=nvL(P.x,P.z);if(b>C.pp-.3&&b<C.pr+.3){const w=larg(C,b,.1)+.45;if(abs(a)<w)[P.x,P.z]=nvM((a<0?-1:1)*w,b)}}bate(P,.35)}
  if((ndO-=dt*(.5+vel))<0){ndO=vel>.8?1.9:1;poca(P.x,P.z,-sin(P.r)*vel*.3,-cos(P.r)*vel*.3,.55,random()<.5?1:-1);const y=supA(P.x,P.z)+.06;if(vel>.8){for(let i=0;i<3;i++)pof(P.x-sin(P.r)*(1+random()*.3),y,P.z-cos(P.r)*(1+random()*.3),(random()-.5)*.8,.9+random()*.8,(random()-.5)*.8,.5,.1,0xf2fffb);if(random()<.6)som(300+random()*120,.13,'sine',.03,120)}}}
@@ -30,7 +30,7 @@ function poeEu(y0,dt){const P=S.eu,e=eu.scale.y;let y=nadando?eu.position.y:chao
  if(ndQ>0){const a=poseN(EU,ndP,cl(vel/1.5),ndQ);poeN(eu,P.x,P.z,P.r,a,e,ndQ,y)}else{eu.position.set(P.x,y,P.z);eu.rotation.set(0,P.r,0)}}
 // na água só cabem duas ações: subir no navio ou no cais
 function beiraC(){const P=S.eu;let b=null,m=2.3;for(const R_ of CAIS.R){const x=cl(P.x,R_[0]+.6,R_[1]-.6),z=cl(P.z,R_[2]+.6,R_[3]-.6),d=hypot(x-P.x,z-P.z);if(d<m){m=d;b=[x,z]}}return b}
-function acoesN(){const A=acoes().filter(a=>a.t==='Subir a bordo'),b=beiraC();if(b)A.push({d:1,t:'Subir no cais',s:.5,pode:true,f:()=>{ndY=eu.position.y;esguicho(S.eu.x,S.eu.z,6,.6);S.eu.x=b[0];S.eu.z=b[1];vel=0;nadando=false;document.body.classList.remove('nada');SOM.madeira()}});return acaoCh(A).sort((a,b)=>a.d-b.d)}
+function acoesN(){const A=acoes().filter(a=>a.t==='Subir a bordo'),ec=escCais(),b=ec?null:beiraC();if(ec&&anim_())A.push({d:1,t:'Subir a escada',s:.3,pode:true,f:()=>sobeC(ec)});else if(ec){const p=pePE(ec);A.push({d:1,t:'Subir no cais',s:.5,pode:true,f:()=>{nadando=false;document.body.classList.remove('nada');vel=0;p.fim()}})}if(b)A.push({d:1,t:'Subir no cais',s:.5,pode:true,f:()=>{ndY=eu.position.y;esguicho(S.eu.x,S.eu.z,6,.6);S.eu.x=b[0];S.eu.z=b[1];vel=0;nadando=false;document.body.classList.remove('nada');SOM.madeira()}});return acaoCh(A).sort((a,b)=>a.d-b.d)}
 // pular do barco
 function lugarP(){const B=S.bordo,s0=B.x<0?-1:1;for(const s of [s0,-s0])for(const z of [B.z,0]){const w=larg(C,z,.1)+1.1,[x,y]=nvM(s*w,z);if(abs(x)<188&&y<430&&deck(x,y)==null&&!naPt(x,y)&&funda(x,y)>PEITO+.1)return[x,y]}return null}
 function pula(){const b=lugarP();if(!b)return false;S.bordo=null;S.eu.x=b[0];S.eu.z=b[1];perdeCh();vel=0;CAM.d=min(CAM.d,15);TP.k=null;nadando=true;ndQ=.35;document.body.classList.add('nada');modoB();esguicho(b[0],b[1],16,1.3);salvar();return true}

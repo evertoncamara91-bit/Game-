@@ -5,7 +5,11 @@ const TZ={W:690,H:340,li:150,ba:200,te:188,fu:262,ch:[168,192],fim:604,ga:36,rep
 const cadZ=()=>{const q=S.tz||={};if(q.d!==S.dia){q.d=S.dia;q.k={}}q.k||={};q.s||={};return q},gastaZ=id=>cadZ().k[id]||0,podeZ=id=>TZ.max-gastaZ(id);
 // segredo: vem sorteado para cada tranca e não muda depois
 // pino: x = lugar, r = quanto sobe até a linha, b = quanto a ponta desce no canal, mo = força da mola, pr = força até ela começar a ceder, fo = folga para acertar
-function segZ(id,du){const q=cadZ(),sd=q.s[id]||=1+floor(random()*1e6),R=i=>hash(sd*.137+i*3.71,i*7.13+sd*.011),al=R(90)*9,P=[];for(let i=0;i<5;i++){let r;for(let t=0;t<30;t++){r=9+al+R(i+t*11+20)*18;if(!i||abs(r-P[i-1].r)>3.6)break}P.push({x:lerp(TZ.x0,TZ.x1,i/4)+(R(i+40)-.5)*17,r,b:R(i+50)*7,mo:(.75+R(i+60)*1.05)*(.75+du*.3),pr:4+R(i+70)*15*du,fo:(2.8-R(i+80)*.9)/(.55+du*.45),h:0,ok:0,tr:0})}return P}
+function segZ(id,du){const q=cadZ(),sd=q.s[id]||=1+floor(random()*1e6),R=i=>hash(sd*.137+i*3.71,i*7.13+sd*.011),al=R(90)*9,P=[];for(let i=0;i<5;i++){let r;for(let t=0;t<30;t++){r=9+al+R(i+t*11+20)*18;if(!i||abs(r-P[i-1].r)>3.6)break}P.push({x:lerp(TZ.x0,TZ.x1,i/4)+(R(i+40)-.5)*17,r,b:R(i+50)*7,mo:(.75+R(i+60)*1.05)*(.75+du*.3),pr:4+R(i+70)*15*du,fo:(2.8-R(i+80)*.9)/(.55+du*.45),h:0,ok:0,tr:0})}
+ // molas: o jeito de cada uma é embaralhado toda vez que se mexe na tranca, e nunca repete a ordem da vez anterior
+ const T=['mole','dura','volta','presa',floor(random()*3)?'media':'dura'],ant=(q.o||={})[id];for(let n=0;n<12;n++){for(let i=4;i>0;i--){const j=floor(random()*(i+1));[T[i],T[j]]=[T[j],T[i]]}if(!ant||T.filter((t,i)=>t===ant[i]).length<2)break}q.o[id]=T.slice();P.forEach((p,i)=>{const M=TMOL[p.tp=T[i]],k=.88+random()*.24;p.mo=M.mo*k*(.8+du*.24);p.pr=M.pr*k*(.7+du*.4);p.vo=M.vo;p.em=M.em;p.fo*=p.tp=='volta'?1.3:1.12});return P}
+// mo = força da mola; pr = aperto para começar a ceder; vo = quanto ela empurra de volta enquanto se segura; em = emperrada: só solta com um empurrão a mais
+const TMOL={mole:{mo:1,pr:3,vo:.6,em:0},media:{mo:1.3,pr:9,vo:1.4,em:0},dura:{mo:1.75,pr:12,vo:1.8,em:0},volta:{mo:1.25,pr:6,vo:3.1,em:0},presa:{mo:1.15,pr:19,vo:1,em:1}};
 function abreGz(tipo,du,f,id='x'){if(podeZ(id)<1){aviso('Esta tranca já quebrou três gazuas. Só amanhã.',3.5);return}
  GZN={tipo,n:5,vel:du,f,id,P:segZ(id,du),px:118,h:44,at:-1,ten:0,seg:0,te:0,tk:0,fo:0,dedo:false,t:0,ult:0,treme:0,cai:null,abre:0,gl:0,gr:0,gv:0,dica:(S.fez.gz2||0)<2};abre('gaz')}
 const okZ=()=>GZN?GZN.P.filter(p=>p.ok).length:0,giraN=g=>g.P.every(p=>p.ok);
@@ -24,7 +28,7 @@ function moveZ(dx,dy){const g=GZN;if(!g||g.cai||g.abre)return;if(giraN(g)&&g.te)
  const [lo,hi]=cabeZ(g,g.px),p=g.P[g.at];let q=-dy*u;
  if(p&&!p.ok){const c=TZ.rep-TZ.ba-p.b;if(q>0&&g.h>=c-.01){
     // a mola só cede depois de vencer o aperto dela, e daí em diante cobra conforme a força
-    if(g.h<=c+.01&&g.fo<p.pr){const a=min(q,p.pr-g.fo);g.fo+=a;q-=a}q/=p.mo}else if(q>0&&g.h+q>c){const s=g.h+q-c;g.h=c;g.fo=min(p.pr,s);q=0}else if(q<0)g.fo=max(0,g.fo+q)}
+    if(g.h<=c+.01&&g.fo<p.pr){const a=min(q,p.pr-g.fo);g.fo+=a;q-=a;if(p.em&&g.fo>=p.pr-.01){p.em=0;p.pr=5;p.tr=1;q=min(q,1.5);clique(420,.08);som(130,.07,'square',.05,90)}else if(p.em&&!(g.rs>0)){g.rs=.12;p.tr=max(p.tr,.35);som(170,.04,'sawtooth',.03,150)}}q/=p.mo}else if(q>0&&g.h+q>c){const s=g.h+q-c;g.h=c;g.fo=min(p.pr,s);q=0}else if(q<0)g.fo=max(0,g.fo+q)}
  const h0=g.h;g.h=cl(g.h+q,lo,hi);if(p&&!p.ok)p.h=cl(g.h-TZ.rep+TZ.ba+p.b,0,p.r+13);g.vy=(g.vy||0)+g.h-h0}
 function soltaZ(){if(GZN)GZN.dedo=false}
 // ---- dedo da tensão
@@ -52,7 +56,7 @@ function gazT(dt){if(painel!=='gaz'){GZN=null;return}const g=GZN;if(!g)return;g.
   const s=floor(min(g.gl,g.gr)*9);if(s!==g.gs){g.gs=s;som(150+s*16,.05,'triangle',.05)}
   if(g.ten>=1)quebraZ(g);else if(min(g.gl,g.gr)>=.97){g.abre=.01;S.fez.gz2=(S.fez.gz2||0)+1;SOM.madeira();[523,659,784].forEach((f,i)=>setTimeout(()=>som(f,.18,'triangle',.08),160+i*90))}desenhaZ(g);return}
  const p=g.P[g.at],c=p?TZ.rep-TZ.ba-p.b:0;
- if(g.px>TZ.ch[0]-7){if(!g.dedo){g.h=max(0,g.h-dt*190);g.fo=0}else if(p&&!p.ok&&g.h>c)g.h=max(c,g.h-dt*p.mo*1.9)}
+ if(g.px>TZ.ch[0]-7){if(!g.dedo){g.h=max(0,g.h-dt*190);g.fo=0}else if(p&&!p.ok&&g.h>c)g.h=max(c,g.h-dt*p.mo*(p.vo||1.9))}
  const sobe=(g.vy||0)/max(dt,.008);g.vy=0;
  if(p&&!p.ok){const h0=p.h;p.h=cl(g.h-c,0,p.r+13);const e=p.h-p.r;
   if(p.h>1.5&&abs(p.h-g.ult)>(e>-6?1.3:3.2)){g.ult=p.h;som((e>-6?760+e*24:330)+p.mo*40,.03,'triangle',.035)}

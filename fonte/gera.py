@@ -762,5 +762,57 @@ rep("$('rel').firstChild.style.transform=","{const m=floor(S.h*12)*5,t=String(fl
 rep("${tlV()}${tlF()}${tlP()}</div>`","${S.ent?tl(S.ent.it,'Levar para: '+LJ[S.ent.pa].n,S.ent.n,''):''}${tlV()}${tlF()}${tlP()}</div>`")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,marca,olheiro,hud,")
 rep("body.semcanhao.bordo #arma{display:none!important}","body.semcanhao.bordo #arma,body.nada #arma,body.nada #bconstr{display:none!important}")
+# ===== relação do dono de 29/12/2026: fogo com inventário, validade, escadas, subir nas coisas, luta, luneta, painel do mar =====
+rep("carregaMov();\nconst TAPA=",open(P+'cozinha.js').read()+open(P+'sobe.js').read()+open(P+'painelmar.js').read()+open(P+'roteiro.js').read()+"carregaMov();\nconst TAPA=")
+rep("inv:{rumc:0,","inv:{p_assado:0,c_assada:0,m_assada:0,milho_a:0,aguar:0,aguaf:0,podre:0,rumc:0,")
+rep("climaH(h);gastaFg(h);","climaH(h);cozinhaH(h);gastaFg(h);")
+rep("function quadro(dt){if(CRI){criaQ(dt);return}","function quadro(dt){if(CRI){criaQ(dt);return}vivoP(dt);")
+rep("vidaT(dt);dueloT","vidaT(dt);queimaT(dt);painelmT(dt);dueloT")
+rep("else camera(dt);ven.t.value","else if(LNT.on)cameraN(dt);else camera(dt);ven.t.value")
+rep("const gira=(dx,dy)=>{if(MI.on)","const gira=(dx,dy)=>{if(LNT.on)return giraN_(dx,dy);if(MI.on)")
+rep("$('zum').onclick=()=>{MI.z=","$('zum').onclick=()=>{MI.z=")
+rep("function bate(o,r){if(PU&&PU.k==='alto'&&o===S.eu)return;","function bate(o,r){if(PU&&o===S.eu&&(PU.k==='alto'||PU.k==='cima'||PU.k==='salta'))return;")
+rep("if(MI.gs>0||MI.cd>0||PU)return;","if(MI.gs>0||MI.cd>0||PU&&PU.k!=='cima')return;")
+rep("v=4*f*(iy<-.3?.75:1)","v=4*f*(MI.gs>0&&Arm().br?.6:1)*(iy<-.3?.75:1)")
+# nadar cansa; quem passou mal anda devagar
+rep("2.7*f*(S.ene<=6?.6:1):5.4*f*fr*","2.7*f*(S.ene<=4?.3:S.ene<=20?.65:1):5.4*f*fr*(S.doe>0?.72:1)*")
+# água do rio
+rep("A.push({d:1,t:m?'Dar água ao cavalo e beber':'Beber água',s:1,f:()=>{S.sede=100;S.vig=100;SOM.ok()},pode:S.sede<92||m&&S.vig<92}),m||","acoesAg(A,m),m||")
+# subir a bordo nadando: pela escada do costado
+rep("function embarca(){","function embarca(){if(nadando&&anim_())return sobeN();")
+# mandar fazer na bancada
+rep("REC[painel].map((r,i)=>{const ja=r.ja&&r.ja();","REC[painel].map((r,i)=>{const fz=naB(painel,i)&&!!r.ja,ja=r.ja&&r.ja()||fz;")
+rep("${ja||!tem(r.c)?'disabled':''}>${ic(RI[r.n])}<span>${r.n}</span>${ja?`<span class=\"pr\">pronto</span>`","${ja||!tem(r.c)||filaB(painel).length>=VAGB?'disabled':''}>${ic(RI[r.n])}<span>${r.n}</span>${ja?`<span class=\"pr\">${fz?'fazendo':'pronto'}</span>`")
+rep("if(REC[painel])h+=`<div class=\"gr rc\">","if(REC[painel])h+=painelFi(painel)+`<div class=\"gr rc\">")
+rep("if(!tem(r.c))return;gasta(r.c);r.f();S.fez['f_'+r.n]=1;verObras();[0,130,260].forEach(t=>setTimeout(SOM.bate,t));aviso(r.n+': pronto')}","if(!tem(r.c)||filaB(painel).length>=VAGB||r.ja&&(r.ja()||naB(painel,+D.r)))return;gasta(r.c);poeB_(painel,+D.r)}")
+rep("else if(a==='r')repara(b);else if(a==='g'){","else if(a==='q'){const [p,n]=b.split(':');pegaB_(p,+n)}else if(a==='r')repara(b);else if(a==='g'){")
+rep("const [a,b]=k.split('_');if(a==='f')","const a=k.split('_')[0],b=k.slice(a.length+1);if(a==='f')")
+# alforje: nome da comida e quanto ela dura; comida estragada
+rep("CO[k]?tl(k,k==='leite'?'Beber':'Comer',n,'',`data-u=\"${k}\"`)","CO[k]?tl(k,NOME[k],n,k==='podre'?'jogar fora':txV(k)||(k==='aguaf'?'beber':'comer'),`data-u=\"${k}\"`)")
+rep("  if(D.u&&S.inv[D.u]>0){S.inv[D.u]--;","  if(D.u==='podre'&&S.inv.podre>0&&PDR!==1){PDR=1;aviso('Toque de novo para jogar fora. Comer isso faz mal.',3);setTimeout(()=>PDR=0,2600)}else if(D.u==='podre'&&PDR===1){PDR=0;S.inv.podre=0;SOM.toque()}else if(D.u&&S.inv[D.u]>0){comeu(D.u);S.inv[D.u]--;")
+rep("let nadando=false,","let nadando=false,") if False else None
+rep("const VALH={","let PDR=0;const VALH={")
+# painel do barco com duas abas
+rep("painel==='alf'?abasA():","painel==='alf'?abasA():painel==='barco'&&nauA()?abasN():")
+rep("VC=-1;BAUM=0;ABA=0;","VC=-1;BAUM=0;ABA=0;XF.a=0;XF.s=null;XF.l='p';")
+# marca de tiro
+rep("let q=raioT(o,d,QF.alc,min0);","let q=raioT(o,d,QF.alc,min0);const d9=d.clone();")
+rep("}else{const ag=h.ch&&q.y<AG+.1;for(let j=0;j<(A.ch>1?1:4);j++)","}else{const ag=h.ch&&q.y<AG+.1;marcaT(o,d9,q.t+7,min0,A.ch>1?.62:k==='carabina'?1.15:.95);for(let j=0;j<(A.ch>1?1:4);j++)")
+rep("else{const ag=q.y<AG+.1;for(let j=0;j<8;j++)pof(q.x,q.y+.05","else{const ag=q.y<AG+.1;marcaT(BP.p,dir,9,0,1.5);for(let j=0;j<8;j++)pof(q.x,q.y+.05")
+rep("$('tiro').querySelector('span').innerHTML=ic(A.br?'golpe':","$('tiro').querySelector('span').innerHTML=ic(A.punho?'punho':A.br?'golpe':")
+rep("}for(const k in ARMA){const g=new THREE.Group(),m=mod(k,g);","}THUMB.w_punho='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"#23305e\" d=\"${IC.punho}\"/></svg>`);for(const k in ARMA){if(ARMA[k].punho)continue;const g=new THREE.Group(),m=mod(k,g);")
+# fogueiras: sem barreira em volta, para dar para pisar
+rep("fixaSolidos();\n","fixaSolidos();\nfor(const [x,z] of [L.fogo,[CB.x,CB.z]])for(const o of OBS)if(hypot(o.x-x,o.z-z)<.4&&o.r<1.2)o.r=0;\n")
+rep("const ICA=[","const ICA=[[/Encher a panela|água do rio/,'sede'],[/escada/,'pular'],[/Usar a fogueira/,'fogo'],")
+rep("#pulo{right:calc(18px + var(--sr,0px));bottom:222px;width:54px;height:54px;","#pulo{right:calc(187px + var(--sr,0px));bottom:12px;width:54px;height:54px;")
+rep("body.armado #pulo{bottom:190px;right:26px;width:60px;height:60px}","body.armado #pulo{right:182px;bottom:20px;width:60px;height:60px}")
+rep("function kitT(){","function kitT(){S.doe=0;S.vl={};for(const p in S.fila||{})for(const q of S.fila[p])q.h=0;")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,eu,COZ,noFg,poeFg,pegaFg,filaB,pegaB_,cozinhaH,acertaV,restaV,levaV,adoece,comeu,queimaT,quT_:()=>quT,ESCC,escCais,sobeC,desceC,sobeN,tentaSubir,topoEm,altT,LNT,abreN,fechaN,alvosN,marcaT,MTM,avT2,avH,avB,muB,abreMu,XF,TMOL,CLV,gzU,rosa,ROSA,VTO,mareV,aguaU,GZNo:()=>GZN,prontas(){for(const p in S.fila||{}){for(const q of S.fila[p])q.h=0;while(S.fila[p].length)pegaB_(p,0)}},assa(){for(const o of ['fogao','rancho',...fgs()]){for(const q of noFg(o))q.h=0;while(noFg(o).length)pegaFg(o,0)}},")
+rep("polygonOffsetFactor:-2,polygonOffsetUnits:-4}));m.receiveShadow=true;scene.add(m)}","polygonOffsetFactor:-2,polygonOffsetUnits:-4}));m.material.chao=1;m.receiveShadow=true;scene.add(m)}")
+rep("if(m===MATC)D.GIZC='';","if(m===MATC||m.chao)D.GIZC='';")
+rep("painelmT(dt);","painelmT(dt);roteiroT(dt);")
+rep("${tl('martelo','Material de teste','','','data-t')}","${tlRT()}${tl('martelo','Material de teste','','','data-t')}")
+rep("if(D.lj)return clicaJ(D.lj);","if(D.rot){if(!clicaRot(D.rot))desenha();return}if(D.lj)return clicaJ(D.lj);")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,ROTP,ROT,cxRT,clicaRT,textoRT,passoRT,set RTI(v){RTI=v;RTM='';RTB=fotoRT();desenhaRT()},get RTI(){return RTI},get RTM(){return RTM},")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

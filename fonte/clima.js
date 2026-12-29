@@ -8,9 +8,9 @@ const CLV={n:0,r:0,f:0,rt:4,e:-1,c:[new THREE.Color(1,1,1),new THREE.Color(1,1,1
 function sorteiaC(){const m=MOLHA[S.cli?.k],W=m?{sol:60,nublado:40}:PESO_C[estacao()];let t=random()*Object.values(W).reduce((a,b)=>a+b),k='sol';for(const q in W)if((t-=W[q])<0){k=q;break}if(k==='neblina'&&S.h>10&&S.h<18)k='nublado';poeC(k)}
 function poeC(k,h){const [a,b]=TEMPO[k];S.cli={k,h:h??a+random()*(b-a)};S.chuva=MOLHA[k]?S.cli.h:0}
 function climaH(h){if(!S.cli)S.cli=S.chuva>0?{k:'chuva',h:S.chuva}:{k:'sol',h:7};const e=estacao();if(CLV.e>=0&&CLV.e!==e&&rodando)aviso('Chegou '+(e===0?'a ':'o ')+ESTA[e].toLowerCase()+'.',4);CLV.e=e;if((S.cli.h-=h)<=0)sorteiaC()}
-function climaT(dt){const c=S.cli?.k||'sol',m=S.chuva>0?MOLHA[c]||.7:0,k=MOLHA[c]&&!m?'nublado':c,k1=min(1,dt*.55);CLV.n+=((m?.55+.45*m:k==='nublado'?.5:k==='neblina'?.4:0)-CLV.n)*k1;CLV.r+=(m-CLV.r)*k1;CLV.f+=((k==='neblina'?1:m*.38)-CLV.f)*k1;if(CLV.r<.01&&!m)CLV.r=0;if(CLV.n<.004)CLV.n=0;
+function climaT(dt){const c=S.cli?.k||'sol',m=S.chuva>0?MOLHA[c]||.7:0,k=MOLHA[c]&&!m?'nublado':c,k1=min(1,dt*.55);CLV.n+=((m?.55+.45*m:k==='nublado'?.5:k==='neblina'?.4:0)-CLV.n)*k1;CLV.r+=(m-CLV.r)*k1;CLV.f+=((k==='neblina'?1:m*.38)-CLV.f)*k1;{const a=m>0?.62+.38*m:0;CLV.mo=(CLV.mo||0)+cl(a-(CLV.mo||0),-dt/26,dt/20)}if(CLV.r<.01&&!m)CLV.r=0;if(CLV.n<.004)CLV.n=0;
  {const o=DEN?0:Math.round((CLV.r>.75?.26*(CLV.r-.4)/.6:CLV.r*.13)*(1-luz*.5)*50)/50;if(o!==sombN){sombN=o;sombT.style.opacity=o}}
- if(!MI.L){CLV.fog||=[scene.fog.near,scene.fog.far];scene.fog.near=lerp(CLV.fog[0],7,CLV.f);scene.fog.far=lerp(CLV.fog[1],82,CLV.f)}
+ if(!MI.L&&!LNT.on){CLV.fog||=[scene.fog.near,scene.fog.far];scene.fog.near=lerp(CLV.fog[0],7,CLV.f);scene.fog.far=lerp(CLV.fog[1],82,CLV.f)}
  const e=estacao(),q=CLV.e0===undefined?1:min(1,dt*.4);CLV.e0=e;CORE[e].forEach((v,i)=>{const C_=CLV.c[i];C_.r+=(v[0]-C_.r)*q;C_.g+=(v[1]-C_.g)*q;C_.b+=(v[2]-C_.b)*q});MATC.color.copy(CLV.c[0]);MATG.color.copy(CLV.c[0]);MATF.color.copy(CLV.c[0]);for(const M of [MATV,MATP])M.color.copy(CLV.c[1]);
  if(!rodando||painel)return;
  // folha caindo no outono, pétala na primavera

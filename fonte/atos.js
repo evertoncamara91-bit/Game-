@@ -1,5 +1,5 @@
 // ===================== ATOS: qual movimento gravado cada pessoa faz agora =====================
-const ACM=[[/^Cortar.*(arbusto|mato|cana)/,'farm-harvest',1.3],[/^Cortar/,'chop-tree',1],[/^Rachar/,'chop-wood',1.25],[/^Minerar|^Quebrar/,'mining',1.3],[/fundação|^Arar|^Capinar|^Cavar/,'shovel-dig',1.7],[/^Regar/,'farm-watering',1.5],[/^Plantar/,'farm-plantseed',1.4],[/^Martelar/,'hammering',1.1],[/^Pescar/,'pesca',1],[/^Rezar|^Confessar/,'pray',1],[/^Dormir|^Cochilar|^Durma/,'sleeping',1],[/porteira/,'push',1.2],[/^Colh|gravetos|esterco|Pegar pedra|chapéu|flor-da-noite|Adub|calcário/,'farm-harvest',1.5],[/mesa|balcão/,'pickup-table',.9],[/^Beber|^Comer|^Tomar/,'consume',.8],[/^Entregar|^Pôr material/,'pickup-table',.8],[/Içar o barril|náufrago/,'rope-pull',1.2],[/^Prosear|^Falar/,'idle-talking',1],[/^Entrar|^Sair|^Porta|^Bater/,'open-door',2.4],[/^Sem |^Falta|^Precisa|vazio$/,'confused',1.3],[/Carinho|Dar milho|Tosar|Ordenhar|baú|Procurar|Revirar|Arrombar|Assar|Cozinhar|fogueira|lenha|móveis|Remendar|Consertar/,'fixing-kneeling',1.2]];
+const ACM=[[/Encher a panela/,'farm-harvest',1.3],[/^Cortar.*(arbusto|mato|cana)/,'farm-harvest',1.3],[/^Cortar/,'chop-tree',1],[/^Rachar/,'chop-wood',1.25],[/^Minerar|^Quebrar/,'mining',1.3],[/fundação|^Arar|^Capinar|^Cavar/,'shovel-dig',1.7],[/^Regar/,'farm-watering',1.5],[/^Plantar/,'farm-plantseed',1.4],[/^Martelar/,'hammering',1.1],[/^Pescar/,'pesca',1],[/^Rezar|^Confessar/,'pray',1],[/^Dormir|^Cochilar|^Durma/,'sleeping',1],[/porteira/,'push',1.2],[/^Colh|gravetos|esterco|Pegar pedra|chapéu|flor-da-noite|Adub|calcário/,'farm-harvest',1.5],[/mesa|balcão/,'pickup-table',.9],[/^Beber|^Comer|^Tomar/,'consume',.8],[/^Entregar|^Pôr material/,'pickup-table',.8],[/Içar o barril|náufrago/,'rope-pull',1.2],[/^Prosear|^Falar/,'idle-talking',1],[/^Entrar|^Sair|^Porta|^Bater/,'open-door',2.4],[/^Sem |^Falta|^Precisa|vazio$/,'confused',1.3],[/Carinho|Dar milho|Tosar|Ordenhar|baú|Procurar|Revirar|Arrombar|Assar|Cozinhar|fogueira|lenha|móveis|Remendar|Consertar/,'fixing-kneeling',1.2]];
 const acaoM=t=>ACM.find(a=>a[0].test(t)),BATE={'chop-tree':.24,'chop-wood':.3,mining:.4,hammering:.4,'shovel-dig':.12},LACO=new Set(['chop-tree','chop-wood','mining','hammering','shovel-dig','farm-watering','fixing-kneeling','pray','sleeping','push','rope-pull','idle-talking']);
 // gesto: um movimento curto por cima de tudo; andar cancela
 let GES=null;function gesto(id,v=1,de=0,ate=1,o={}){if(MOVI[id])GES={id,t:MOVI[id].d*de,v,f:MOVI[id].d*ate,...o}}
@@ -42,7 +42,9 @@ function quemEu(a,dt){const P=S.eu,pu=PU,v=S.mont?0:EU.mv||0;ferV=null;
  // luta
  if(MI.on){const A=Arm(),k=S.arm.sel,W=AW[k];
   if(FAV&&k==='faca')return{id:'knife-throw',t:FAV.t*1.05,k:14,fim:poeBranca};
-  if(A.br){if(MI.gs>0){const [id,d0,ap]=A.duas?['chop-wood',.955,1]:MI.gn%5===0&&(MI.gt||0)<2?['sword-regular-combo',.42,.72]:GOLPM[MI.gt||0],D=MOVI[id].d;return{id,t:A.duas?((d0+MI.gs*.75)%1)*D:D*lerp(d0,ap,MI.gs),k:14,fim:poeBranca,pos:A.duas?maoCabo(-.2):null}}
+  const anL=!(MI.gs>0||k==='punho')?null:MI.lu>0&&v<2.4?andaM(EU,a,2.5,dt):v>.1?ladoM(a,v,dt):null;
+  if(k==='punho'){const per=anL&&anL.id?anL:null;if(MI.gs>0){const q=SOCO[MI.gn%3],D=MOVI[q[0]].d,g=MI.gs;return{id:q[0],t:D*(g<.46?lerp(.04,q[3],g/.46):lerp(q[3],.9,(g-.46)/.54)),k:18,per:q[0]==='kick-front'?null:per}}return{id:'punch-jab',t:.03+.025*sin(a.at*3.2),k:9,per}}
+  if(A.br){if(MI.gs>0){const [id,d0,ap]=A.duas?['chop-wood',.955,1]:MI.gn%5===0&&(MI.gt||0)<2?['sword-regular-combo',.42,.72]:GOLPM[MI.gt||0],D=MOVI[id].d;return{id,t:A.duas?((d0+MI.gs*.75)%1)*D:D*lerp(d0,ap,MI.gs),k:14,fim:poeBranca,per:anL&&anL.id?anL:null,pos:A.duas?maoCabo(-.2):null}}
    if(v<.1)return MI.k<.95&&!A.duas?{id:'weapon-draw',t:MOVI['weapon-draw'].d*lerp(.35,.95,MI.k),k:14,fim:poeBranca}:{id:'idle-sword',t:a.at,fim:poeBranca,pos:A.duas?maoCabo(-.2):null,k:8};
    return{...ladoM(a,v,dt),topo:1,mao:1,arma:W,k:8}}
   if(MI.rec>0&&k==='revolver'&&v<.1)return{id:'pistol-reload',t:MOVI['pistol-reload'].d*(1-MI.rec/A.rec),fim:poeArma,k:10};
@@ -59,7 +61,7 @@ function quemEu(a,dt){const P=S.eu,pu=PU,v=S.mont?0:EU.mv||0;ferV=null;
  const carga=S.ent&&!S.mont&&!S.bordo&&!nadando||CXA,lu_=lampOn();
  if(carga){ferV='caixa';return v>.08?{...andaM(EU,a,v,dt,{id:'walk-carry'}),id:'walk-carry',fim:poeCx}:{id:'walk-carry',t:a.fs*MOVI['walk-carry'].d,fim:poeCx}}
  const furt=SL&&!SL.aberta&&SL.vasc&&!abertaD(SL)||dnI&&S.h>21,bebo=(S.beb||0)>0;
- if(v>.08){parT=0;const op=bebo?{id:'drunk-walk'}:S.vida<35||S.ene<6?{id:'walk-injured'}:furt?{id:v<1.1?'crouch-walk':'walk-stealth',so:1,L:1.3}:{};const d=andaM(EU,a,v,dt,op);if(vrM&&!S.mont){ferV='vara';d.topo=1;d.mao=1}else if(lu_&&d.id!=='run'){ferV='lamp';d.pos=lampB}else if(lu_){ferV='lamp';d.pos=lampB}return d}
+ if(v>.08){parT=0;const op=bebo?{id:'drunk-walk'}:S.vida<35||S.ene<6||S.doe>0?{id:'walk-injured'}:furt?{id:v<1.1?'crouch-walk':'walk-stealth',so:1,L:1.3}:{};const d=andaM(EU,a,v,dt,op);if(vrM&&!S.mont){ferV='vara';d.topo=1;d.mao=1}else if(lu_&&d.id!=='run'){ferV='lamp';d.pos=lampB}else if(lu_){ferV='lamp';d.pos=lampB}return d}
  a.fs=0;parT+=dt;if(vrM){ferV='vara';return{id:'idle-a',t:a.at,topo:1,mao:1}}
  if(lu_){ferV='lamp';return{id:'idle-lantern',t:a.at,k:5}}
  if(furt)return{id:'crouch-idle',t:a.at,k:4};

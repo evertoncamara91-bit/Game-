@@ -92,6 +92,6 @@ function clicaO(v){const [a,b]=v.split(':');if(a==='aba'){BCA=+b;SOM.toque()}els
  else if(a==='ac'){const p=ceil(acP(b)),q=(S.ac||={})[b]||={n:0,d:0};if(S.din<p||q.n>=10||S.soc?.[b])return;S.din-=p;q.n++;q.d=S.dia;SOM.ok()}else if(a==='av'){const q=S.ac?.[b];if(!q||S.dia-q.d<3)return;S.din+=floor(acP(b)*q.n);delete S.ac[b];SOM.ok()}
  else if(a==='des'){const o=OBA;for(const k in o.dep)S.inv[k]=(S.inv[k]||0)+floor(o.dep[k]/2);for(let e=1;e<o.et;e++){const m=etM(o.k,e);for(const k in m)S.inv[k]=(S.inv[k]||0)+floor(m[k]/2)}S.cas.splice(S.cas.indexOf(o),1);refazCas();fecha();SOM.bate();aviso('Obra desmanchada: metade do material voltou.',3);salvar();return}
  desenha();salvar()}
-function clicaB(v){const [a,k]=v.split(':'),[o,i]=BAO,b=o.bau[i];if(a==='t'){S.inv[k]=(S.inv[k]||0)+b.it[k];delete b.it[k]}else{const n=min(S.inv[k],capB(o,b)-cheioB(b));if(n<1){aviso('O baú está cheio.',2);return}S.inv[k]-=n;b.it[k]=(b.it[k]||0)+n}SOM.toque();desenha();salvar()}
+function clicaB(v){const [a,k]=v.split(':'),[o,i]=BAO,b=o.bau[i];if(a==='t'){levaV(b,b.it,S,S.inv,k,b.it[k]);delete b.it[k]}else{const n=min(S.inv[k],capB(o,b)-cheioB(b));if(n<1){aviso('O baú está cheio.',2);return}levaV(S,S.inv,b,b.it,k,n)}SOM.toque();desenha();salvar()}
 let diO=-1;function obraT(){if(diO!==S.dia){if(diO>=0){diaO();diaF()}diO=S.dia;diaA()}for(const c of CASM)if(SL!==c.s||!c.s){const D=hypot(c.o.x-S.eu.x,c.o.z-S.eu.z);c.G.visible=D<170;if(c.t)c.t.visible=D<70}}
 refazCas();CASM.pr=1;
