@@ -6,7 +6,7 @@ const pega=async f=>{try{return await readFile(new URL('../'+f,import.meta.url))
 const troca=(s,a,b)=>{if(s.split(a).length!==2)throw Error('nao achei: '+a);return s.replace(a,()=>b)};
 let h=(await pega('index.html')).toString();
 if(!DBG)h=troca(h,"if(location.hash==='#debug')window.__g=","if(false)window.__g=");
-h=troca(h,"${tl('martelo','Material de teste','','','data-t')}",'');h=troca(h,'const ROTON=true','const ROTON=false');h=h.replace(/<meta name="claude:search"[^>]*>\n?/,'');
+h=troca(h,'const ROTON=true','const ROTON=false');h=h.replace(/<meta name="claude:search"[^>]*>\n?/,'');
 h=troca(h,'<title>','<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f5f0e3"><title>');
 const O={minify:true,legalComments:'none',charset:'utf8'};
 const a=h.indexOf('<script type="module">')+22,b=h.indexOf('</script>',a);

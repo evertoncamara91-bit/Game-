@@ -84,7 +84,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 43. Giz: `mo` = chuva lava a cor de casas, árvores e coisas (chão e mato só um pouco) e ela volta quando seca; `ln` = pela luneta, o que não foi visto aparece borrado e em cor.
 44. Molas da tranca (`TMOL`): mole, média, dura, a que volta e a emperrada, embaralhadas a cada vez que se abre. Mola fraca demais fica mais difícil, não mais fácil: não baixar `mo` de 1.
 45. Roteiro de teste (`fonte/roteiro.js`, pedido do dono em 29/12/2026): cartão em cima com UMA coisa por vez, "Ir" leva até o lugar, depois Sim ou Não; resultado se copia no alforje. É ferramenta de teste, não quadro de tarefa. Toda novidade entra em `ROTP`. Guardado em `mare_rot`.
-46. `publica/`: monta a versão dos amigos no Vercel (`node monta.mjs`: baixa do GitHub na versão `VERSAO`, tira roteiro, Material de teste e `#debug`, embaralha o código). Projeto `mare-brava` no Vercel, conta evertoncamara91-4353, pasta raiz `publica`: cada envio ao ramo `main` sobe sozinho, então só enviar o que foi testado.
+46. `publica/`: monta a versão dos amigos no Vercel (`node monta.mjs`: baixa do GitHub na versão `VERSAO`, tira o roteiro e o `#debug`; o botão "Encher o alforje" fica, a pedido do dono em 29/12/2026, embaralha o código). Projeto `mare-brava` no Vercel, conta evertoncamara91-4353, pasta raiz `publica`: cada envio ao ramo `main` sobe sozinho, então só enviar o que foi testado.
 Antes de criar nome novo em um arquivo destes, conferir se já existe no `index.html`: tudo é um módulo só.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
@@ -132,7 +132,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/oficio.py`: 25 conferências de árvore, pedra, mina e ferramentas.
 - `testes/fogo.py`: 42 conferências de fogueira, fogão, panela e pratos.
 - `testes/igreja.py`: 52 da igreja, do roubo e das pessoas. `testes/tranca.py`: 45 da fechadura e dos baús, com dois dedos de verdade. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
-- `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Material de teste" (`kitT` em nasce.js, primeiro item do alforje: completa tudo e libera a igreja de novo).
+- `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Encher o alforje" (antigo "Material de teste", `kitT` em nasce.js, primeiro item do alforje: completa tudo, dá $30.000, conserta e abastece o navio e libera a igreja de novo).
 - `testes/lojas.py` 45, `casas.py` 35, `obra.py` 54, `fazenda.py` 22, `bordo.py` 33, `duelo.py` 23, `ilha.py` 33. `testes/revisa.py` 23: todo balcão e porta se alcança andando, ninguém dentro de parede, peso do quadro na cidade.
 - `testes/atos.py`: 51 da gente nova, dos movimentos, pulo, escada, corda, soco e náufrago.
 - `testes/relacao.py`: 75 da relação de 29/12. `testes/roteiro.py [folha.jpg]`: 98, todo "Ir" do roteiro.
