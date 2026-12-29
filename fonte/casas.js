@@ -27,7 +27,11 @@ function montaS(s){if(s.m)scene.remove(s.m);const G=s.m=new THREE.Group(),W=s.w,
  for(const [k,a,b,r=0,hw=.4,hp=.4,e=1,y=0] of s.mv||[]){const o=mod(k,G);o.position.set(a,y,b);o.rotation.y=r;o.scale.setScalar(e);if(hw)s.col.push([a,b,hw,hp])}
  scene.add(G);G.visible=SL===s;G.traverse(o=>{if(o.isMesh)o.frustumCulled=true});return s}
 function ficaS(o,r){const s=SL;let[a,b]=denS(s,o.x,o.z);if(abs(a)>s.w+1.6||abs(b)>s.p+1.6){saiuS();return}for(const [u,v,hw,hp] of s.col){const x=a-u,z=b-v,X=hw+r-abs(x),Z=hp+r-abs(z);if(X>0&&Z>0)if(X<Z)a=u+(x<0?-1:1)*(hw+r);else b=v+(z<0?-1:1)*(hp+r)}a=cl(a,-s.w+r,s.w-r);b=cl(b,-s.p+r,s.p-r);[o.x,o.z]=locS(s,a,b)}
-const foraS=(s,v)=>{for(const m of s.fora())if(m)m.visible=v};
+let ESC_=[];
+const foraS=(s,v)=>{
+ // com as paredes fechadas nada de fora aparece: capim e árvores nem precisam ser desenhados
+ if(v){for(const o of ESC_)o.visible=true;ESC_=[]}else if(!ESC_.length)for(const o of scene.children)if(o.isInstancedMesh&&o.visible&&o!==PM){o.visible=false;ESC_.push(o)}
+ for(const m of s.fora())if(m)m.visible=v};
 function entraS(s){if(SL||S.mont||S.bordo)return;guarda();if(!s.m)montaS(s);SL=s;s.m.visible=true;foraS(s,false);const [x,z]=locS(s,s.pa||0,s.p-1.5);S.eu.x=x;S.eu.z=z;S.eu.r=wr(s.r+PI);CAM.yaw=S.eu.r;CAM.pit=.28;vel=0;vou=null;segura=auto=false;atual=null;camOk=false;som(260,.12,'triangle',.1,150);document.body.classList.add('nasala')}
 function saiuS(){const s=SL;if(!s)return;SL=null;s.m.visible=false;foraS(s,true);camOk=false;document.body.classList.remove('nasala')}
 function saiS(){const s=SL;if(!s)return;const [x,z]=s.saida?s.saida():locS(s,s.pa||0,s.p+1.25);saiuS();S.eu.x=x;S.eu.z=z;S.eu.r=s.r;CAM.yaw=s.r;vel=0;vou=null;segura=auto=false;atual=null;som(200,.12,'triangle',.1,120)}
