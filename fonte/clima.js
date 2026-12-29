@@ -14,7 +14,7 @@ function climaT(dt){const c=S.cli?.k||'sol',m=S.chuva>0?MOLHA[c]||.7:0,k=MOLHA[c
  const e=estacao(),q=CLV.e0===undefined?1:min(1,dt*.4);CLV.e0=e;CORE[e].forEach((v,i)=>{const C_=CLV.c[i];C_.r+=(v[0]-C_.r)*q;C_.g+=(v[1]-C_.g)*q;C_.b+=(v[2]-C_.b)*q});MATC.color.copy(CLV.c[0]);MATG.color.copy(CLV.c[0]);MATF.color.copy(CLV.c[0]);for(const M of [MATV,MATP])M.color.copy(CLV.c[1]);
  if(!rodando||painel)return;
  // folha caindo no outono, pétala na primavera
- if(!DEN&&(e===2||e===0)&&!m&&(CLV.pt-=dt)<0){CLV.pt=e===2?.3:.8;const P=S.eu,a=random()*6.28,d=3+random()*13,x=P.x+cos(a)*d,z=P.z+sin(a)*d;if(alt(x,z)>AG+.3&&abs(x)<195)pof(x,alt(x,z)+3+random()*2.5,z,sin(VTO.a)*(.8+VTO.f)+(random()-.5),-.75,cos(VTO.a)*(.8+VTO.f)+(random()-.5),3.4,e===2?.1:.07,e===2?[0xd9772e,0xc9502a,0xe0a83a][floor(random()*3)]:[0xf3a6c0,0xffe3ec][floor(random()*2)])}
+ if(!DEN&&!dnI&&(e===2||e===0)&&!m&&(CLV.pt-=dt)<0){CLV.pt=e===2?.3:.8;const P=S.eu,a=random()*6.28,d=3+random()*13,x=P.x+cos(a)*d,z=P.z+sin(a)*d;if(alt(x,z)>AG+.3&&abs(x)<195)pof(x,alt(x,z)+3+random()*2.5,z,sin(VTO.a)*(.8+VTO.f)+(random()-.5),-.75,cos(VTO.a)*(.8+VTO.f)+(random()-.5),3.4,e===2?.1:.07,e===2?[0xd9772e,0xc9502a,0xe0a83a][floor(random()*3)]:[0xf3a6c0,0xffe3ec][floor(random()*2)])}
  if(k==='temporal'&&m&&(CLV.rt-=dt)<0){CLV.rt=6+random()*13;raioC()}
  if(CLV.bolt){CLV.bt-=dt;CLV.bolt.visible=CLV.bt>.2||CLV.bt<.13;if(CLV.bt<0){scene.remove(CLV.bolt);CLV.bolt.geometry.dispose();CLV.bolt=null}}}
 // ---------- raio: risca o céu, clareia um instante e o trovão chega depois, conforme a distância
