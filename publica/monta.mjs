@@ -17,4 +17,5 @@ h=h.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/,'');if(h.includes('
 let o='',i=0;for(const m of h.matchAll(/<style>([\s\S]*?)<\/style>/g)){o+=h.slice(i,m.index)+'<style>'+(await transform(m[1],{...O,loader:'css'})).code+'</style>';i=m.index+m[0].length}h=o+h.slice(i);
 await mkdir('public',{recursive:true});await writeFile('public/index.html',h);
 for(const f of ['modelos.json','movimentos.json','mapa.webp','arte.json'])await writeFile('public/'+f,await pega(f));
+await writeFile('public/conexao.html',await readFile(new URL('conexao.html',import.meta.url)));
 console.log('pronto',h.length);
