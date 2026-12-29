@@ -6,7 +6,7 @@ async def main():
         async def ev(js): return await pg.evaluate("async()=>{const g=__g,S=g.S,q=(n,d=.033)=>{for(let i=0;i<n;i++)g.quadro(d)},esp=n=>new Promise(r=>setTimeout(r,n));window.__para=true;"+js+"}")
         async def foto(nome):
             await pg.evaluate(FOTO);await pg.screenshot(path='/tmp/x.png');L.append(Image.open('/tmp/x.png').convert('RGB'))
-        await ev("g.comeca();S.h=9;S.fome=S.sede=95;g.CAM.tq=1e12;q(5)")
+        await ev("g.comeca();S.eu.x=-1;S.eu.z=196;S.h=9;S.fome=S.sede=95;g.CAM.tq=1e12;q(5)")
         # anda de verdade: do começo até a ponta do cais
         r=await ev("""const alvo=[[2,200],[5.5,222],[6,240],[6,263]];const L=[];for(const [x,z] of alvo){let n=0;while(Math.hypot(S.eu.x-x,S.eu.z-z)>1.2&&n++<900){g.CAM.yaw=Math.atan2(x-S.eu.x,z-S.eu.z);g.J.y=1;q(1)}L.push([S.eu.x.toFixed(1),S.eu.z.toFixed(1),n])}g.J.y=0;q(20);return [L,g.atual&&g.atual.t,S.meta]""");print('andou',r)
         r=await ev("g.segura=true;q(20);g.segura=false;await esp(1500);q(20);return [S.bordo,S.meta,g.atual&&g.atual.t]");print('bordo',r);await ev("g.CAM.yaw=1.2;g.CAM.d=13;g.CAM.pit=.4;q(40)");await foto('conves')

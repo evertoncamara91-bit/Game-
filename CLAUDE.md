@@ -64,6 +64,13 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 25. Nascer e mapa (28/12/2026, regra do dono): `fonte/nasce.js`. Jogo novo, morte, desmaio e naufrágio levam a um ponto SORTEADO da praia, no mapa inteiro (`praias()`, `naPraia()`). Treino no estande não conta. O mapa é item (`S.inv.mapa`): $25 no armazém ou achado ao procurar dentro de casa (`achaMp`); sem ele o botão some (`semmapa` no body). Casa nova que abrir: chamar `achaMp`.
 26. Foz dos riachos: a água desce antes da margem e chega no nível do rio (`foz`/`fz` em `RS`, no gera.py). Riacho novo já sai certo.
 
+27. Lojas vivas (28/12/2026): `fonte/lojas.js`. `LJ` = lojas, `ITJ` = preço (c cobra, p paga, m cabe, l lote, f ferramenta), estoque salvo em `S.lj`. O preço muda a cada peça (`fatJ`). Regras do dono: a loja nunca fecha, o funcionário (`horaJ`) trabalha devagar e não sustenta sozinho, encomenda = material + mão de obra com 50% a mais, sociedade de 20% (`S.soc`) e os 40% do funcionário não se vendem. Loja nova: entrada em `LJ`, `FORAJ`, `LJP`, `NMJ`, `ROT_J`/`PASJ`. `noLJ`/`LOTEJ` (gera.py) tira o capim do lote. `comida.js`: moinho, taverna, panos, cana, preço do armazém que cai (`valA`).
+28. Casas que abrem (28/12/2026): `fonte/casas.js`. `SL` = cômodo em que se está; `montaS` faz um cômodo fechado no lugar da casa, `entraS`/`saiS` trocam o de fora pelo de dentro, `cameraS` fica entre as paredes, `ficaS` é a parede. Porta: senha de 3 números ou gazua. `CASC` = casas da cidade. Joia roubada só se vende na ilha.
+29. Casa própria, cartório, banco e ações: `fonte/obra.js`. `CASK` = tipos e material (números da página da economia), partes em `etM`, salvo em `S.cas`. O que falta fica em traço (`T` de `partesC`). Móveis e baús por dentro. Sede: empregados em `fonte/fazenda.js`.
+30. A bordo: `fonte/bordo.js` (equipamentos por lugar `EQL`/`EQP`, Segura!, proa, barril, kit, gancho, marujos `S.trp`, viagem `LGV`, tromba d'água). `fonte/duelo.js`: abordagem, ficar com o navio (só vencendo o duelo), frota que trabalha, forte do mar (`FOR`, vencer pinta o mar), cofre do banco de madrugada.
+31. Ilha do submundo: `fonte/ilha.js`, em (0,700), é uma `SL` com `aberta:1`; anda-se nos retângulos de `ANDI`. Só a lápis, luz amarela dos lampiões vem do trecho `il` do `pGZ`. Dinheiro sujo em `S.sujo`. Quem cai perde tudo o que carrega; banco, casa e navio ficam. Guarda, vulto e flor-da-noite também estão lá.
+Antes de criar nome novo em um arquivo destes, conferir se já existe no `index.html`: tudo é um módulo só.
+
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
 `fonte/arte/modelos.py` e `novos.py` são do Lida. `porto.py` usa funções do primeiro. Os caminhos antigos neles não importam: não rodar direto.
 
@@ -100,7 +107,7 @@ Passos da página já no jogo: 1 a 4. Próximo: 5 (tripulação nos postos), dep
 
 ## Testes
 Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor na raiz: `python3 -m http.server 8771`.
-- `testes/tudo.py`: 109 conferências, tem que dar 109 de 109.
+- `testes/tudo.py`: 110 conferências, tem que dar todas.
 - `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
 - `testes/frota.py`: 41 conferências da frota, do estaleiro e do navio inimigo. `testes/macaco.py 1 mar`: toques ao acaso no mar.
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
@@ -110,6 +117,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/fogo.py`: 42 conferências de fogueira, fogão, panela e pratos.
 - `testes/igreja.py`: 52 da igreja, do roubo e das pessoas. `testes/tranca.py`: 22 da fechadura, com toque de verdade. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
 - `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Material de teste" (`kitT` em nasce.js, primeiro item do alforje: completa tudo e libera a igreja de novo).
+- `testes/lojas.py` 45, `casas.py` 35, `obra.py` 54, `fazenda.py` 22, `bordo.py` 33, `duelo.py` 23, `ilha.py` 33. `testes/revisa.py` 23: todo balcão e porta se alcança andando, ninguém dentro de parede, peso do quadro na cidade.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
@@ -118,4 +126,4 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 
 ## Próximo da fila
-Passo 5 da página da frota (tripulação nos postos). Também na fila: personagens novos (homem e mulher, técnica de `modelos/garimpeiro`, com roupa de pirata e a criação de personagem mantida). Laço e pistola ainda não existem; a roleta já aceita.
+Falta das páginas: mapa grande (tamanho ainda sem resposta do dono), carroceiros e navios mercantes, contrabando com tempo e vela negra, negócio próprio, fogo de bordo, músicas (ele manda os arquivos), limite de peso para carregar, estragar da comida, online. Também: personagens novos (homem e mulher), laço e pistola.
