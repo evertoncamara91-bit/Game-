@@ -16,7 +16,7 @@ const forT=k=>{const n=S.trp?.[k]||0;return n*(S.trp?.fm?.5:1)*(S.sino?1.15:1)},
 let sgT=0,avT_=0;const BRA=(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.4,7,6),new THREE.MeshBasicMaterial({color:0xff7a2a}));const L=[];for(let i=0;i<8;i++){const c=i?m.clone():m;c.visible=false;nE.add(c);L.push(c)}return L})();
 function preT(dt,c,s){if(!avT_){som(520,.5,'sawtooth',.05,760);navigator.vibrate&&navigator.vibrate(40);if(!S.fez.sgr){S.fez.sgr=1;aviso('Ele vai atirar! Toque em Segura!',2.5)}}avT_+=dt;c.CANH.filter(q=>q.s===s).forEach((q,i)=>{const b=BRA[i];if(!b)return;b.visible=true;b.position.set(s*(q.x0+1.1*q.e),q.position.y+.7*q.e,q.position.z);b.scale.setScalar(.4+avT_*.6)});if(avT_>1.35){fimT();return true}return false}
 function fimT(){avT_=0;for(const b of BRA)b.visible=false}
-const segura_=()=>avT_>0||sgT>0;
+const segura_=()=>avT_>0&&sgT<=0;
 function firme(){if(sgT>0)return;sgT=2.6;NAU.v*=.85;som(160,.2,'triangle',.1,90);flut('escudo','Segura!')}
 const escuN=()=>(sgT>0?.4:1)*(eqA(nauA()).reforco>0?.65:1);
 // ---------- proa de ataque
@@ -54,3 +54,15 @@ function acoesBd(A){if(!S.bordo||!nauA())return A;if(S.nav.z>416&&!noMarI())A.un
  if(eqA(a).gancho>0&&!ICA_&&NAU.v<5)for(const b of BRL)if(b.m.visible&&!((S.fez.brl||{})[b.f]===S.dia)&&hypot(b.x-S.nav.x,b.z-S.nav.z)<C.oz+9){p('Içar o barril',.4,()=>icaB(b));break}
  if(eqA(a).fogaob>0&&S.inv.peixe>0&&S.fome<80&&!S.bordo.l&&!noMarI()&&A.length<2)A.push({d:2,t:'Assar peixe a bordo',s:1,f:()=>{S.inv.peixe--;S.fome=min(100,S.fome+45);SOM.ok()},pode:true});return A}
 const I_=()=>INI.k+'';
+// ---------- navegar sozinho: o guia manda no leme, não na câmera. Para a frente anda, para o lado vira, para trás freia.
+// Soltou o guia, o navio mantém o rumo e a força, e sobra a mão para olhar e atirar
+let CRZ=0,FRN=false,crD=0;const pertoC=()=>hypot(S.nav.x-6,S.nav.z-268)<34;
+function lemeS(ix,iy,l,dt){FRN=false;if(l>ZM){const p=(l-ZM)/(1-ZM),a=-atan2(ix,iy);crD=.6;if(!C.remos&&iy<0&&abs(ix)<-iy*.45){if(CRZ&&NAU.v>2)som(180,.2,'triangle',.05,110);CRZ=0;FRN=true;return[0,0]}CRZ=C.remos?0:iy>-.25*l?max(.3,p):0;return[p,abs(a)<.13?0:a]}
+ if(!CRZ)return[0,0];crD=max(0,crD-dt);const N=S.nav,q=C.oz+5+NAU.v*1.9;if(pertoC()||preN(N.x+sin(N.r)*q,N.z+cos(N.r)*q,N.r)){CRZ=0;if(NAU.v>3){FRN=true;aviso(pertoC()?'Chegando ao cais: o navio diminuiu.':'Terra à frente! O navio diminuiu.',3)}return[0,0]}
+ if(!S.fez.crz){S.fez.crz=1;aviso('O navio segue sozinho neste rumo. Puxe o guia para trás para parar.',6)}return[CRZ,0]}
+// alvo dos canhões: o inimigo ou o forte. l = de que lado está
+function alvoS(){const A=nauA(),al=A&&A.mu==='i'?95:140;let T=null;if(INI.st==='caca')T=INI;else if(!forteV()&&hypot(FOR.x-S.nav.x,FOR.z-S.nav.z)<al)T=FOR;if(!T)return null;const dx=T.x-S.nav.x,dz=T.z-S.nav.z,D=hypot(dx,dz)||1;if(D>al)return null;const l=sin(atan2(dx,dz)-S.nav.r);return{l,D,T,ok:abs(l)>.34&&CANH.some(c=>c.visible&&c.s===Math.sign(l))}}
+const viraC=s=>{const d=wr(CAM.yaw-(S.nav.r+s*PI/2));return abs(d)<1.2?cl(d,-.62,.62):0};
+let rAnt=null;function lemeT(dt){const on=noLeme();if(!on){CRZ=0;rAnt=null;document.body.classList.remove('rumo','alvo');return}
+ // olhando para o lado, a câmera gira junto com o navio e não volta sozinha para a proa
+ const r=S.nav.r;const t=alvoS();if(rAnt!==null&&abs(wr(CAM.yaw-rAnt))>.5){CAM.yaw=wr(CAM.yaw+wr(r-rAnt));if(t||CRZ&&crD<=0)CAM.tq=max(CAM.tq,performance.now())}rAnt=r;if(FRN)NAU.v=max(0,NAU.v-dt*2.4);document.body.classList.toggle('rumo',CRZ>0&&crD<=0);document.body.classList.toggle('alvo',!!(t&&t.ok&&NAU.rc<=0))}

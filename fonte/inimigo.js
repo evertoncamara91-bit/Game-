@@ -35,7 +35,7 @@ function inimigo(dt){const A=nauA(),B=S.bordo;for(let i=CXS.length-1;i>=0;i--){c
 // tiro certeiro com erro: calcula a subida para cair na distância do alvo
 function miraN(p,N,v,c,tp,erro,de){const V=tp==='p'?72:46,h=AG+(tp==='p'?c.oz>5?1.3:.6:c.oz>5?c.H+2.9:2.8);let x=N.x,z=N.z,t=.5;for(let i=0;i<3;i++){t=hypot(x-p.x,z-p.z)/V;x=N.x+sin(N.r)*v*t;z=N.z+cos(N.r)*v*t}x+=(random()-.5)*2*erro;z+=(random()-.5)*2*erro;const D=hypot(x-p.x,z-p.z)||1;t=D/V;tiroN(p,(x-p.x)/D,(z-p.z)/D,tp,{x:0,z:0,vy:(h-p.y)/t+4.9*t+(random()-.5)*erro*.9},de)}
 // ajuda do canhão: gira um pouco e acerta a altura se o inimigo estiver daquele lado
-function alvoC(p,dx,dz,tp){if(INI.st!=='caca')return false;const x=INI.x-p.x,z=INI.z-p.z,D=hypot(x,z),al=tp==='p'?120:70;if(D>al||(x*dx+z*dz)/D<.9)return false;miraN(p,INI,INI.v,CLE[INI.k],tp,D*.028,0);return true}
+function alvoC(p,dx,dz,tp){if(INI.st!=='caca')return false;const x=INI.x-p.x,z=INI.z-p.z,D=hypot(x,z),al=tp==='p'?140:95;if(D>al||(x*dx+z*dz)/D<.34)return false;miraN(p,INI,INI.v,CLE[INI.k],tp,D*.028,0);return true}
 // onde a bala pegou: casco, vela ou mastro
 const A_=()=>nauA();
 function acertoN(t,p){const I=INI;if(t.de===0?!(I.st==='caca'):!S.bordo||I.st!=='caca')return 0;const N=t.de?S.nav:I,c=t.de?C:CLE[I.k];for(const q of [0,.5]){const X=p.x-t.vx/30*q,Z=p.z-t.vz/30*q,a=X-N.x,b=Z-N.z,co=cos(N.r),si=sin(N.r),x=a*co-b*si,z=a*si+b*co,y=p.y-AG,H=c.H,TO=c.TO;if(abs(z)>c.oz+1.5||y>TO)continue;
@@ -62,4 +62,4 @@ function acRend(v){const I=INI,A=nauA();const leva=f=>{for(const k in I.carga){c
   if(v==='tudo'){for(const k in A.p)A.p[k]=0;fecha();I.eu=0;I.st='foge';A.sg=0;afundaN(A)}
   hudT_=0;salvar()}
 $('bus').insertAdjacentHTML('beforeend','<g id="vi" style="display:none"><path d="M100 -13l12 22-12-6-12 6z" fill="#d8321e" stroke="#fff1cf" stroke-width="3" stroke-linejoin="round"/></g>');
-let viH='';function setaI(){const on=INI.st==='caca'&&!!S.bordo,h=on?Math.round((CAM.yaw-atan2(INI.x-S.nav.x,INI.z-S.nav.z))*57.2958):'';if(h===viH)return;viH=h;$('vi').style.display=on?'':'none';if(on)$('vi').setAttribute('transform',`rotate(${h} 100 100)`)}
+let viH='';function setaI(){const on=INI.st==='caca'&&!!S.bordo,h=on?Math.round((S.nav.r-atan2(INI.x-S.nav.x,INI.z-S.nav.z))*57.2958):'';if(h===viH)return;viH=h;$('vi').style.display=on?'':'none';if(on)$('vi').setAttribute('transform',`rotate(${h} 100 100)`)}
