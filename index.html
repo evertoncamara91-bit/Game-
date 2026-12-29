@@ -3747,8 +3747,8 @@ const textoRT=()=>{const N=ROTP.filter(p=>ROT.r[p[1]]==='não'),Y=ROTP.filter(p=
 function clicaRot(v){if(v==='liga'){ROT.on=ROT.on?0:1;if(ROT.on)RTI=-1,RTM='';gRT();SOM.toque();return}const t=textoRT(),falhou=()=>{const c=$('pn').querySelector('.cp');if(!c)return;c.innerHTML='<p style="margin:0 0 8px">Segure no texto, selecione tudo e copie:</p><textarea id="rottx" readonly></textarea>';$('rottx').value=t;$('rottx').focus();$('rottx').select()};try{navigator.clipboard.writeText(t).then(()=>aviso('Resultado copiado. É só colar na conversa.',4),falhou)}catch(e){falhou()}return 1}
 // ===================== JOGAR JUNTO (primeira versão, 29/12/2026): quem está na mesma sala se vê andando, a cavalo e no navio ============
 // Cada um continua dono do seu mundo (dinheiro, bichos, inimigos). Só passam posição, movimento, roupa e nome.
-// O recado vai fechado com a palavra da sala (AES) por dois correios públicos de teste (MQTT); basta um funcionar. Trocar por servidor próprio depois: só JJB e ligaJJ mudam.
-const JJON=/(^|\.)vercel\.app$|^localhost$/.test(location.hostname),JJB=window.__jjb||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'],JK='mare_sala',JPS=new Map,JATR=180;
+// O recado vai fechado com a palavra da sala (AES) por três correios públicos de teste (MQTT); basta um funcionar. Trocar por servidor próprio depois: só JJB e ligaJJ mudam.
+const JJON=/(^|\.)vercel\.app$|^localhost$/.test(location.hostname),JJB=window.__jjb||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://mqtt.eclipseprojects.io/mqtt'],JK='mare_sala',JPS=new Map,JATR=180;
 const JJ={on:0,sala:'',id:'',ws:[],n:0,key:null,top:'',d:null,t0:0,ult:'',env:0,ola:0,hora:0,erro:''};
 const jjTe=new TextEncoder,jjTd=new TextDecoder,limpaSl=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,20),jjCh=t=>JJ.ws.some(w=>w.ok);
 const novaSl=()=>{const L=['polvo','ancora','farol','coral','sereia','gaivota','bussola','tubarao','lagosta','jangada'];return L[floor(random()*L.length)]+floor(100+random()*900)};
