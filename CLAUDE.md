@@ -23,7 +23,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 
 ## Onde está o quê
 - Este repositório: `evertoncamara91-bit/Game-`, ramo `main`. É a fonte oficial: ao terminar uma mudança testada, enviar para cá e atualizar o artifact.
-- Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html`, `modelos.json`, `arte.json` e `mapa.webp`).
+- Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html`, `modelos.json`, `movimentos.json`, `arte.json` e `mapa.webp`).
 - Lista do que fazer: https://claude.ai/artifact/PzYVc9Xpy8hMCPLXFjJPDg (única lista; marcar lá o que terminar e passar para "Já pronto").
 
 - Ideias só guardadas, fora do jogo: `IDEIAS.md`.
@@ -70,6 +70,10 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 30. A bordo: `fonte/bordo.js` (equipamentos por lugar `EQL`/`EQP`, Segura!, proa, barril, kit, gancho, marujos `S.trp`, viagem `LGV`, tromba d'água). `fonte/duelo.js`: abordagem, ficar com o navio (só vencendo o duelo), frota que trabalha, forte do mar (`FOR`, vencer pinta o mar), cofre do banco de madrugada.
 31. Ilha do submundo: `fonte/ilha.js`, em (0,700), é uma `SL` com `aberta:1`; anda-se nos retângulos de `ANDI`. Só a lápis, luz amarela dos lampiões vem do trecho `il` do `pGZ`. Dinheiro sujo em `S.sujo`. Quem cai perde tudo o que carrega; banco, casa e navio ficam. Guarda, vulto e flor-da-noite também estão lá.
 32. Navegar sozinho (29/12/2026, pedido do dono): `lemeS`/`lemeT` em `bordo.js`. O guia manda no leme do navio, não na câmera: frente anda, lado vira, trás freia. Soltou, mantém rumo e força (`CRZ`; o botinho a remo não) e diminui sozinho perto de terra ou do cais. Olhando para o lado, a câmera gira junto com o navio. Canhão (`bordada`): toque curto ou demorado sempre atira (nada de segurar para trocar de bala; troca-se no painel do barco), 1 bala por salva, usa o outro tipo quando um acaba, sem bala não recarrega, recarga de 5 s, procura inimigo ou forte (`alvoS`) mesmo sem olhar para ele. Teste: `testes/leme.py` (21). Nos testes, dirigir com `g.rumo(angulo)` e parar com `g.solta()`.
+33. Gente low poly (29/12/2026): todo mundo (menos o velho doido) usa o corpo novo, malha única com ossos. `fonte/gente/corpo.js` = `LP.corpo(opções)` (cabelos, barbas, roupas, saia, batina); `fonte/avatar.js` traduz a `FICHA` (`fichaA`) e veste o esqueleto antigo. O jogo continua mexendo nos grupos antigos (q, b, c, bE, bD, pE, pD); na hora de desenhar, `corpoT` toca um movimento ou copia a pose antiga, e `prendeA`/`soltaA` põem os grupos no lugar só durante o desenho (chapéu e ferramenta acompanham). `ch:6` = três pontas. Extra de uma pessoa: `ex.op` e `ex.habito`. Quem não deve sumir de `AVS` fora da cena: `o.fica`.
+34. Movimentos (29/12/2026): os 82 que o dono escolheu mais a corrida nova. `node fonte/gente/movimentos.cjs` faz `movimentos.json` (vai junto no artifact) a partir de `fonte/gente/movimentos_fonte.json` e alisa a altura do quadril (era o tranco do andar). Origem: Quaternius/Mesh2Motion, domínio público. `fonte/atos.js`: `quemA` (NPC) e `quemEu` (jogador) escolhem o movimento; `ACM` liga o nome da ação ao movimento, `BATE` é o instante da batida, `gesto(id)` toca uma vez, `o.ato={id}` prende um NPC em um movimento. Regras do dono: ginga só para mulher; amurada fora; vara pela metade e na mão esquerda ao recolher; picareta tem que encostar na pedra (`alinha`).
+35. `fonte/mexe.js`: `PU` = corpo fora do andar comum. Botão `#pulo` (Espaço no PC): pula; armado andando esquiva ou rola (não leva dano); armado parado com lâmina defende (leva um quinto). `ESC` = escadas, gávea em `C.gav`, cordas de balançar em `CORDAS` (cais e rio) e `C.crd` (navio). `sobeEm` = subir em beirada.
+36. `fonte/vida.js`: enxada, regador, lampião (`S.fer.regador`, `S.fer.lampiao`, no Mercado e no Ferreiro; acende sozinho de noite), água em volta de quem nada, soco, faca arremessada, náufrago (`NFG`, um por dia), coisas nas mesas das casas (`MESAL`), cepo de lenha (`CEPO`), roda de música das 18h30 às 23h30 (`MUS`), bêbado (`S.beb`).
 Antes de criar nome novo em um arquivo destes, conferir se já existe no `index.html`: tudo é um módulo só.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
@@ -119,6 +123,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/igreja.py`: 52 da igreja, do roubo e das pessoas. `testes/tranca.py`: 22 da fechadura, com toque de verdade. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
 - `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Material de teste" (`kitT` em nasce.js, primeiro item do alforje: completa tudo e libera a igreja de novo).
 - `testes/lojas.py` 45, `casas.py` 35, `obra.py` 54, `fazenda.py` 22, `bordo.py` 33, `duelo.py` 23, `ilha.py` 33. `testes/revisa.py` 23: todo balcão e porta se alcança andando, ninguém dentro de parede, peso do quadro na cidade.
+- `testes/atos.py`: 51 da gente nova, dos movimentos, pulo, escada, corda, soco e náufrago.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
@@ -127,4 +132,4 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 
 ## Próximo da fila
-Falta das páginas: mapa grande (tamanho ainda sem resposta do dono), carroceiros e navios mercantes, contrabando com tempo e vela negra, negócio próprio, fogo de bordo, músicas (ele manda os arquivos), limite de peso para carregar, estragar da comida, online. Também: personagens novos (homem e mulher), laço e pistola.
+Falta das páginas: mapa grande (tamanho ainda sem resposta do dono), carroceiros e navios mercantes, contrabando com tempo e vela negra, negócio próprio, fogo de bordo, músicas (ele manda os arquivos), limite de peso para carregar, estragar da comida, online. Também: laço e pistola.
