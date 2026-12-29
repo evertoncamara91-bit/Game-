@@ -4,7 +4,7 @@ let PCON=false,LKP=false;const cxPC=document.createElement('div'),pilPC=document
 cxPC.id='ajp';cxPC.hidden=true;pilPC.id='pilp';pilPC.className='hud';pilPC.innerHTML='<b>H</b> teclas';$('tela').append(cxPC,pilPC);
 const AJP=[['A pé',[['W A S D','andar'],['Shift','correr'],['Mouse','olhar'],['Roda do mouse','chegar perto'],['E','fazer (segurar)'],['Espaço','pular'],['F','montar e apear'],['Q','assobiar']]],['Com arma',[['G ou botão direito','sacar e guardar'],['Clique','atirar ou bater'],['Tab','escolher a arma'],['1 a 5','trocar rápido'],['R','recarregar'],['Espaço','esquivar ou defender'],['Botão direito','luneta do rifle']]],['No mar',[['W A S D','levar o navio'],['Clique ou G','canhão'],['R','trocar a bala'],['1 2 3 4','água, casco, vela, mastro'],['L','luneta da gávea'],['N','barco e carga']]],['Sempre',[['B','alforje'],['C','construir'],['M','mapa'],['J','jogar junto'],['V','microfone'],['T ou Esc','soltar o mouse'],['H','estas teclas']]]];
 const presoP=()=>document.pointerLockElement===$('c');
-function prendeP(){if(TOQUE||!rodando||painel||!cxJJ.hidden||!cxPC.hidden||RO.on)return;try{const p=$('c').requestPointerLock?.();p&&p.catch&&p.catch(()=>{})}catch(e){}}
+function prendeP(){if(TOQUE||!rodando||painel||!cxJJ.hidden||!cxPC.hidden||!cxPA.hidden||RO.on)return;try{const p=$('c').requestPointerLock?.();p&&p.catch&&p.catch(()=>{})}catch(e){}}
 function soltaP(){LKP=presoP();if(LKP)document.exitPointerLock()}
 // quem estava com o mouse preso continua, depois de fechar uma tela
 const voltaP=()=>{if(LKP){LKP=false;prendeP()}};
@@ -17,6 +17,7 @@ addEventListener('keydown',e=>{ligaPC();const k=e.code;if(e.repeat||e.target.tag
  if(!rodando||CRI){return}
  if(!cxPC.hidden){if(['KeyH','Escape','Enter','KeyE','Space'].includes(k)){ajudaP(false);e.stopImmediatePropagation();e.preventDefault()}return}
  if(!cxAM.hidden&&(k==='Enter'||k==='Backspace')){respAm(k==='Enter'?1:0);e.preventDefault();return}
+ if(!cxPA.hidden&&(k==='Enter'||k==='Backspace'||k==='Escape')){const b=cxPA.querySelector(k==='Enter'?'.s':'button:not(.s)');if(b&&!b.disabled)tocaPa(b.dataset.p);e.preventDefault();return}
  if(!cxJJ.hidden&&k==='Escape'){cxJJ.hidden=true;return}
  if(painel)return;
  if(k==='KeyH')ajudaP();else if(k==='KeyJ'&&JJON){if(cxJJ.hidden){soltaP();abreJJ()}else{cxJJ.hidden=true;voltaP()}}else if(k==='KeyV'&&visP(bVz))tocaVz();else if(k==='KeyT')presoP()?document.exitPointerLock():prendeP();else if(k==='KeyL'&&(LNT.on||visP(btL)))LNT.on?fechaN():abreN();else if(S.bordo&&/^Digit[1-4]$/.test(k))avP(+k[5]-1)},true);

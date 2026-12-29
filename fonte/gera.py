@@ -889,5 +889,9 @@ rep("const podeRender=()=>INI.st==='caca'&&","const podeRender=()=>INI.st==='cac
 rep("D=S.bordo?hypot(N.x-F.x,N.z-F.z):999","D=S.bordo&&!CAJ?hypot(N.x-F.x,N.z-F.z):999")
 rep("if(de===0&&JPS.size)tiroJ(","if((de===0||de===1&&!JIN)&&JPS.size)tiroJ(")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,get CAJ(){return CAJ},get JIN(){return JIN},get DDJ(){return DDJ},chefeJ,sobeCJ,saiCJ,meuN,poeC_:poeC,horaM_:horaM,estacao_:estacao,criaI_:criaI,desceJ:desce,timaoOn,someI,salvar_:salvar,")
+# ===== páreo com vagas (29/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'pareo.js').read()+"carregaMov();\nconst TAPA=")
+rep("joqueiT(dt);empurraJ();","pareoT(dt);joqueiT(dt);empurraJ();")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,get PAR(){return PAR},cxPA,abrePa,tocaPa,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
