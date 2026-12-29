@@ -70,7 +70,7 @@ function quemPU(a,dt){const u=PU,M=id=>MOVI[id].d;
 function sobeEm(x,z,r,yT,f,d=.75){paradoP();if(!movOk)return f();PU={k:'sobe',t:0,d,x,z,r,ya:yT-.95*eu.scale.y,f};S.eu.r=r;SOM.madeira()}
 // ---------- cair vencido: aparece o tombo antes de tudo escurecer
 function tomba(f){if(!movOk||S.mont||S.bordo||nadando||DEN||PU&&PU.k==='cai'||window.__para)return f();if(MI.on)guarda();paradoP();PU={k:'cai',t:0};setTimeout(()=>{PU=null;f()},1300)}
-function olheiro(){const o=NFG&&NFG.on?NFG:null;if(o&&hypot(o.x-S.nav.x,o.z-S.nav.z)<190){marc={x:o.x,z:o.z,i:'pessoa',n:'Náufrago'};aviso('Alguém na água! Está marcado.',4)}}
+function olheiro(){const o=NFG&&NFG.on?NFG:null;if(o&&hypot(o.x-S.nav.x,o.z-S.nav.z)<190){const a=wr(atan2(o.x-S.nav.x,o.z-S.nav.z)-S.nav.r);aviso('Alguém na água, '+(abs(a)<.6?'logo à frente':abs(a)>2.5?'lá atrás':a>0?'à esquerda':'à direita')+' do navio!',4.5)}}
 // botão na tela
 const btP=document.createElement('button');btP.id='pulo';btP.className='hud r';btP.innerHTML='<span style="display:contents"></span><kbd>Espaço</kbd>';btP.addEventListener('pointerdown',e=>{e.preventDefault();botaoP()});$('tela').appendChild(btP);let btH='';
 Object.assign(IC,{pular:'M256 40a44 44 0 1 1 0 88 44 44 0 0 1 0-88zM150 96l26-22 58 74h44l58-74 26 22-56 92v66l66 58-34 92-34-12 18-60-66-36-66 36 18 60-34 12-34-92 66-58v-66zM120 430h272v34H120z',esquivar:'M330 60a42 42 0 1 1 0 84 42 42 0 0 1 0-84zM210 150l100 14 34 84-30 14-24-54-34-4-20 84 76 60-24 96-36-8 14-70-88-58-40 78-34-16 60-126 18-62-40 30-30-26zM40 120h110v28H40zM20 190h96v28H20zM40 260h70v28H40z',defender:'M256 40c60 34 120 46 176 48 4 170-40 300-176 384C120 388 76 258 80 88c56-2 116-14 176-48zM256 92v322c90-66 124-160 126-282-44-6-88-18-126-40z'});

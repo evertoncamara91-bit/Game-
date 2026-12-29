@@ -12,6 +12,7 @@ Jogo pirata 3D de mundo aberto no navegador. O dono joga pelo iPhone (deitado) e
 - Visual do jogo (28/12/2026): desenho de giz de cera em papel, no mundo, nos menus e na abertura. É o padrão. O visual antigo só existe no botão "Imagem".
 - Tela com poucos botões grandes, pouco texto, peças de papel e giz (madeira e couro saíram).
 - O controle da esquerda é o "guia do personagem": no centro para, mais longe anda mais rápido, com o círculo de limite.
+- Mundo aberto (29/12/2026): SEM quadro de tarefa em cima, sem seta e sem marca de destino no mundo. Não trazer de volta. A hora do jogo aparece escrita ao lado do dinheiro (`#hora`). A lista `META` só corre calada.
 - Roda no navegador, sem instalar. Unity fica para decidir na etapa online.
 - O jogo precisa continuar leve no celular e sem funções confusas.
 - Mapa futuro: uma ilha grande, da praia e porto até mangue, mata, campo (rancho), serra com vila e montanha com neve, mais ilhas pequenas.
@@ -114,7 +115,7 @@ Passos da página já no jogo: 1 a 4. Próximo: 5 (tripulação nos postos), dep
 
 ## Testes
 Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor na raiz: `python3 -m http.server 8771`.
-- `testes/tudo.py`: 110 conferências, tem que dar todas.
+- `testes/tudo.py`: 112 conferências, tem que dar todas.
 - `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
 - `testes/frota.py`: 41 conferências da frota, do estaleiro e do navio inimigo. `testes/macaco.py 1 mar`: toques ao acaso no mar.
 - `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
