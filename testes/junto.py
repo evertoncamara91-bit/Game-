@@ -56,21 +56,24 @@ async def main():
             await a.evaluate("()=>{__g.S.bordo=null;__g.S.fr.at=-1;gira(3)}");await segue();ok('desceu do navio',await b.evaluate("![...__g.JPS.values()][0].nv.visible"))
             # amigo: convite de perto, aceitar
             await a.evaluate("()=>{const S=__g.S;S.bordo=null;[S.eu.x,S.eu.z]=__g.praias()[40];S.eu.r=Math.PI;S.vida=100;gira(6)}");await b.evaluate("()=>{const S=__g.S;S.bordo=null;S.vida=100;[S.eu.x,S.eu.z]=__g.praias()[40];S.eu.z-=2.6;S.eu.r=0;gira(6)}");await segue()
-            ok('de perto aparece o convite',await b.evaluate("__g.acoes().some(x=>/^Chamar Everton/.test(x.t))"))
-            await b.evaluate("__g.acoes().find(x=>/^Chamar Everton/.test(x.t)).f()");await a.wait_for_timeout(900)
+            ok('de perto aparece o convite',await b.evaluate("__g.acoes().some(x=>/^Conversar com Everton/.test(x.t))"))
+            await b.evaluate("()=>{__g.S.arm.sel='punho';__g.sacarJ();gira(4)}");await b.wait_for_timeout(1100);ok('com arma na mão o microfone aparece',await b.evaluate("getComputedStyle(__g.bVz).display!=='none'&&document.body.classList.contains('armado')"))
+            await b.evaluate("()=>{const g=__g;g.bVz.click();g.sacarJ();gira(2)}");await a.wait_for_timeout(900)
             ok('o outro recebe o convite',await a.evaluate("!__g.cxAM.hidden&&/Zeca/.test(__g.cxAM.textContent)"));Q=[await foto(6)]
             await a.evaluate("__g.cxAM.querySelector('.s').click()");await a.wait_for_timeout(1500)
             am="__g.amigoJ([...__g.JPS.values()][0])";ok('amigos dos dois lados',await a.evaluate(am) and await b.evaluate(am));ok('amizade fica guardada',await a.evaluate("Object.values(JSON.parse(localStorage.mare_ami)).length===1"))
             ok('estranho não ganha voz nem convite sozinho',await c.evaluate("__g.JPS.size===0&&__g.bVz.hidden"))
-            # voz
-            await a.wait_for_timeout(1200);ok('botão da voz aparece',await a.evaluate("!__g.bVz.hidden"));await a.evaluate("__g.ligaVz()");nv="(()=>{const v=[...__g.JPS.values()][0].vz;return v&&v.ok?[v.pc.connectionState,v.nv||0,v.q?v.q.gain.value:-1]:0})()"
+            # voz: liga sozinha dos dois lados quando aceita
+            await segue(4);ok('voz liga sozinha ao aceitar',await a.evaluate("__g.VOZ.on===1&&!__g.bVz.hidden") and await b.evaluate("__g.VOZ.on===1"));nv="(()=>{const v=[...__g.JPS.values()][0].vz;return v&&v.ok?[v.pc.connectionState,v.nv||0,v.q?v.q.gain.value:-1]:0})()"
             for _ in range(14):
                 await segue(4);v=await b.evaluate(nv)
                 if v and v[1]>7:break
             ok('a voz chega no amigo',v and v[1]>7 and v[2]>.8,v)
-            await b.evaluate("__g.ligaVz()");await segue(14);v=await a.evaluate(nv);ok('e ele responde',v and v[1]>7,v);Q.append(await foto(7))
+            await segue(8);v=await a.evaluate(nv);ok('e ele responde',v and v[1]>7,v);Q.append(await foto(7))
             await b.evaluate("()=>{const S=__g.S;S.eu.x-=38;gira(4)}");await segue(8);v=await b.evaluate(nv);ok('longe fica baixo',v and 0<=v[2]<.15,v);await b.evaluate("()=>{const S=__g.S;S.eu.x+=38;gira(4)}")
             await a.evaluate("__g.ligaVz()");await b.evaluate("__g.ligaVz()");await a.wait_for_timeout(2500);await segue(3);ok('desligar solta o microfone e fecha a voz',await a.evaluate("!__g.VOZ.st&&![...__g.JPS.values()][0].vz"))
+            ok('já amigos: de perto dá para religar a voz, e não aparece soco',await b.evaluate("(()=>{const L=__g.acoes().map(x=>x.t);return L.some(t=>/^Conversar com Everton/.test(t))&&!L.some(t=>/soco/.test(t))})()"))
+            await a.evaluate("()=>{const p=[...__g.JPS.values()][0];p._u=p.u;p.u='';__g.abreJJ()}");ok('avisa que o outro está com o jogo antigo',await a.evaluate("/jogo antigo/.test(__g.cxJJ.textContent)"));await a.evaluate("()=>{const p=[...__g.JPS.values()][0];p.u=p._u;__g.cxJJ.hidden=true}")
             # luta
             await b.evaluate("()=>{const S=__g.S,g=__g;g.kitT();S.arm.sel='revolver';S.arm.p.revolver=6;g.sacarJ();gira(20);const P=[...g.JPS.values()][0];g.CAM.yaw=Math.atan2(P.x-S.eu.x,P.z-S.eu.z);S.eu.r=g.CAM.yaw;g.MI.p=-.05;gira(12)}");await segue()
             ok('o outro vê a arma na mão',await a.evaluate("(()=>{const p=[...__g.JPS.values()][0];return p.W&&p.W.revolver&&p.W.revolver.visible})()"))

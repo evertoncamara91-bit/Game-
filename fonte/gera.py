@@ -833,7 +833,7 @@ rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return M
 rep("  if(gente_)for(const n of BN){if(n.morto)continue;const y=altB(n);","  if(gente_)for(const n of alvJ()){if(n.morto)continue;const y=altB(n);")
 rep("for(const n of BN)if(!n.morto)ver(n,altB(n)+1.1)","for(const n of alvJ())if(!n.morto)ver(n,altB(n)+1.1)")
 rep("[...BN.filter(n=>!n.morto),","[...alvJ().filter(n=>!n.morto),")
-rep("m=1.75;for(const n of BN)if(!n.morto&&!n.fixo)","m=1.75;for(const n of alvJ())if(!n.morto&&!n.fixo&&!(n.rem&&amigoJ(n.rem)))")
+rep("m=1.75;for(const n of BN)if(!n.morto&&!n.fixo)","m=1.75;for(const n of alvJ())if(!n.morto&&!n.fixo&&!n.rem)")
 rep("function fere(n,d,dir){if(n.morto)return;","function fere(n,d,dir){if(n.rem){feriJ(n.rem,d);return}if(n.morto)return;")
 rep("    risco(bico,q.x,q.y,q.z);const h=q.h;","    risco(bico,q.x,q.y,q.z);if(i===0)tiroJ(k,bico,q);const h=q.h;")
 rep("  BP={p:o.clone(),v:d1","  tiroJ('precisao',eu.localToWorld(new V3(-.15,1.45,.9)),q||o.clone().addScaledVector(d1,200));BP={p:o.clone(),v:d1")
