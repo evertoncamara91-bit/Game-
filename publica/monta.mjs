@@ -1,6 +1,6 @@
 // Monta a versão para os amigos: baixa o jogo já testado, tira ferramentas de teste, encurta e embaralha o código
 import {transform} from 'esbuild';import {mkdir,writeFile} from 'node:fs/promises';
-const V=process.env.VERSAO||'94c0db71b74fdd69e6e725ba6b39996067381b40',B=`https://raw.githubusercontent.com/evertoncamara91-bit/Game-/${V}/`,DBG=!!process.env.DBG;
+const V=process.env.VERSAO||'f93d36da29780134d9961f655570ad53f0828a4d',B=`https://raw.githubusercontent.com/evertoncamara91-bit/Game-/${V}/`,DBG=!!process.env.DBG;
 const pega=async f=>{const r=await fetch(B+f);if(!r.ok)throw Error(f+' '+r.status);return Buffer.from(await r.arrayBuffer())};
 const troca=(s,a,b)=>{if(s.split(a).length!==2)throw Error('nao achei: '+a);return s.replace(a,()=>b)};
 let h=(await pega('index.html')).toString();
