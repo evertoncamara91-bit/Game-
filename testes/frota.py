@@ -32,7 +32,7 @@ T=[
 ("troca de vela","const a=g.nauA(),d=S.din;g.acFr('vela:3');return a.vt===3&&S.din<d"),
 ("vende a carga do porão","const a=g.nauA(),d=S.din;a.p={rum:10};g.acFr('vporao:');return a.p.rum===0&&S.din===d+50"),
 ("naufrágio com seguro salva metade","const a=g.nauA();a.p={rum:20};a.sg=0;S.din=500;g.acFr('seg:1');Object.assign(S.nav,{x:-30,z:340});S.bordo||(S.bordo={x:0,z:-2.7,r:0,l:1});a.c=0;a.a=99.9;q(20);return 'espera'"),
-("depois do naufrágio está em terra, sem barco","q(5);return !S.bordo&&S.fr.at===-1&&S.fr.l[1].st==='fundo'&&S.fr.l[1].p.rum===10&&g.praias().some(p=>Math.hypot(p[0]-S.eu.x,p[1]-S.eu.z)<2)||[!!S.bordo,S.fr.at,S.fr.l[1].st,S.fr.l[1].p]"),
+("depois do naufrágio está em terra, sem barco","q(5);return !S.bordo&&S.fr.at===-1&&S.fr.l[1].st==='fundo'&&S.fr.l[1].p.rum===10&&g.praias().some(p=>Math.hypot(p[0]-S.eu.x,p[1]-S.eu.z)<2)||[!!S.bordo,S.fr.at,S.fr.l[1].st,S.fr.l[1].p,S.eu.x,S.eu.z,!!g.praias]"),
 ("reboque traz de volta avariado","S.din=500;g.acFr('reboca:1');return S.fr.at===1&&S.fr.l[1].c===25&&S.din===470"),
 ("vender pede dois toques","const n=S.fr.l.length;g.acFr('vende:0');const m=S.fr.l.length;g.acFr('vende:0');return m===n&&S.fr.l.length===n-1&&S.fr.at===0"),
 ("compra o navio médio","S.din=4000;g.acFr('compra:medio');g.acFr('usa:1');q(5);return g.C.k==='medio'&&g.nauA().n===6"),

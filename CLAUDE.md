@@ -109,7 +109,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/oficio.py`: 25 conferências de árvore, pedra, mina e ferramentas.
 - `testes/fogo.py`: 42 conferências de fogueira, fogão, panela e pratos.
 - `testes/igreja.py`: 39 da igreja, do roubo e das pessoas. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
-- `testes/praia.py`: 17 de nascer na praia, mapa como item e foz dos riachos.
+- `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Material de teste" (`kitT` em nasce.js, primeiro item do alforje: completa tudo e libera a igreja de novo).
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
