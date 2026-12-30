@@ -928,7 +928,7 @@ rep('<button class="r" id="dado" aria-label="Sortear pessoa"></button>','<button
 rep("CRI={p:FICHA(S.per||sorteia()),ini,ab:'corpo',r:-.35,rv:0,y:.92,d:2.35,pl:0,fila:[]};if(!CRI.p.nome)CRI.p.nome=escolhe(NOMES[CRI.p.sx]);","MDC=new Set(Object.keys(CORPOS));CRI={p:FICHA(S.per||sorteiaC_()),ini,ab:'ident',rg:'cabeca',r:-.35,rv:0,ra:null,zo:1,py:0,fo:null,un:[],y:.92,d:2.35,pl:0,fila:[]};identC(CRI.p);")
 rep("$('nome').value=CRI.p.nome;$('dado').innerHTML=ic('dado');","$('nome').value=CRI.p.nome;medeNC();$('dado').innerHTML=ic('dado');$('olho').innerHTML=ic('lupa');")
 rep("[['corpo','pessoa','Corpo'],['rosto','rosto','Rosto'],['cabelo','cabelo','Cabelo'],['roupa','camisa','Roupa'],['chapeu','chapeu','Chapéu e lenço']]","[['ident','livro','Identidade'],['corpo','pessoa','Corpo'],['rosto','rosto','Rosto'],['cabelo','cabelo','Cabelo e barba'],['roupa','camisa','Roupa']]")
-rep("c.p.nome=$('nome').value.trim().slice(0,14)||c.p.nome;S.per=c.p;","{const n=nomeC($('nome').value);if(n)c.p.nome=n;else c.p.nome=nomeC(c.p.nome)||sorteiaN(c.p.sx).join(' ')}delete c.p.pr;S.per=c.p;setTimeout(()=>limpaMC(1));")
+rep("c.p.nome=$('nome').value.trim().slice(0,14)||c.p.nome;S.per=c.p;","{const n=nomeC($('nome').value);if(n)c.p.nome=n;else c.p.nome=nomeC(c.p.nome)||sorteiaN(c.p.sx).join(' ')}S.per=c.p;setTimeout(()=>limpaMC(1));")
 rep("const vestir=()=>{veste(EU,CRI.p,{},false);CRI.pl=1};","const vestir=q=>{const c=CRI,p=c.p;veste(EU,p.ch&&['rosto','cabelo'].includes(c.ab)?{...p,ch:0}:p,{},false);if(q!==1)c.pl=1;limpaMC()};")
 _a=s.index("function secs(){");_b=s.index("const hx=v=>",_a);s=s[:_a]+"const secs=()=>secsC();\n"+s[_b:]
 rep("$('pec').innerHTML=L.map((q,i)=>(q.n?","$('pec').innerHTML=L.map((q,i)=>q.h?q.h(q,i):(q.n?")
@@ -937,14 +937,21 @@ rep("aria-label=\"${q.n||(v?'Mulher':'Homem')}\"","aria-label=\"${q.nm?q.nm[j]:q
 rep("<canvas width=\"112\" height=\"112\"></canvas>'}</button>","<canvas width=\"112\" height=\"112\"></canvas>'}${q.nm?`<em>${q.nm[j]}</em>`:''}</button>")
 rep("querySelectorAll('#pec .co')","querySelectorAll('#pec .co,#pec .fila,#pec .chips')",2)
 rep("value=\"${hx(p[q.k])}\"","value=\"${hx(p[q.k]<0?p.cc:p[q.k])}\"")
-rep("const p={...CRI.p,[q.k]:v,al:1};","const p={...CRI.p,[q.k]:v,al:1};if(q.k==='pr')Object.assign(p,prontoC(v,p.sx));")
-_a=s.index("function poe(k,v,cor){");_b=s.index("if(cor){",_a);s=s[:_a]+"function poe(k,v,cor){const p=CRI.p;guardaC();if(k==='pr'){Object.assign(p,prontoC(v,p.sx),{pr:v});CRI.fo=null;vestir();SOM.madeira();painelC(true);return}if(k==='sx'){if(v===p.sx)return;trocaSx(v)}if(ROUK.has(k)){delete p.pr;CRI.fo=k==='ch'||k==='c5'||k==='ln'||k==='c4'?'chapeu':k==='bo'?'botas':null}p[k]=v;vestir();SOM.toque();"+s[_b:]
+rep("const p={...CRI.p,[q.k]:v,al:1};","const p={...CRI.p,[q.k]:v,al:1};")
+_a=s.index("function poe(k,v,cor){");_b=s.index("if(cor){",_a);s=s[:_a]+"function poe(k,v,cor){const p=CRI.p;guardaC();if(k==='sx'){if(v===p.sx)return;trocaSx(v)}if(ROUK.has(k)){delete p.pr;CRI.fo=k==='ch'||k==='c5'||k==='ln'||k==='c4'?'chapeu':k==='bo'?'botas':null}p[k]=v;vestir();SOM.toque();"+s[_b:]
 rep("const b=e.target.closest('button');if(!b)return;const q=CRI.L","const b=e.target.closest('button');if(!b||cliqueC(b))return;const q=CRI.L")
 _a=s.index("const t=e.target;if(t.dataset.al!=null)");_b=s.index("const q=CRI.L[t.closest",_a);s=s[:_a]+"const t=e.target;if(entraC(t))return;"+s[_b:]
 rep("CRI.ab=b.dataset.ab;[...$('abas')","abaC(b.dataset.ab);[...$('abas')")
 _a=s.index("$('dado').onclick=()=>{");_b=s.index("$('pronto').onclick",_a);s=s[:_a]+"$('dado').onclick=()=>{guardaC();const a=CRI.p,b=sorteiaC_(a.sx);CRI.p=b;$('nome').value=b.nome;medeNC();vestir();SOM.madeira();painelC(true)};$('desf').onclick=voltaC;$('olho').onclick=olhoCC;$('pec').addEventListener('change',()=>{if(CRI)CRI.pg=''});$('pec').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')e.target.blur()});$('nome').addEventListener('input',()=>{const p=CRI.p,n=nomeC($('nome').value);p.nome=n;p.sob=n.includes(' ')?n.slice(n.lastIndexOf(' ')+1):'';medeNC();if(CRI.ab==='ident'){const [a,b]=partesNC(p);document.querySelector('[data-id=n]').value=a;document.querySelector('[data-id=s]').value=b}});"+s[_b:]
 rep("function criaQ(dt){const c=CRI,[y,d]=ENQ[c.ab],","function criaQ(dt){criadorT(dt);const c=CRI,[y,d]=alvoCC(),")
 rep("c.y+=(y*(c.ab==='corpo'||c.ab==='roupa'?1:c.p.al)-c.y)*k","c.y+=(y*c.p.al*(c.p.sx?.942:1)-c.y)*k")
-rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,REGC,CORC,KRX,KCO,PRONC,prontoC,fichaJ,fichaA,vestir,modeloA,CORPOS,sorteiaC_,alvoCC,")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,REGC,CORC,KRX,KCO,fichaJ,fichaA,vestir,modeloA,CORPOS,sorteiaC_,alvoCC,")
+# ===== criação do personagem: barra para rolar e todo mundo civil (30/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'barra.js').read()+"carregaMov();\nconst TAPA=")
+rep("CRI={p:FICHA(S.per||sorteiaC_()),ini,","CRI={p:civil(FICHA(S.per||sorteiaC_())),ini,")
+rep("tp:floor(random()*6),c1","tp:floor(random()*5),c1")
+rep("ch:e([0,6,6,1,2,3,4,5]),c5","ch:e(CIVCH),c5")
+rep("const sorteia=()=>","const CIVCH=[0,1,2,3,4,5];\nconst sorteia=()=>")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,sorteia,civil,barraR,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

@@ -1,17 +1,8 @@
 // ===================== CRIADOR DE PERSONAGEM (30/12/2026): esquema de servidor de RP. Identidade, corpo, rosto por regiões, cabelo e barba, roupa =====================
 // Medidas em passos de -10 a 10 (0 = de fábrica), todas dentro da FICHA: salvam, passam pela rede e valem para qualquer pessoa. A lista delas e medeC ficam no começo de avatar.js; as contas do rosto, em gente/corpo.js (op.rx)
 const MESC=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],ORIC=['Do porto','Do rancho','Da mata','Da serra','Do mangue','De além-mar','Ninguém sabe'],SOBC=['Barreto','Falcão','Moura','Tavares','Rocha','Navarro','Salgado','Ferraz','Coutinho','Prado','Lobo','Vidal'];
-// roupas prontas: [nome dele, nome dela, peças, diferença dela]
-const PRONC=[
-['Corsário','Corsária',{tp:2,c1:0xefe6d2,c2:0x2b3f63,cx:0xe9b93f,bt:1,c3:0xd8c8a8,bo:0x2f2019,ch:6,c5:0x2b3f63,ln:0,c4:0xb8432a}],
-['Marujo','Maruja',{tp:1,c1:0xefe6d2,c2:0x2f5a86,cx:0xefe6d2,bt:0,c3:0x3f5f86,bo:0x3a3230,ch:0,c5:0x3a3230,ln:1,c4:0xb8432a}],
-['Contramestre','Contramestra',{tp:0,c1:0xefe6d2,c2:0xa8362a,cx:0xe9b93f,bt:1,c3:0x3a3a44,bo:0x5b3018,ch:6,c5:0x4a2c1c,ln:1,c4:0xe9b93f}],
-['Sombra','Sombra',{tp:5,c1:0x55565c,c2:0x2b2a30,cx:0x8a8d94,bt:1,c3:0x2f2c30,bo:0x1f1712,ch:2,c5:0x2a282c,ln:1,c4:0x7a1f1a}],
-['Taverneiro','Taverneira',{tp:4,c1:0xe9b93f,c2:0x7a2f3f,cx:0xefe6d2,bt:0,c3:0x4b4238,bo:0x5b3018,ch:0,c5:0x7a4a26,ln:1,c4:0x5d7a58},{bt:3,c3:0x2f5a66}],
-['Ferreiro','Ferreira',{tp:3,c1:0x8d8371,c2:0x4a2c1c,cx:0xe9d9b0,bt:0,c3:0x3a3230,bo:0x2f2019,ch:0,c5:0x3a3230,ln:0,c4:0xb8432a}],
-['Lavrador','Lavradora',{tp:1,c1:0x5d7a58,c2:0x3a4a34,cx:0xefe6d2,bt:0,c3:0x6a5a44,bo:0x7a4a26,ch:1,c5:0xd9b06c,ln:1,c4:0xc9752d}],
-['Náufrago','Náufraga',{tp:4,c1:0xd9cdb0,c2:0x8d8371,cx:0xd9cdb0,bt:2,c3:0x8a7a5e,bo:0x7a4a26,ch:0,c5:0xd9b06c,ln:0,c4:0x8d8371}]];
-const prontoC=(i,sx)=>({...PRONC[i][2],...(sx&&PRONC[i][3]||{})}),ROUK=new Set(['tp','c1','c2','cx','bt','c3','bo','ch','c5','ln','c4']);
+// conjuntos prontos saíram (pedido do dono, 30/12/2026): todo mundo nasce civil. Roupa de pirata e de ofício vem com a profissão, porque é por ela que o povo trata a pessoa
+const ROUK=new Set(['tp','c1','c2','cx','bt','c3','bo','ch','c5','ln','c4']);
 // ---------- nome
 const limpaC=t=>String(t||'').replace(/[<>&"'`]/g,'').replace(/\s+/g,' ').trimStart(),nomeC=t=>limpaC(t).trim().slice(0,28);
 function partesNC(p){const n=nomeC(p.nome),s=p.sob?nomeC(p.sob):'';if(s&&n.endsWith(' '+s))return[n.slice(0,-s.length-1),s];const i=n.lastIndexOf(' ');return i<0?[n,'']:[n.slice(0,i),n.slice(i+1)]}
@@ -33,7 +24,7 @@ function secsC(){const p=CRI.p,g=(n,k,v,z)=>({n,k,v,z}),c=(n,k,v)=>({n,k,c:v}),h
  case'corpo':return[{n:'Porte',k:'po',v:[0,1,2],t:['Magro','Médio','Forte']},h(()=>barC('al','Altura',cmC(p),...LIMC.al(p),cmC(p)+' cm')),h(barsC(CORC)),c('Pele','pe',PELES),h(botC(1,1))];
  case'rosto':{const r=REGC.find(r=>r[0]===CRI.rg);return[h(chipsC),...(r?[...(r[0]==='cabeca'?[g('Formato','rs',[0,1,2],'rosto')]:[]),h(barsC(r[2])),...(r[0]==='olhos'?[c('Cor dos olhos','ol',OLC)]:[]),h(botC(1,1))]:[g('Marcas','mk',[0,1,2],'rosto')])]}
  case'cabelo':return[g('Corte','cab',[...CABS.keys()],'cabelo'),c('Cor do cabelo','cc',CABC),...(p.sx?[]:[g('Barba','bb',[0,1,2,3,4,5],'rosto'),...(p.bb?[c('Cor da barba','cb',CABC)]:[])])];
- default:return[{n:'Conjuntos prontos',k:'pr',v:PRONC.map((_,i)=>i),z:'corpo',nm:PRONC.map(q=>q[p.sx])},g('Parte de cima','tp',[0,1,2,3,4,5],'cima'),c('Camisa','c1',ROUC),...(temC2(p)?[c(p.tp===0?'Colete':p.tp===4?'Corpete':'Casaco','c2',ROUC)]:[]),...(temCx(p)?[c('Detalhes','cx',ROUC)]:[]),g('Parte de baixo','bt',p.sx?[0,1,2,3]:[0,1,2],'baixo'),c(p.bt===3?'Saia':'Calça','c3',ROUC),c('Botas','bo',[0x5b3018,0x2f2019,0x8a4a22,0xa8703a,0x3a3230,0x7a2f3f,0xd8c8a8]),g('Chapéu','ch',[0,6,1,2,3,4,5],'chapeu'),...(p.ch?[c('Cor do chapéu','c5',[0xd9b06c,0xb98548,0x7a4a26,0x3a2a22,0x2a282c,...ROUC])]:[]),{n:'Lenço no pescoço',k:'ln',v:[0,1],t:['Sem','Com']},...(p.ln?[c('Cor do lenço','c4',ROUC)]:[])]}}
+ default:return[g('Parte de cima','tp',[0,1,2,3,4],'cima'),c('Camisa','c1',ROUC),...(temC2(p)?[c(p.tp===0?'Colete':p.tp===4?'Corpete':'Casaco','c2',ROUC)]:[]),...(temCx(p)?[c('Detalhes','cx',ROUC)]:[]),g('Parte de baixo','bt',p.sx?[0,1,2,3]:[0,1,2],'baixo'),c(p.bt===3?'Saia':'Calça','c3',ROUC),c('Botas','bo',[0x5b3018,0x2f2019,0x8a4a22,0xa8703a,0x3a3230,0x7a2f3f,0xd8c8a8]),g('Chapéu','ch',CIVCH,'chapeu'),...(p.ch?[c('Cor do chapéu','c5',[0xd9b06c,0xb98548,0x7a4a26,0x3a2a22,0x2a282c,...ROUC])]:[]),{n:'Lenço no pescoço',k:'ln',v:[0,1],t:['Sem','Com']},...(p.ln?[c('Cor do lenço','c4',ROUC)]:[])]}}
 // ---------- mudar
 const guardaC=()=>{const c=CRI,j=JSON.stringify(c.p);if(c.un[c.un.length-1]!==j){c.un.push(j);if(c.un.length>40)c.un.shift()}};
 function voltaC(){const c=CRI;let j;while((j=c.un.pop())&&j===JSON.stringify(c.p));if(!j)return;c.p=JSON.parse(j);$('nome').value=c.p.nome;medeNC();vestir();SOM.madeira();painelC(true)}
@@ -46,9 +37,9 @@ function cliqueC(b){const D=b.dataset,p=CRI.p;if(D.ps){const [k,d]=D.ps.split(':
  return!b.parentElement.dataset.i}
 const sorteC=n=>Math.round((random()+random()-1)*n);
 // pessoa sorteada: rosto e corpo variam pouco, para sair sempre alguém possível
-function sorteiaC_(sx=random()<.5?0:1){const p=sorteia();if(p.sx!==sx){p.sx=sx;p.cab=sx?6:1;p.bb=0;if(p.bt===3&&!sx)p.bt=0}for(const k of KRX)p[k]=sorteC(6);for(const k of KCO)p[k]=sorteC(4);p.al=(sx?153+floor(random()*18):162+floor(random()*20))/(sx?162:172);if(random()<.5)Object.assign(p,prontoC(floor(random()*PRONC.length),sx));const [n,s]=sorteiaN(sx);p.nome=nomeC(n+' '+s);p.sob=s;identC(p);return p}
+function sorteiaC_(sx=random()<.5?0:1){const p=sorteia();if(p.sx!==sx){p.sx=sx;p.cab=sx?6:1;p.bb=0;if(p.bt===3&&!sx)p.bt=0}for(const k of KRX)p[k]=sorteC(6);for(const k of KCO)p[k]=sorteC(4);p.al=(sx?153+floor(random()*18):162+floor(random()*20))/(sx?162:172);const [n,s]=sorteiaN(sx);p.nome=nomeC(n+' '+s);p.sob=s;identC(p);return p}
 // trocar de homem para mulher leva junto o que serve aos dois
-function trocaSx(v){const p=CRI.p,m=cmC(p),[n,s]=partesNC(p);p.sx=v;p.cab=v?6:1;p.bb=0;p.al=cl(m+(v?-10:10),...LIMC.al(p))/(v?162:172);if(p.bt===3&&!v)p.bt=0;if(p.pr!=null)Object.assign(p,prontoC(p.pr,v));if(NOMES[1-v].includes(n))juntaNC(p,escolhe(NOMES[v]),s)}
+function trocaSx(v){const p=CRI.p,m=cmC(p),[n,s]=partesNC(p);p.sx=v;p.cab=v?6:1;p.bb=0;p.al=cl(m+(v?-10:10),...LIMC.al(p))/(v?162:172);if(p.bt===3&&!v)p.bt=0;if(NOMES[1-v].includes(n))juntaNC(p,escolhe(NOMES[v]),s)}
 // ---------- modelos do criador: cada ajuste cria uma malha; joga fora as que não servem mais
 let MDC=null;function limpaMC(fim){if(!MDC)return;const L=Object.keys(CORPOS).filter(k=>!MDC.has(k));if(L.length>(fim?1:40))for(const k of L.slice(0,fim?-1:-20))delete CORPOS[k];if(fim)MDC=null}
 // ---------- câmera: arrastar para o lado gira, para cima e para baixo sobe e desce, dois dedos aproximam

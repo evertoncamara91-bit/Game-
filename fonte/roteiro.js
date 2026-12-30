@@ -18,6 +18,7 @@ const ROTP=[
 ['Corpo','Pisar na fogueira','Passe por cima do fogo: o pé queima e depois apaga.',()=>quT>0,()=>irRT(L.fogo[0]+4,L.fogo[1],-PI/2)()],
 ['Corpo','Zoom e copiar do celular','Toque várias vezes no mesmo lugar e segure o dedo na tela: nada pode abrir.',null],
 ['Corpo','Criar personagem','Mexa no nome, no corpo e no rosto, arraste para girar e toque em Pronto. Veja se a pessoa saiu como você montou.',null,()=>{RTlimpa();abreCria()}],
+['Corpo','Barra de rolar','Na criação, puxe a barra laranja da esquerda. Depois aumente o Peito e a Cintura e veja se as costas ficam no lugar.',null,()=>{RTlimpa();abreCria()}],
 ['Comida','Montar a fogueira','No alforje, aba Criar, em Fogo e comida.',b=>fgs().length>b.fg,()=>irRT(9,16,0,()=>{temRT({galho:20,pedra:12,madeira:6});solRT();if(fgs().length>2){S.fgs.shift();refazFg()}})()],
 ['Comida','Peixe na fogueira','Use a fogueira, ponha o peixe e veja o tempo contar. Saia de perto, volte e pegue.',maisRT('p_assado'),()=>irRT(...fogoRT(),()=>temRT({peixe:4,carne:2,galho:8}))()],
 ['Comida','Água do rio na panela','Encha a panela no rio.',maisRT('aguar'),()=>irRT(...RTrio(),()=>{S.pan||={d:300,m:300};S.inv.aguar=S.inv.aguaf=0;S.sede=40;vrM&&0})()],
