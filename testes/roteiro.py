@@ -10,7 +10,7 @@ async def main():
         b,pg,errs=await abre(p);await pg.wait_for_function("__g.movOk",timeout=60000);R=await pg.evaluate(J1);n=await pg.evaluate("__g.ROTP.length");L=[]
         for i in range(n):
             e0=len(errs)
-            r=await pg.evaluate("""async i=>{const g=__g,S=g.S,p=g.ROTP[i];g.fecha();g.RTI=i;if(!p[4])return[p[1],true,'sem ir'];const e=[];try{g.clicaRT('ir')}catch(x){return[p[1],false,(x.stack||x)+'']}await new Promise(r=>setTimeout(r,430));try{for(let k=0;k<12;k++)g.quadro(1/30)}catch(x){return[p[1],false,(x.stack||x)+'']}const x0=S.eu.x,z0=S.eu.z;const pr=g.OBS.find(o=>o.r>0&&Math.hypot(o.x-x0,o.z-z0)<o.r*.8),f=!isFinite(x0)||!isFinite(z0);const a=g.atual&&g.atual.t;return[p[1],!f&&!(pr&&!S.bordo),[x0.toFixed(0),z0.toFixed(0),a||'',S.bordo?'a bordo':'',document.querySelector('#pn').hidden?'':'painel'].join(' ')]}""",i)
+            r=await pg.evaluate("""async i=>{const g=__g,S=g.S,p=g.ROTP[i];if(g.CRI)g.fechaCria();g.fecha();g.RTI=i;if(!p[4])return[p[1],true,'sem ir'];const e=[];try{g.clicaRT('ir')}catch(x){return[p[1],false,(x.stack||x)+'']}await new Promise(r=>setTimeout(r,430));try{for(let k=0;k<12;k++)g.quadro(1/30)}catch(x){return[p[1],false,(x.stack||x)+'']}const x0=S.eu.x,z0=S.eu.z;const pr=g.OBS.find(o=>o.r>0&&Math.hypot(o.x-x0,o.z-z0)<o.r*.8),f=!isFinite(x0)||!isFinite(z0);const a=g.atual&&g.atual.t;return[p[1],!f&&!(pr&&!S.bordo),[x0.toFixed(0),z0.toFixed(0),a||'',S.bordo?'a bordo':'',document.querySelector('#pn').hidden?'':'painel'].join(' ')]}""",i)
             R.append(r+[]) if len(errs)==e0 else R.append([r[0],False,errs[-1][:200]])
             print('ok  ' if R[-1][1] else 'RUIM',R[-1][0],'|',R[-1][2])
             if len(sys.argv)>1:

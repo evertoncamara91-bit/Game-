@@ -1,6 +1,21 @@
 // ===================== GENTE LOW POLY: malha única com ossos, vestida no esqueleto do jogo =====================
 // O jogo continua mexendo nos grupos antigos (q, b, c, bE, bD, pE, pD). Aqui a malha nova lê esses grupos ou toca um movimento gravado,
 // apoia os pés, leva as mãos até a arma e, só na hora de desenhar, põe os grupos antigos no lugar para chapéu e ferramenta acompanharem.
+// medidas do criador de personagem (30/12/2026): regiões do rosto e do corpo
+const REGC=[['cabeca','Cabeça',[['xcl','Largura'],['xca','Altura'],['xcp','Profundidade'],['xta','Altura da testa'],['xtp','Testa para a frente']],.35],
+['sobr','Sobrancelhas',[['xsa','Altura'],['xsi','Inclinação'],['xsg','Grossura'],['xsp','Para a frente']],.35],
+['olhos','Olhos',[['xoa','Altura'],['xod','Distância'],['xot','Abertura'],['xoi','Inclinação'],['xop','Fundura']],.25],
+['nariz','Nariz',[['xnl','Largura'],['xnc','Comprimento'],['xnp','Altura da ponta'],['xnb','Osso para a frente'],['xnt','Largura do osso']],.95],
+['macas','Maçãs do rosto',[['xml','Largura'],['xma','Altura'],['xmp','Volume']],.6],
+['boca','Boca',[['xbl','Largura'],['xba','Altura'],['xbp','Para a frente']],.6],
+['mand','Mandíbula',[['xjl','Largura'],['xja','Altura'],['xjp','Para a frente']],.6],
+['queixo','Queixo',[['xql','Largura'],['xqa','Comprimento'],['xqp','Para a frente']],.95],
+['orelha','Orelhas',[['xet','Tamanho'],['xea','Abertura']],.8]];
+const CORC=[['xfo','Braços'],['xom','Ombros'],['xpe','Peito'],['xci','Cintura'],['xqu','Quadril'],['xpn','Pernas'],['xps','Pescoço'],['xtc','Tamanho da cabeça']];
+const KRX=REGC.flatMap(r=>r[2].map(q=>q[0])),KCO=CORC.map(q=>q[0]);
+// a ficha vira as medidas do corpo. Vem da rede também: nada passa do limite
+const xC=(p,k)=>cl((+p[k]||0)/10,-1,1);
+function medeC(p,op){let rx=null;for(const k of KRX){const v=xC(p,k);if(v)(rx||={})[k]=v}op.rx=rx;op.forte*=1+xC(p,'xfo')*.24;op.ombro*=1+xC(p,'xom')*.11;op.peito=xC(p,'xpe')*.02;const c=xC(p,'xci');op.cintura=1+min(0,c)*.13;if(c>0)op.barriga=min(1,op.barriga+c*.75);op.quadril=1+xC(p,'xqu')*.13;op.perna_=1+xC(p,'xpn')*.2;op.pescoco=1+xC(p,'xps')*.17;op.cabeca=1+xC(p,'xtc')*.1;return op}
 const AVS=new Set(),OSA=['hips','spine','spine-1','chest','chest-1','neck','head',...['L','R'].flatMap(s=>['shoulder','upper_arm','forearm','hand','dedos','dedos2','polegar','thigh','shin','foot','toe'].map(b=>b+'.'+s))],NOA=OSA.length,IXA=Object.fromEntries(OSA.map((n,i)=>[n,i])),PAA=OSA.map(n=>{const [b,s]=n.split('.'),p={spine:'hips','spine-1':'spine',chest:'spine-1','chest-1':'chest',neck:'chest-1',head:'neck',shoulder:'chest-1',upper_arm:'shoulder',forearm:'upper_arm',hand:'forearm',dedos:'hand',dedos2:'dedos',polegar:'hand',thigh:'hips',shin:'thigh',foot:'shin',toe:'foot'}[b];return p?IXA[['chest-1','hips'].includes(p)||!s||['spine','spine-1','chest','neck'].includes(p)?p:p+'.'+s]:-1});
 const hexA=n=>'#'+(n&0xffffff).toString(16).padStart(6,'0'),CORPOS={};
 // a ficha da pessoa vira medidas e cores do corpo novo
