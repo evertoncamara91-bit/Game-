@@ -5,7 +5,7 @@ const V=process.env.VERSAO||'f93d36da29780134d9961f655570ad53f0828a4d',B=`https:
 const pega=async f=>{try{return await readFile(new URL('../'+f,import.meta.url))}catch(e){}for(let i=0;;i++){const r=await fetch(B+f);if(r.ok)return Buffer.from(await r.arrayBuffer());if(i>4)throw Error(f+' '+r.status);await new Promise(k=>setTimeout(k,4000*(i+1)))}};
 const troca=(s,a,b)=>{if(s.split(a).length!==2)throw Error('nao achei: '+a);return s.replace(a,()=>b)};
 let h=(await pega('index.html')).toString();
-if(!DBG)h=troca(h,"if(location.hash==='#debug')window.__g=","if(false)window.__g=");
+if(!DBG)h=troca(h,"if(/^#debug/.test(location.hash))window.__g=","if(false)window.__g=");
 const VJ=(process.env.VERCEL_GIT_COMMIT_SHA||String(Date.now())).slice(0,12);h=troca(h,"const VERJ='dev'",`const VERJ='${VJ}'`);h=troca(h,'const ROTON=true','const ROTON=false');h=h.replace(/<meta name="claude:search"[^>]*>\n?/,'');
 h=troca(h,'<title>','<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f5f0e3"><title>');
 const O={minify:true,legalComments:'none',charset:'utf8'};
@@ -15,7 +15,9 @@ const js=(await build({stdin:{contents:h.slice(a,b),resolveDir:import.meta.dirna
 h=h.slice(0,a)+js+h.slice(b);
 h=h.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/,'');if(h.includes('cdn.jsdelivr'))throw Error('sobrou site de fora');
 let o='',i=0;for(const m of h.matchAll(/<style>([\s\S]*?)<\/style>/g)){o+=h.slice(i,m.index)+'<style>'+(await transform(m[1],{...O,loader:'css'})).code+'</style>';i=m.index+m[0].length}h=o+h.slice(i);
+{const i=h.indexOf('<script>\n// ABERTURA')+8,j=h.indexOf('</script>',i);if(i<8)throw Error('abertura');h=h.slice(0,i)+(await transform(h.slice(i,j),{...O,loader:'js'})).code+h.slice(j)}
 await mkdir('public',{recursive:true});await writeFile('public/index.html',h);
-for(const f of ['modelos.json','movimentos.json','mapa.webp','arte.json'])await writeFile('public/'+f,await pega(f));
+await mkdir('public/abre',{recursive:true});
+for(const f of ['modelos.json','movimentos.json','mapa.webp','arte.json',...['pintor.webp','logo.webp','pintor.mp4','entra.mp4',...[1,2,3,4,5,6,7,8].map(n=>`f${n}.mp4`)].map(n=>'abre/'+n)])await writeFile('public/'+f,await pega(f));
 await writeFile('public/versao.json',JSON.stringify({v:VJ}));await writeFile('public/conexao.html',await readFile(new URL('conexao.html',import.meta.url)));
 console.log('pronto',h.length);

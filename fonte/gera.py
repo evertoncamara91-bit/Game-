@@ -3,9 +3,9 @@ import os;P=os.path.dirname(os.path.abspath(__file__))+'/';R_=os.path.dirname(P[
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
-rep("<title>Lida: vida no campo</title>","<title>Maré Brava</title>")
+rep("<title>Lida: vida no campo</title>","<title>Degola</title>")
 s=re.sub(r'<meta name="claude:search" content="[^"]*">','<meta name="claude:search" content="Jogo 3D de pirata em mundo aberto, no navegador. A pessoa anda por uma cidade portuária low poly, sobe a bordo de um navio, pega o timão, navega pela baía, sobe o rio até o rancho, atira com os canhões e procura o tesouro numa ilha.">',s,1)
-rep("<h1>Lida</h1><p id=\"msg\">Um rancho, um cavalo e um vale inteiro de serviço.</p>","<h1>Maré Brava</h1><p id=\"msg\">Um porto, um navio e um mar inteiro pela frente.</p>")
+rep("<h1>Lida</h1><p id=\"msg\">Um rancho, um cavalo e um vale inteiro de serviço.</p>","<h1>Degola</h1><p id=\"msg\">Um porto, um navio e um mar inteiro pela frente.</p>")
 rep("Montando o rancho…</button>","Montando o porto…</button>");rep("'Montando o rancho… '","'Montando o porto… '");rep("'Começar a lida'","'Ir para o porto'");rep("'Apagar o rancho atual?'","'Apagar este jogo?'")
 rep("const KEY='lida_v1'","const KEY='mare_v1'")
 rep("const tot=4549212","const tot="+str(os.path.getsize(R_+'arte.json')))
@@ -902,5 +902,15 @@ rep("quadro(dt);pinta(dt)}requestAnimationFrame(laco)","quadro(dt);pintaB(n,dt)}
 rep("${tlJJ()}${tl('martelo','Encher o alforje'","${tlJJ()}<button class=\"t\" data-bat=\"1\">${ic('sol')}<span>Bateria</span><span class=\"pr\">${EC.on?'economia':'mais liso'}</span></button>${tl('martelo','Encher o alforje'")
 rep("if(D.jj)return abreJJ();","if(D.jj)return abreJJ();if(D.bat){trocaB_();desenha();return}")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,EC,ritmoB,pulaB,pintaB,trocaB_,")
+# ===== abertura: filme na carga, DEGOLA, pintor e pinceladas (30/12/2026) =====
+import json as _j;AB=_j.load(open(P+'abertura.json'));rep("</head><body>","</head><body>"+open(P+'abertura.html').read().replace('/*BAT*/',_j.dumps(AB['bat'],separators=(',',':'))).replace('/*TZ*/',str(AB['tz'])))
+rep("if(!window.__para&&pulaB(n,ult))","if(!window.__para&&(paraA()||pulaB(n,ult)))")
+rep("carregaMov();\nconst TAPA=","// com a abertura na tela o mundo só desenha os primeiros quadros (o bastante para conferir a imagem) e descansa\nlet abQ=0;const paraA=()=>{const a=window.ABR;return!!a&&a.on&&!a.vivo&&++abQ>14};\ncarregaMov();\nconst TAPA=")
+rep("try{AC=new(window.AudioContext||window.webkitAudioContext)()}","try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}")
+rep("$('pronto').onclick=fechaCria;","$('pronto').onclick=()=>CRI&&CRI.ini&&window.ABR?ABR.branco(fechaCria):fechaCria();")
+rep("S.fez.nasc=1;naPraia()","S.fez.nasc=1;noCaisN()")
+rep("window.pronto=true;$('go').disabled=false;","window.pronto=true;if(window.ABR)ABR.jogo={save:temSave,som:()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();acorda()}catch(e){}},continua:()=>S.per?comeca():abreCria(true),novo:()=>{if(temSave){S=NOVO();temSave=false;ARV.forEach(a=>porArv(a,1));refazGado();refazRoca();refazCon();refazBichos();verObras()}abreCria(true)}};$('go').disabled=false;")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,noCaisN,pierN,")
+rep("if(location.hash==='#debug')window.__g=","if(/^#debug/.test(location.hash))window.__g=")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
