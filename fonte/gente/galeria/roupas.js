@@ -6,8 +6,8 @@ const so=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],mi=(a,b,t=.5)=>[0,1,2]
 const COL=['hips','spine','spine-1','chest','chest-1','neck','head'];
 // tabela por linha: valor contínuo entre linhas dadas
 const tab=(T,u)=>{let i=0;while(i<T.length-2&&u>T[i+1][0])i++;const[a,x]=T[i],[b,y]=T[i+1];return mix(x,y,lim((u-a)/(b-a)))};
-function abre(M,f){
- const os=Object.fromEntries(M.ossos.map(o=>[o.n,o])),J=n=>os[n].a,F=[],C={M,f,F,peca:'',J,some:[],cobre:[],grosso:0,arma:[],pinta:{},sola:0},k=M.X[M.grade[8][0]][1]/1.432;C.k=k;
+function abre(M,f,leve){
+ const os=Object.fromEntries(M.ossos.map(o=>[o.n,o])),J=n=>os[n].a,F=[],C={M,f,F,leve,peca:'',J,some:[],cobre:[],grosso:0,arma:[],pinta:{},sola:0},k=M.X[M.grade[8][0]][1]/1.432;C.k=k;
  // ---------- costura
  const pt=(p,w)=>({p,w}),face=(c,...v)=>{F.push({c,v,g:C.peca})},esp=v=>v.map(x=>pt([-x.p[0],x.p[1],x.p[2]],x.w.map(([b,w,s])=>[b.replace(/\.[LR]$/,m=>m==='.L'?'.R':'.L'),w,s])));
  const quad=(c,a,b,d,e)=>{const l=(x,y)=>H(...so(x.p,y.p,-1)),z=(x,y)=>l(x,y)<1e-5;if(z(a,b)&&z(d,e)||z(a,e)&&z(b,d))return;if(z(a,b))return face(c,a,d,e);if(z(b,d))return face(c,a,b,e);if(z(d,e))return face(c,a,b,d);if(z(a,e))return face(c,a,b,d);face(c,a,b,d,e)};
@@ -39,9 +39,9 @@ function abre(M,f){
  const wU=(u,j)=>{const i=min(8,max(0,floor(u))),m=meio(j),om=[0,0,0,0,0,.12,.5,.8,.25,0],s=mix(om[i],om[i+1],u-i)*(m>=4&&m<=6?1:m===3||m===7?.55:0);if(s>.02&&u>=5)return[[j<10?'shoulder.L':'shoulder.R',s,1]];return cad(max(0,mix(VP[i],VP[i+1],u-i)))};
  const FURO=[[7,4],[6.5,4],[6,4],[5.5,4],[5,4],[5,5],[5,6],[5.5,6],[6,6],[6.5,6],[7,6],[7,5]];
  // o: de, topo(m) = até onde sobe em cada coluna, d(u,m) = folga, cor(u,j), abre(m,u)=true não faz (abertura)
- function tronco(o){const L=[...new Set([...(o.linhas||[2,2.5,3,3.5,4,4.5]),5,5.5,6,6.5,7,7.35,7.7,8,8.4])].filter(u=>u>=o.de).sort((a,b)=>a-b),tp=o.topo||(()=>8),dd=(u,m)=>typeof o.d==='function'?o.d(u,m):o.d;
+ function tronco(o){const L=[...new Set([...(o.linhas||[2,2.5,3,3.5,4,4.5]),5,5.5,6,6.5,7,7.35,7.7,8,8.4])].filter(u=>u>=o.de&&(!leve||u===o.de||u%1===0&&u!==3||u>8)).sort((a,b)=>a-b),pas=leve?2:1,tp=o.topo||(()=>8),dd=(u,m)=>typeof o.d==='function'?o.d(u,m):o.d;
   const R=L.map(u=>J20.map(j=>{const m=meio(j),U=min(u,tp(m,j)),e=dd(U,m),q=pT(U,j,e);if(o.dobra)q[2]+=0;return pt(q,wU(U,j))}));
-  for(let i=0;i<R.length-1;i++)for(let j=0;j<20;j++){const n=(j+1)%20,m=min(meio(j),meio(n)),u=L[i],mm=max(meio(j),meio(n));if(m>=4&&mm<=6&&u>=5&&u<7)continue;if(o.abre&&o.abre(m,u,j)||o.oco&&mm>=4&&u>=4.5&&u<7)continue;quad(typeof o.cor==='function'?o.cor(u,j,m):o.cor||'base',R[i][j],R[i][n],R[i+1][n],R[i+1][j])}
+  for(let i=0;i<R.length-1;i++)for(let j=0;j<20;j+=pas){const n=(j+pas)%20,m=min(meio(j),meio(n)),u=L[i],mm=max(meio(j),meio(n));if(m>=4&&mm<=6&&u>=5&&u<7)continue;if(o.abre&&o.abre(m,u,j)||o.oco&&mm>=4&&u>=4.5&&u<7)continue;quad(typeof o.cor==='function'?o.cor(u,j,m):o.cor||'base',R[i][j],R[i][n],R[i+1][n],R[i+1][j])}
   const furo=FURO.map(([u,j])=>pt(pT(u,j,dd(u,j)),wU(u,j)));const gola=J20.map(j=>{const m=meio(j),U=tp(m,j);return pt(pT(U,j,dd(U,m)),wU(U,j))});
   return{R,L,furo,gola,base:R[0],d:dd}}
  // beirada grossa: a borda vira para dentro
@@ -59,13 +59,14 @@ function abre(M,f){
  const eixo=t=>{const s=t*lt;return s<l1?[so(S,d1,s),d1]:[so(E,d2,s-l1),d2]},rB=t=>{const[c,d]=eixo(t);let r=0;for(const p of BR){const v=so(p,c,-1),h=dt(v,d);if(abs(h)<.035*k)r=max(r,H(...so(v,d,-h)))}return r||.045*k},rL=t=>(rB(max(0,t-.07))+rB(t)*2+rB(min(1,t+.07)))/4,wB=t=>{const s=t*lt,e=(s-l1)/(.09*k)+.5;return e<=0?[['upper_arm.L',lim(.45+s/(.1*k)),1]]:[['forearm.L',lim(e),1]]};
  const aB=(t,r,o={})=>{const[c,d]=eixo(t),D=nz(mi(d1,d2,lim((t*lt-l1)/(.08*k)+.5))),F0=nz(so([0,0,1],D,-D[2])),U=cr(F0,D),w=o.w||wB(t);return Array.from({length:o.n||12},(_,i)=>{const n=o.n||12,a=(i+1)*2*PI/n,R=(typeof r==='function'?r(i):r);return pt(so(so(c,U,cos(a)*R),F0,sin(a)*R),w)})};
  // folga: [[t, folga]]; dobras: tamanho da ruga
- function manga(furo,o){const T=(o.T||[.13,.27,.4,.5,.58,.7,.82,.92]).filter(t=>t<o.fim-.045).concat(o.fim),BS=T.map(t=>rL(t)),R=[furo];T.forEach((t,n)=>{const g=tab(o.folga,t);R.push(aB(t,()=>BS[n]+g*k))});tubo(o.oco?R.slice(2):R,o.cor||'base');const u=R[R.length-1];for(const q of R.slice(1))BR.push(...q.map(v=>v.p));if(!o.solta)debruF(u,o.dentro||'sombra',.02*k);return u}
+ function manga(furo,o){const T=(o.T||[.13,.27,.4,.5,.58,.7,.82,.92]).filter((t,i)=>t<o.fim-.045&&(!leve||i%2)).concat(o.fim),BS=T.map(t=>rL(t)),R=[furo];T.forEach((t,n)=>{const g=tab(o.folga,t);R.push(aB(t,()=>BS[n]+g*k))});tubo(o.oco?R.slice(2):R,o.cor||'base');const u=R[R.length-1];for(const q of R.slice(1))BR.push(...q.map(v=>v.p));if(!o.solta)debruF(u,o.dentro||'sombra',.02*k);return u}
  const punho=(t0,t1,g0,g1,c,o={})=>{const n=o.n||12,a=aB(t0,rB(t0)+g0*k*.4,{n}),b=aB(t0,rB(t0)+g0*k,{n}),e=aB(t1,rB(t1)+g1*k,{n}),i=aB(t1,rB(t1)+g1*k*.35,{n});tubo([a,b,e,i],c);BR.push(...b.map(v=>v.p),...e.map(v=>v.p));return e};
  // ---------- detalhes
- const bola=(p,n,r,w,c,h=.5,s=6)=>{n=nz(n);const a=nz(cr(n,abs(n[1])>.9?[1,0,0]:[0,1,0])),b=cr(n,a),an=(R,l,g=0)=>Array.from({length:s},(_,i)=>{const t=(i+g)*2*PI/s;return pt(so(so(so(p,a,cos(t)*R),b,sin(t)*R),n,l),w)}),A=an(r,-r*.3),B=an(r,r*h*.6),D=an(r*.55,r*h);tubo([A,B,D],c);face(c,...D)};
+ // leve = de longe: sem botão, cordão, laço e pesponto
+ const bola=(p,n,r,w,c,h=.5,s=6)=>{if(leve)return;n=nz(n);const a=nz(cr(n,abs(n[1])>.9?[1,0,0]:[0,1,0])),b=cr(n,a),an=(R,l,g=0)=>Array.from({length:s},(_,i)=>{const t=(i+g)*2*PI/s;return pt(so(so(so(p,a,cos(t)*R),b,sin(t)*R),n,l),w)}),A=an(r,-r*.3),B=an(r,r*h*.6),D=an(r*.55,r*h);tubo([A,B,D],c);face(c,...D)};
  const caixa=(p,n,up,la,al,g,w,c,o={})=>{n=nz(n);const U=nz(so(up,n,-dt(up,n))),X=cr(U,n),k2=o.b??1,L=[[-1,1],[1,1],[k2,-1],[-k2,-1]],A=L.map(([x,y])=>pt(so(so(p,X,x*la/2),U,y*al/2),w)),B=A.map(v=>pt(so(v.p,n,g),v.w));face(c,...B);liga(A,B,c)};
  // fita chata: caminho [[p,normal,largura,peso]], com grossura
- const fita=(L,c,g=.006,o={})=>{const n=L.length,sec=L.map(([p,nn,la,w],i)=>{const t=o.t?o.t:nz(so(L[min(n-1,i+1)][0],L[max(0,i-1)][0],-1)),N=nz(so(nn,t,-dt(nn,t))),s=cr(t,N);return[[1,1],[1,0],[-1,0],[-1,1]].map(([x,y])=>pt(so(so(p,s,x*la/2),N,y*g),w))});tubo(sec,c);face(c,...sec[0]);face(c,...sec[n-1]);return sec};
+ const fita=(L,c,g=.006,o={})=>{if(leve&&c!=='base')return[];const n=L.length,sec=L.map(([p,nn,la,w],i)=>{const t=o.t?o.t:nz(so(L[min(n-1,i+1)][0],L[max(0,i-1)][0],-1)),N=nz(so(nn,t,-dt(nn,t))),s=cr(t,N);return[[1,1],[1,0],[-1,0],[-1,1]].map(([x,y])=>pt(so(so(p,s,x*la/2),N,y*g),w))});tubo(sec,c);face(c,...sec[0]);face(c,...sec[n-1]);return sec};
  // ponto da superfície do tronco na coluna j (pode ser quebrada) e linha u
  const sT=(u,j,d)=>{const a=floor(j),t=j-a,A=pT(u,(a+20)%20,d),B=pT(u,(a+21)%20,d);return mi(A,B,t)},nT=(u,j)=>{const a=sT(u,j,0),b=sT(u,j,.05);return nz(so(b,a,-1))};
  // ponto na frente de um anel qualquer (y, ângulo) por cima de tudo que já foi vestido

@@ -7,5 +7,5 @@ function barraR(e,pai){const b=document.createElement('div'),p=document.createEl
  b.addEventListener('pointermove',t=>{if(t.pointerId!==id)return;const m=med();e.scrollTop=s0+(yN(t)-g0)/m.cur*m.vai});for(const k of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,t=>{if(t.pointerId===id){id=null;b.classList.remove('peg')}});
  e.addEventListener('scroll',poe,{passive:true});new MutationObserver(()=>requestAnimationFrame(poe)).observe(e,{childList:true});new ResizeObserver(poe).observe(e);poe();return poe}
 barraR($('pec'),$('pe'));
-// Todo mundo nasce civil: roupa de pirata (casaca de abas, três pontas) é identidade de quem vira pirata, não se escolhe aqui
-const civil=p=>{if(p.tp===5)p.tp=2;if(p.ch===6)p.ch=1;return p};
+// Todo mundo nasce civil, com a roupa nova: a de pirata vem com a profissão
+const civil=p=>migraR(p);

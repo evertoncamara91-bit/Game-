@@ -20,7 +20,7 @@ async def main():
         await v("()=>{for(let i=0;i<9;i++)document.querySelector('[data-ps=\"ori:1\"]').click();const i=document.querySelector('[data-x=ida]');i.value=80;i.dispatchEvent(new Event('input',{bubbles:true}))}");ok('idade e origem',await v("__g.CRI.p.ida===80&&__g.CRI.p.ori>=0&&__g.CRI.p.ori<7"))
         malha="()=>{"+Q+"const a=__g.EU.av.M.R;let s=0;for(let i=0;i<a.length;i++)s+=a[i]*(i%7+1);return s}"
         for sx,nm in ((1,'nela'),(0,'nele')):
-            await aba('ident');await v("s=>{document.querySelectorAll('#pec .gp button')[s?1:0].click()}",sx);ok('troca de pessoa '+nm,await v("__g.CRI.p.sx")==sx)
+            await aba('ident');await v("s=>{document.querySelectorAll('#pec .gr button')[s?1:0].click()}",sx);ok('troca de pessoa '+nm,await v("__g.CRI.p.sx")==sx)
             await aba('corpo');m0=await v(malha);ruim=[]
             for k in await v("__g.KCO"):
                 await v("k=>{__g.CRI.p[k]=0}",k);z=await v("()=>{__g.vestir();return 1}");z=await v(malha)
@@ -46,11 +46,11 @@ async def main():
         r0=await v("__g.CRI.p.nome");await v("()=>document.querySelector('[data-fz=sorte]').click()");ok('sortear a região não muda o nome',await v("__g.CRI.p.nome")==r0)
         c0=await v("[__g.CRI.zo,__g.CRI.py,__g.CRI.r]");await v("()=>{const c=document.getElementById('c'),e=(t,id,x,y)=>c.dispatchEvent(new PointerEvent(t,{pointerId:id,clientX:x,clientY:y,bubbles:true}));e('pointerdown',1,150,150);e('pointermove',1,210,150);e('pointerup',1,210,150);e('pointerdown',1,150,150);e('pointermove',1,150,210);e('pointerup',1,150,210);e('pointerdown',1,150,200);e('pointerdown',2,200,200);e('pointermove',2,290,200);e('pointerup',1,0,0);e('pointerup',2,0,0)}");c1=await v("[__g.CRI.zo,__g.CRI.py,__g.CRI.r]");ok('arrastar gira e sobe, dois dedos aproximam',c1[0]<c0[0] and c1[1]>c0[1] and c1[2]!=c0[2],(c0,c1))
         await aba('cabelo');ok('barba e cor da barba ficam com o cabelo',await v("()=>{const h=[...document.querySelectorAll('#pec h3')].map(e=>e.textContent);return h.includes('Barba')}"))
-        await aba('roupa');ok('não há conjunto pronto nem roupa de pirata',await v("()=>!document.querySelector('#pec .fila')&&!document.querySelector('#pec [data-i=\"0\"] [data-v=\"5\"]')"))
+        await aba('roupa');
         L=await v("['#cnome','#pronto','#pe','#dado','#desf','#olho','#abas'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})");ok('tudo cabe na tela',all(a[0]>=0 and a[1]>=0 and a[2]<=W and a[3]<=H+1 for a in L),L)
-        await v("()=>{const p=__g.CRI.p;Object.assign(p,{xnc:7,xql:-4,xci:5,xom:3,cb:0x9a938a});__g.CRI.ini=false;p.ch=1;__g.vestir()}");f=await v("()=>JSON.stringify(__g.fichaA(__g.CRI.p,{}))");al=await v("__g.CRI.p.al")
+        await v("()=>{const p=__g.CRI.p;Object.assign(p,{xnc:7,xql:-4,xci:5,xom:3,cb:0x8f8a84});__g.CRI.ini=false;__g.poeConj(p,3);__g.vestir()}");f=await v("()=>JSON.stringify(__g.fichaA(__g.CRI.p,{}))");al=await v("__g.CRI.p.al")
         await v("()=>{document.querySelector('[data-ab=ident]').click()}");await pg.fill('#nome','Marina de Souza Lobo');await pg.click('#pronto');await pg.wait_for_function("!document.body.classList.contains('cria')",timeout=20000);await pg.wait_for_timeout(300)
-        ok('Pronto guarda nome, rosto e roupa',await v("__g.S.per.nome==='Marina de Souza Lobo'&&__g.S.per.xnc===7&&__g.S.per.ch===1&&__g.S.per.ida===80"))
+        ok('Pronto guarda nome, rosto e roupa',await v("__g.S.per.nome==='Marina de Souza Lobo'&&__g.S.per.xnc===7&&__g.S.per.ch===7&&__g.S.per.ra>0&&__g.S.per.ida===80"))
         ok('os outros jogadores recebem a mesma pessoa',await v("f=>JSON.stringify(__g.fichaA(__g.FICHA(__g.fichaJ()),{}))===f",f) and await v("__g.fichaJ().al")==al)
         ok('valor absurdo vindo da rede não estica ninguém',await v("()=>{const a=JSON.stringify(__g.fichaA(__g.FICHA({xnc:9999}),{})),b=JSON.stringify(__g.fichaA(__g.FICHA({xnc:10}),{}));return a===b}"))
         ok('pessoa antiga, sem as medidas, continua igual',await v("()=>__g.fichaA(__g.FICHA({tp:1}),{})[0].rx===null"))

@@ -5,7 +5,7 @@ from pt import *
 JS=r"""async()=>{const g=__g,S=g.S,R=[],ok=(t,c,x='')=>R.push([t,!!c,String(x)]);window.__para=true;g.comeca();S.h=10;S.cli={k:'sol',h:9999};S.chuva=0;S.gado.length=0;S.bic.length=0;S.cav.x=-190;S.cav.z=-190;
 const q=(n=3,f)=>{for(let i=0;i<n;i++){S.fome=S.sede=S.ene=90;g.quadro(1/30);g.corpoTeste();f&&f(i)}},vai=(x,z,r=0)=>{S.mont=false;S.eu.x=x;S.eu.z=z;S.eu.r=r;g.J.x=g.J.y=0;q(6)},t=()=>g.atual&&g.atual.t,a=()=>g.EU.av,puxa=(L,re)=>L.find(a=>re.test(a.t));
 const M=Object.values(g.MOVI);ok('todos os movimentos chegaram',M.length===83&&g.movOk,M.length);ok('nenhum número quebrado',M.every(c=>c.v.every(Number.isFinite)));
-ok('todo mundo com o corpo novo',[...g.AVS].every(o=>o.av&&o.av.M.tri>900&&o.av.M.tri<2200)&&!g.EU.ms.some(m=>m.parent===g.EU.pE),[...g.AVS].map(o=>o.av.M.tri).join().slice(0,60));
+ok('todo mundo com o corpo novo',[...g.AVS].every(o=>o.av&&o.av.M.tri>900&&o.av.M.tri<7000)&&!g.EU.ms.some(m=>m.parent===g.EU.pE),[...g.AVS].map(o=>o.av.M.tri).join().slice(0,60));
 // andar: o quadril não dá tranco
 vai(-20,150);g.J.y=.42;q(30);let mx=0,y0=null;q(60,()=>{const y=a().P[1];if(y0!=null)mx=Math.max(mx,Math.abs(y-y0));y0=y});ok('andar sem tranco para cima',mx<.022&&a().src==='walk',mx.toFixed(3)+' '+a().src);
 let fu=9;q(40,()=>{for(let i=1;i<a().Y.length;i+=3)fu=Math.min(fu,a().Y[i])});ok('o pé não afunda no chão',fu>-.05,fu.toFixed(3));

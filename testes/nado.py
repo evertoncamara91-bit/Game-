@@ -15,7 +15,7 @@ P.x=-20;g.CAM.yaw=Math.PI;g.J.y=1;q(900);ok('volta e sai andando',!na(),'z '+P.z
 // chapéu
 {S.per={...(S.per||{}),nome:'T',sx:0,rs:0,pe:0xd9a074,cab:1,cc:0x3b2416,ol:0x5a3a1e,bb:5,mk:0,po:1,al:1,tp:0,c1:0xb8432a,c2:0x7a4a26,cx:0xe9d9b0,bt:0,c3:0x3f5f86,bo:0x5b3018,ch:1,c5:0xd9b06c,ln:1,c4:0xe9b93f};S.chp=null;vai(-14,zf-14);q(8);ok('chapéu na cabeça em terra',!S.chp);vai(-14,zf+3);q(3);ok('chapéu cai na água',!!S.chp);g.CAM.yaw=.6;g.CAM.d=6;q(50);foto();ok('oferece pegar o chapéu',g.atual&&g.atual.t==='Pegar o chapéu',g.atual&&g.atual.t);P.x+=9;q(20);const d=Math.hypot(S.chp.x-P.x,S.chp.z-P.z);ok('chapéu fica boiando para trás',d>4&&(!g.atual||g.atual.t!=='Pegar o chapéu'),d.toFixed(1));P.x=S.chp.x+1;P.z=S.chp.z;q(8);if(g.atual)g.atual.f();q(5);ok('pegou o chapéu',!S.chp)}
 // chapéu de bandido
-{S.band=S.dia+9;const X=g.CB.x+30,Z=g.CB.z+22,b=g.mkBandido(X,Z,{chefe:1});vai(X+3,Z);S.vida=100;q(5);b.vida=1;g.fere(b,50,{x:1,z:0});q(70);const c0=S.per.ch;vai(b.x+.6,b.z);q(60);if(g.atual&&/chapéu/.test(g.atual.t))g.atual.f();q(5);ok('usa o chapéu do bandido',S.per.ch===2&&c0===1&&!S.chp,c0+' > '+S.per.ch+' '+(g.atual&&g.atual.t))}
+{S.band=S.dia+9;const X=g.CB.x+30,Z=g.CB.z+22,b=g.mkBandido(X,Z,{chefe:1});vai(X+3,Z);S.vida=100;q(5);b.vida=1;g.fere(b,50,{x:1,z:0});q(70);const c0=S.per.re;vai(b.x+.6,b.z);q(60);if(g.atual&&/chapéu/.test(g.atual.t))g.atual.f();q(5);ok('usa o chapéu do bandido',S.per.ch===7&&S.per.re!==c0&&g.tiraR(S.per.re)[0]==='feltro'&&!S.chp,c0+' > '+S.per.re+' '+(g.atual&&g.atual.t))}
 // rio e ponte
 {const x=g.rioX?g.rioX(40):86+24*Math.sin(40/48)+9*Math.sin(40/19);vai(x,40);q(20);ok('rio: nada',na()===fundo(x,40)>1.1,'fundo '+fundo(x,40).toFixed(1))}
 // cais

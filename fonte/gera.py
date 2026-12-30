@@ -670,7 +670,9 @@ rep("if(INI.st!=='caca')return false;const x=INI.x-p.x","if(alvoF(p,dx,dz,tp))re
 rep("const ICA=[","const ICA=[[/^Abordar/,'golpe'],[/Arrombar o banco/,'gazua'],")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,get DU(){return DU},abreDu,tocaDu,podeAb,aborda,tomaN,mandaT,diaV,FOR,forteV,balaF,venceF,cabeF,acoesBc,")
 # ===== gente low poly e movimentos gravados (29/12/2026) =====
-rep("const LB=.285,LA=.268;","const LB=.285,LA=.268;\n"+open(P+'gente/corpo.js').read().replace("require('./corpo.js')","null")+"\nconst LP=globalThis.LP;\n"+open(P+'avatar.js').read())
+_g=lambda n:open(P+'gente/'+n+'.js').read()
+ROUPA_=_g('roupas').replace("require('./corpo.js')","null")+"\n"+_g('pecas').replace("require('./roupas.js')","null")+"\nconst LR=globalThis.LR;\nconst {CAT:CATR,CONJ:CONJR}=(()=>{"+_g('galeria/catalogo').replace('export ','')+"\nreturn{CAT,CONJ}})();\n"
+rep("const LB=.285,LA=.268;","const LB=.285,LA=.268;\n"+open(P+'gente/corpo.js').read().replace("require('./corpo.js')","null")+"\nconst LP=globalThis.LP;\n"+ROUPA_+open(P+'avatar.js').read()+open(P+'veste.js').read())
 i_=s.index("  const me=(ks,pai,x=1,y=1,z=x)=>{const m=new THREE.Mesh(gp(ks");j_=s.index("  o.bE.position.x=(f?.186:.222)*w;")
 s=s[:i_]+"""  const me=(ks,pai,x=1,y=1,z=x)=>{ks=ks.filter(Boolean);if(!ks.length)return;const m=new THREE.Mesh(gp(ks,pal,p.ch,guarda),o.mat);m.scale.set(x,y,z);m.castShadow=m.receiveShadow=true;pai.add(m);o.ms.push(m);return m};
   me([p.ch<6&&CHAP[p.ch]],o.c,f?.965:1);me((ex.b||[]).filter(k=>k!=='lenco'),o.b,w*1.08);o.saia=null;fazAv(o);
@@ -959,5 +961,28 @@ rep(":move(dt);nado(dt);",":move(dt);solidoH();nado(dt);")
 rep("const CABS=['',","const CABL=[0,1,2,3,4,5,13,14,15,16,6,7,8,9,10,11],CABS=['',")
 rep("cab:e(sx?[3,5,6,6,7,8,9,10,11]:[1,1,2,3,4,5])","cab:e(sx?[3,5,6,7,8,9,10,11,13,14,15,16]:[1,1,2,3,4,5,13,14,15])")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,solidoH,raioH,balanA,CABL,vesteEU(){veste(EU,S.per)},comPose(f){const L=corpoT(.03,scene),r=f();for(const a of L)soltaA(a);return r},")
+# ===== roupa nova em todo mundo e o criador novo (30/12/2026) =====
+rep("cb:-1,","cb:-1,"+','.join(k+':0' for k in 'ra rb rc rd rk rg rf re rj rh ri'.split())+",")
+rep("PELES=[0xf3cda8,0xe8b88c,0xd9a074,0xc4875a,0xa56c42,0x87532f,0x673c22,0x4a2a18],CABC=[0x17110e,0x3b2416,0x5e3a1e,0x8a5a2c,0xb9803a,0xe0b562,0xa8441e,0x7a1f1a,0x8f8a84,0xe6e0d4]","PELES=PELE_,CABC=CABE_")
+rep("const EUF=()=>FICHA(S.per||{bb:5,cc:0x2b1c14}),","const EUF=()=>fichaEu(),")
+s=s.replace("FICHA(S.per||{bb:5,cc:0x2b1c14})","fichaEu()")
+rep("me([p.ch<6&&CHAP[p.ch]],o.c,f?.965:1);","if(ex.habito)me([p.ch<6&&CHAP[p.ch]],o.c,f?.965:1);")
+rep("const g=p.ch===6?chap6(p):gp([CHAP[p.ch]],palF(p));g.computeBoundingBox();","const g=chapR(p);g.computeBoundingBox();")
+rep("S.per={...p,ch:c.p.ch,c5:c.p.c5};","S.per=pegaCabR({...S.per,...p},c.p);")
+rep("const f={};for(const q in FICHA())if(Number.isFinite(o.f?.[q]))f[q]=q==='al'?cl(o.f[q],.85,1.15):o.f[q];","let f={};for(const q in FICHA())if(Number.isFinite(o.f?.[q]))f[q]=q==='al'?cl(o.f[q],.85,1.15):o.f[q];f=limpaR(f);")
+# painel antigo, fotos antigas e escolha de cor livre saem
+_a=s.index("const temC2=p=>");_b=s.index("const hx=v=>",_a);s=s[:_a]+s[_b:]
+_a=s.index("function painelC(rola){const p=CRI.p,y=");_b=s.index("const TMR=112",_a);s=s[:_a]+s[_b:]
+_a=s.index("function umaMini([c,q,v]){");_b=s.index("$('pec').addEventListener('click'",_a);s=s[:_a]+s[_b:]
+rep("if(!b||cliqueC(b))return;const q=CRI.L[b.parentElement.dataset.i];poe(q.k,+b.dataset.v,!!q.c)});","if(b)cliqueC(b)});")
+_a=s.index("$('pec').addEventListener('input',e=>{");_b=s.index("$('abas').addEventListener",_a);s=s[:_a]+"$('pec').addEventListener('input',e=>{entraC(e.target)});\n"+s[_b:]
+rep("i<2&&c.fila.length;i++)umaMini(c.fila.shift())","i<2&&c.fila.length;i++)umaFoto(c.fila.shift())")
+rep("identC(CRI.p);if(MI.on)guarda();","identC(CRI.p);EU.armR='';if(MI.on)guarda();")
+rep("""`<button class="r" data-ab="${k}" aria-label="${n}" aria-selected="${k===CRI.ab}">${ic(i)}</button>`""","""`<button data-ab="${k}" aria-label="${n}" aria-selected="${k===CRI.ab}">${ic(i)}<span>${n.split(' ')[0]}</span></button>`""")
+rep("des=min(.48,430/w)*.5+.012","des=min(.56,500/w)*.5")
+# armas por cima (ou por baixo) da roupa certa
+_a=s.index("cinto.visible=coldre.visible=S.arm.tem.includes('revolver');");_b=s.index("noCol.visible=",_a);s=s[:_a]+"""{const q=(S.arm.tem.includes('revolver')?'r':'')+(S.arm.tem.some(k=>LONGA[k])?'l':'');if((EU.armR||'')!==q){EU.armR=q;fazAv(EU)}}cinto.visible=band.visible=false;const ANC=EU.av.M.anc||{};coldre.visible=!!ANC.coldre;coldre.children[0].visible=false;if(ANC.coldre)coldre.position.set(ANC.coldre[0]*.96,ANC.coldre[1]+.035,ANC.coldre[2]+.01);vesteW(k);if(ANC.costas!=null)for(const w in COSW)if(COSW[w].visible)COSW[w].position.z+=min(.03,ANC.costas+.175);if(ANC.lado)for(const w in CINT)if(CINT[w].visible&&CINT[w].parent===EU.q){const p=CINT[w].position;p.x*=max(1,(ANC.lado+.025)/.222)}"""+s[_b:]
+rep("noCol.visible=!(MI.on&&k==='revolver')","noCol.visible=!ANC.casaca&&!(MI.on&&k==='revolver')")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,LUR,LUK,LUDE,CATR,CONJR,tiraR,poR,roupaA,migraR,limpaR,fichaEu,poeConj,roupaPara,sorteiaR,FOTR,coldre,COSW,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

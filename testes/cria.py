@@ -29,13 +29,19 @@ async def main():
             for i in range(14): await J("__g.quadro(.03)")
             if len(sys.argv)>1: await pg.screenshot(path=f"{sys.argv[1]}_{w}.png")
             if w>h:
-                ok('não há casaca de pirata para escolher',await J("!document.querySelector('#pec [data-i=\"0\"] [data-v=\"5\"]')&&document.querySelectorAll('#pec [data-i=\"0\"] button').length===5"))
-                ok('sorteio nunca dá pirata',await J("[...Array(400)].every(()=>{const p=__g.sorteia();return p.tp<5&&p.ch<6})"))
-                ok('quem tinha roupa de pirata abre como civil',await J("(()=>{const p=__g.civil({tp:5,ch:6});return p.tp===2&&p.ch===1})()"))
-                ok('não há chapéu de três pontas nem conjunto pronto',await J("__g.CRI.L.every(q=>q.k!=='pr'&&(q.k!=='ch'||!q.v.includes(6)))"))
+                ok('sorteio sempre sai com roupa nova, do sexo certo',await J("[...Array(300)].every(()=>{const p=__g.sorteiaC_(),L=__g.roupaA(p,{});return p.ra>0&&p.rd>0&&L.every(q=>__g.CATR[q[0]][1].includes(p.sx?'m':'h'))&&(p.ch===(p.re?7:0))})"))
+                ok('quem tinha roupa antiga abre com a nova',await J("(()=>{const p=__g.civil(__g.FICHA({tp:5,ch:6,pe:0x87532f,cc:0x7a1f1a}));return p.ra>0&&p.rc>0&&p.ch===7&&[0xf0c8a4,0xdba67c,0xbf8860,0x94644a,0x6b4838,0x4e372d].includes(p.pe)})()"))
+                ok('não existe escolher cor livre',await J("!document.querySelector('#cria input[type=color]')"))
+                ok('Conjuntos vem primeiro e fechado',await J("document.querySelector('#pec').firstElementChild.dataset.gv==='conj'&&!document.querySelector('.gd')"))
+                await J("document.querySelector('[data-ga=conj]').click()");ok('o menu desce com os conjuntos',await J("document.querySelectorAll('[data-gv=conj] .gd button').length>=8"))
+                ok('todo conjunto veste inteiro',await J("(()=>{const g=__g;return g.CONJR.every((c,i)=>{const p=g.poeConj({...g.CRI.p,sx:c[1]==='m'?1:0},i);return g.roupaA(p,{}).map(q=>q[0]).sort().join()===Object.keys(c[5]).sort().join()})})()"))
+                for k in ('ra','rd','rf','re'):
+                    ok('compartimento '+k+' abre, troca a peça e a cor',await J("k=>{const g=__g,q=s=>document.querySelector(s);q(`[data-ga=${k}]`).click();const b=[...document.querySelectorAll('.gv.ab .gr button')].filter(b=>!b.dataset.es.endsWith(':0')&&b.getAttribute('aria-pressed')==='false')[0];b.click();const a=g.CRI.p[k],c=[...document.querySelectorAll('.gv.ab .ti button')].find(b=>b.getAttribute('aria-pressed')==='false');if(c)c.click();return a>0&&(!c||g.CRI.p[k]!==a)&&document.querySelectorAll('.gv.ab').length===1&&g.EU.av.M.MX!==undefined}",k))
+                ok('sem chapéu tira o chapéu',await J("(()=>{const g=__g;document.querySelector('.gv.ab .gr button').click();return g.CRI.p.re===0&&g.CRI.p.ch===0})()"))
+                ok('trocar de homem para mulher e voltar mantém tudo vestido',await J("(()=>{const g=__g,p=g.CRI.p;for(let i=0;i<18;i++){g.poeConj(p,i);p.sx=g.CONJR[i][1]==='m'?1:0;for(let n=0;n<2;n++){g.roupaPara(p,1-p.sx);const L=g.roupaA(p,{});if(!p.ra||!p.rd||L.some(q=>!g.CATR[q[0]][1].includes(p.sx?'m':'h')))return false}}p.sx=0;g.poeConj(p,1);g.vestir();return true})()"))
                 for i in range(14): await J("__g.quadro(.03)")
                 if len(sys.argv)>1: await pg.screenshot(path=f"{sys.argv[1]}_ch.png")
-                await J("document.querySelector('[data-ab=corpo]').click()");await pg.wait_for_timeout(300);await J("(()=>{const p=__g.CRI.p;Object.assign(p,{sx:1,cab:8,bb:0,ch:0,tp:3});__g.vestir();document.querySelector('[data-ab=corpo]').click()})()")
+                await J("document.querySelector('[data-ab=corpo]').click()");await pg.wait_for_timeout(300);await J("(()=>{const p=__g.CRI.p,g_=__g.roupaPara(p,1);Object.assign(p,{cab:8,bb:0});__g.vestir();document.querySelector('[data-ab=corpo]').click()})()")
                 # peito cresce só para a frente; barriga não empurra as costas
                 D="((a,b,sx)=>{const L=[a,b].map(o=>{const[q]=__g.fichaA(__g.FICHA({sx,cab:8,...o}),{});return LP.corpo(q)}),z=L.map(M=>{let c=0,f=0;M.X.forEach((p,i)=>{const n=M.ossos[M.W[i][0]].n;if(/^chest/.test(n)){c=Math.min(c,p[2]);f=Math.max(f,p[2])}});return[c,f]});return[Math.abs(z[0][0]-z[1][0]),z[1][1]-z[0][1]]})"
                 for sx in(0,1):
