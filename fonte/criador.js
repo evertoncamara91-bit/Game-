@@ -23,7 +23,7 @@ function secsC(){const p=CRI.p,g=(n,k,v,z)=>({n,k,v,z}),c=(n,k,v)=>({n,k,c:v}),h
  case'ident':return[g('','sx',[0,1],'corpo'),h(identH)];
  case'corpo':return[{n:'Porte',k:'po',v:[0,1,2],t:['Magro','Médio','Forte']},h(()=>barC('al','Altura',cmC(p),...LIMC.al(p),cmC(p)+' cm')),h(barsC(CORC)),c('Pele','pe',PELES),h(botC(1,1))];
  case'rosto':{const r=REGC.find(r=>r[0]===CRI.rg);return[h(chipsC),...(r?[...(r[0]==='cabeca'?[g('Formato','rs',[0,1,2],'rosto')]:[]),h(barsC(r[2])),...(r[0]==='olhos'?[c('Cor dos olhos','ol',OLC)]:[]),h(botC(1,1))]:[g('Marcas','mk',[0,1,2],'rosto')])]}
- case'cabelo':return[g('Corte','cab',[...CABS.keys()],'cabelo'),c('Cor do cabelo','cc',CABC),...(p.sx?[]:[g('Barba','bb',[0,1,2,3,4,5],'rosto'),...(p.bb?[c('Cor da barba','cb',CABC)]:[])])];
+ case'cabelo':return[g('Corte','cab',CABL,'cabelo'),c('Cor do cabelo','cc',CABC),...(p.sx?[]:[g('Barba','bb',[0,1,2,3,4,5],'rosto'),...(p.bb?[c('Cor da barba','cb',CABC)]:[])])];
  default:return[g('Parte de cima','tp',[0,1,2,3,4],'cima'),c('Camisa','c1',ROUC),...(temC2(p)?[c(p.tp===0?'Colete':p.tp===4?'Corpete':'Casaco','c2',ROUC)]:[]),...(temCx(p)?[c('Detalhes','cx',ROUC)]:[]),g('Parte de baixo','bt',p.sx?[0,1,2,3]:[0,1,2],'baixo'),c(p.bt===3?'Saia':'Calça','c3',ROUC),c('Botas','bo',[0x5b3018,0x2f2019,0x8a4a22,0xa8703a,0x3a3230,0x7a2f3f,0xd8c8a8]),g('Chapéu','ch',CIVCH,'chapeu'),...(p.ch?[c('Cor do chapéu','c5',[0xd9b06c,0xb98548,0x7a4a26,0x3a2a22,0x2a282c,...ROUC])]:[]),{n:'Lenço no pescoço',k:'ln',v:[0,1],t:['Sem','Com']},...(p.ln?[c('Cor do lenço','c4',ROUC)]:[])]}}
 // ---------- mudar
 const guardaC=()=>{const c=CRI,j=JSON.stringify(c.p);if(c.un[c.un.length-1]!==j){c.un.push(j);if(c.un.length>40)c.un.shift()}};

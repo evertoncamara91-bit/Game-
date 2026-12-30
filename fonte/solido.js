@@ -1,0 +1,4 @@
+// ===================== GENTE SÓLIDA (30/12/2026, pedido do dono): ninguém entra em ninguém, nem a roupa =====================
+// A pessoa empurrada é sempre o jogador deste aparelho; cada um faz a sua conta, por isso vale igual para todos na sala.
+const raioH=o=>(o.av&&o.av.M?o.av.M.raio:.26)*(o.g.scale.x||1);
+function solidoH(){const P=S.eu;if(S.mont||S.bordo||CAJ||SBI||CHAO_||PU&&PU.k!=='pulo'||CRI||nadando)return 0;const cena=EU.g.parent,ry=raioH(EU);let n=0;for(const o of AVS){if(o===EU||o===bonM||!o.g.visible||o.g.parent!==cena)continue;const p=o.g.position;let dx=P.x-p.x,dz=P.z-p.z;if(abs(dx)>1.2||abs(dz)>1.2||abs(p.y-EU.g.position.y)>1.3)continue;if(BN.some(b=>b.g===o.g&&b.morto))continue;const m=ry+raioH(o);let d=hypot(dx,dz);if(d>=m)continue;if(d<.01){dx=sin(P.r+1);dz=cos(P.r+1);d=1}const k=min(m-d,.12)/d;P.x+=dx*k;P.z+=dz*k;n++}if(n)bate(P,.3);return n}

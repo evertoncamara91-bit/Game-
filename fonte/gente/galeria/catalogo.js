@@ -42,6 +42,8 @@ aventalCouro:['Avental de couro','h','extra',[c(N.couro,N.couroE,{faixa:N.nogE})
 perneira:['Perneira de couro','h','extra',[c(N.couro,N.couroE),c('#b07a42','#8a5a2c'),c(N.nogE,'#3a2417')],'Vai por cima da calça e guarda a perna do espinho.'],
 embornal:['Embornal','hm','extra',[c('#d8c79c','#b9a676',{faixa:'#a8874e'}),c('#a9835a','#86643f',{faixa:N.nogE}),c(N.musgo,N.musgoE,{faixa:'#a8874e'})],'Sacola de pano atravessada, com a comida do dia.'],
 xale:['Xale de lã','m','extra',[c(N.cinza,N.cinzaE),c(N.ruiva,N.ruivaE),c(N.nog,N.nogE),c(N.azul,N.azulE)],'Lã com franja, para a manhã fria da serra.'],
+cinturao:['Cinturão com coldre','hm','arma',[c(N.nogE,'#3a2417')],''],
+bandoleira:['Bandoleira','hm','arma',[c(N.nogE,'#3a2417')],''],
 lencoPesc:['Lenço de pescoço','hm','extra',[c(N.ruiva,N.ruivaE),c(N.azul,N.azulE),c(N.cru,'#d9cbb0'),c(N.ocre,N.ocreE)],'Enrolado e com nó, no lugar da gravata de renda.'],
 lencoCruz:['Lenço cruzado','m','extra',[c(N.cru,N.ruiva),c(N.cru,N.azul),c(N.ocre,N.nog)],'Cobre os ombros e cruza na frente.'],
 pano:['Pano da costa','m','extra',[c(N.azul,N.giz,{linho:N.giz}),c(N.ruiva,N.giz,{linho:N.giz}),c(N.nog,N.ocre,{linho:N.cru})],'Pano listrado jogado em um ombro só.'],
@@ -59,11 +61,11 @@ export const CONJ=[
 ['Trabalhador','h',3,5,4,{camisa:0,jaqueta:1,comprida:0,toucaH:0,lencoPesc:3,sapatoLaco:1}],
 ['Moça da roça','m',9,0,1,{camisa:1,saia:3,palha:0,sapatoLaco:1}],
 ['Ajudante','m',5,0,4,{camisaX:1,comprida:1,lencoCab:0,bota:0}],
-['Aprendiz','h',5,0,5,{camisaX:2,calcao:5,oculos:0,sapatoLaco:0},0],
+['Aprendiz','h',14,0,5,{camisaX:2,calcao:5,oculos:0,sapatoLaco:0},0],
 ['Vaqueiro','h',1,3,3,{camisa:1,ceroula:1,gibao:0,perneira:0,chapCouro:0,alpercata:0},1],
 ['Lavrador','h',2,4,2,{camisao:0,ceroula:2,palhaRoca:0,embornal:0,alpercata:1},0],
 ['Lavradora','m',9,0,4,{camisola:1,saiaRoca:0,lencoCab:3,embornal:1,alpercata:0},0],
-['Moça da serra','m',10,0,1,{camisola:0,corpete:3,saiaRoca:1,xale:0,bota:0},1],
+['Moça da serra','m',16,0,4,{camisola:0,corpete:3,saiaRoca:1,xale:0,bota:0},1],
 ['Roceira','m',8,0,3,{camisao:4,ceroula:0,palhaRoca:2,alpercata:2},0],
 ['Tropeiro','h',4,5,4,{camisaX:3,colete:0,ceroula:0,palhaRoca:1,lencoPesc:0,bota:0},1]];
 export const PELES=['#f0c9a4','#e0a87e','#d99a73','#c4875a','#8f5a38','#5d3a28'],CABS=['#3a2620','#7a4526','#1f1a1a','#c98a3a','#8c8279'],SLOT=[['conj','Conjuntos'],['cima','Camisas'],['sobre','Por cima'],['baixo','De baixo'],['cabeca','Cabeça'],['pes','Pés'],['extra','Extras']];
