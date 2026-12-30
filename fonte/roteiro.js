@@ -96,6 +96,7 @@ const ROTP=[
 ['Mundo','Ilha do submundo','Fale com o barqueiro no cais e ande pelas passarelas.',()=>!!SL&&!!SL.aberta,()=>irRT(5.8,252.4,0,()=>{horaRT(18.6);S.din=max(S.din,500);temRT({joia:3})})()],
 ['Mundo','Dinheiro sujo','Na ilha, venda uma joia ao fundidor e limpe o dinheiro com o agiota.',()=>(S.sujo||0)>0],
 ['Mundo','Vulto e guarda','De noite, ache o vulto em um beco. De dia, passe pelo guarda com contrabando.',null,()=>irRT(...BEC[S.dia%BEC.length],0,()=>horaRT(21))()],
+['Mundo','Bateria','Jogue 10 minutos em Economia. Troque no alforje, em Bateria, e compare calor e movimento.',null],
 ['Mundo','Nascer na praia','Comece um jogo novo: cada vez uma praia. O roteiro continua de onde parou.',null],
 ['Mundo','Fluidez geral','Ande 5 minutos na cidade e 5 no mar. Diga onde travou ou esquentou.',null]];
 function RTrio(){const z=20;let x=rioX(z)-14;for(let i=0;i<60&&riaD(x,z)>4&&alt(x,z)>.1;i++)x+=.3;return[x,z,PI/2]}
