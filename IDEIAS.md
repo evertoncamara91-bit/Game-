@@ -34,3 +34,6 @@ Antes de fazer:
   3. molotov (ainda não existe no jogo, precisa ser criado).
 - A equipe que vence leva um baú com coisas difíceis de fazer ou de achar.
 - Ainda sem definir: de quanto em quanto tempo acontece, como o jogador é chamado, quantas rodadas, o que perde quem morre.
+
+## Roupa comprada com dinheiro de verdade (30/12/2026)
+Ideia do dono: algumas roupas bonitas da galeria ficariam à venda por dinheiro real. Hoje a regra ainda é "pessoal, não será vendido", então nada foi feito. Antes de começar: decidir se o jogo vira produto, ter conta de jogador (a compra não pode sumir com o navegador), e vender só aparência, nunca vantagem.
