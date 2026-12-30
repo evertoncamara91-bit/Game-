@@ -7,10 +7,10 @@ B='/home/claude/esboco/';OUT=B+'final/';W,H=1264,584
 FL=["lapis timao cano cascolado meio conves destrocos","lapisproa rajada casco gurupes cima amurada agua naufragio","lapispopa geral boca casco vela rasante barril","lapis proa bordada mastroraio cano amurada destrocos","lapisproa gavea rajada cascolado timao bala barril","lapispopa meio boca mastro conves cima naufragio","lapis gurupes geral casco cano mastro agua","lapisproa rasante bordada vela bala mastroraio destrocos"]
 HI=[['Eu fui corsário.','Servi a uma bandeira que o tempo esqueceu.','Naquela noite, o mar lutou dos dois lados.','Perdi o navio e tudo o que eu tinha.'],['Diziam que era só mais uma patrulha.','Eles vieram junto com o temporal.','Ninguém quis recuar.','No fim, sobramos uma tábua e eu.'],['Antes de pintar o mar, eu vivia da guerra.','Dois navios e uma tempestade só.','Cada tiro acendia a noite.','O mar levou o resto.'],['Eu tinha um nome temido.','Tinha um navio e uma carta do rei.','O mar não sabe ler cartas.','Fiquei à deriva.']]
 TXT={}
-def leg(F,s,t,a,b,cy=505):
+def leg(F,s,t,a,b,cy=532):
     if not a<=t<b:return F
-    if s not in TXT:TXT[s]=texto(s,33)
-    o,p,w=TXT[s];h,ww=o.shape[:2];x=W//2-ww//2;y=cy-h//2;dur=.25+len(s)*.017;k=min(1,(t-a)/dur);X=p+(w+8)*k;m=np.clip((X-np.arange(ww))/10,0,1)[None,:,None]*mo.su((b-t)/.22);q=o*m
+    if s not in TXT:TXT[s]=texto(s,14,Q=8)
+    o,p,w=TXT[s];h,ww=o.shape[:2];x=W//2-ww//2;y=cy-h//2;dur=.25+len(s)*.017;k=min(1,(t-a)/dur);X=p+(w+8)*k;m=np.clip((X-np.arange(ww))/10,0,1)[None,:,None]*mo.su((b-t)/.22);q=o*m*.88
     x0=max(0,x);q=q[:min(h,H-y),x0-x:x0-x+W];h=q.shape[0];F=F.copy();F[y:y+h,x0:x0+q.shape[1]]=F[y:y+h,x0:x0+q.shape[1]]*(1-q[...,3:])+q[...,:3];return F
 yv,xv=np.mgrid[:H,:W];VG=(1-.42*np.clip(((xv/W-.5)**2*1.5+(yv/H-.5)**2*1.6)*1.7,0,1))[...,None].astype(np.float32)
 def bat(a):
@@ -21,7 +21,7 @@ mo.SEM=1
 def fim(a):
     h,i=a;t=i/60;mo.faz(i)
     if t<1.45:
-        f=f'/tmp/mot/{i:05d}.jpg';F=np.array(Image.open(f)).astype(np.float32)/255;F=leg(F,HI[h][3],t,-.0,1.4,538);Image.fromarray((F*255).astype('uint8')).save(f,quality=95)
+        f=f'/tmp/mot/{i:05d}.jpg';F=np.array(Image.open(f)).astype(np.float32)/255;F=leg(F,HI[h][3],t,-.0,1.4,540);Image.fromarray((F*255).astype('uint8')).save(f,quality=95)
 def enc(d,o,crf):subprocess.run(f"ffmpeg -v error -y -framerate 60 -i {d}/%05d.jpg -c:v libx264 -preset veryfast -crf {crf} -pix_fmt yuv420p -g 60 -bf 2 -r 60 -video_track_timescale 15360 -movflags +faststart -an {o}",shell=True,check=True)
 CRF=int(os.environ.get('CRF','27'))
 if __name__=='__main__':
