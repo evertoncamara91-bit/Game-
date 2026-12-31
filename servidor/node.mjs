@@ -3,9 +3,9 @@
 import {createServer} from 'node:http';import {DatabaseSync} from 'node:sqlite';import {WebSocketServer} from 'ws';import {readFile} from 'node:fs/promises';import {resolve,extname,sep} from 'node:path';
 import {Contas,Mundo,Lista,Sala,CFG,porta,salaOk,origemOk} from './nucleo.mjs';
 const E=process.env,db=new DatabaseSync(E.BANCO||'degola.db');db.exec('PRAGMA journal_mode=WAL;CREATE TABLE IF NOT EXISTS cofre(g TEXT,k TEXT,v TEXT,PRIMARY KEY(g,k)) WITHOUT ROWID');
-const q={g:db.prepare('SELECT v FROM cofre WHERE g=? AND k=?'),p:db.prepare('INSERT INTO cofre VALUES(?,?,?) ON CONFLICT(g,k) DO UPDATE SET v=excluded.v'),d:db.prepare('DELETE FROM cofre WHERE g=? AND k=?'),l:db.prepare('SELECT k,v FROM cofre WHERE g=? AND k>=? AND k<? ORDER BY k')};
-const cofre=g=>({get:async k=>{const r=q.g.get(g,k);return r?JSON.parse(r.v):undefined},put:async(k,v)=>{q.p.run(g,k,JSON.stringify(v))},delete:async k=>{q.d.run(g,k)},list:async({prefix})=>new Map(q.l.all(g,prefix,prefix+'\uffff').map(r=>[r.k,JSON.parse(r.v)]))});
-const ORIG=(E.ORIGENS||'http://localhost:8771').split(','),cfg={...CFG,codigoDono:E.CODIGO_DONO||'',...(E.POR_SALA?{porSala:+E.POR_SALA}:{})},C=new Map,S=new Map;let M,L;
+const q={g:db.prepare('SELECT v FROM cofre WHERE g=? AND k=?'),p:db.prepare('INSERT INTO cofre VALUES(?,?,?) ON CONFLICT(g,k) DO UPDATE SET v=excluded.v'),d:db.prepare('DELETE FROM cofre WHERE g=? AND k=?'),l:db.prepare('SELECT k,v FROM cofre WHERE g=? AND k>=? AND k<? AND k>? ORDER BY k LIMIT ?')};
+const cofre=g=>({get:async k=>{const r=q.g.get(g,k);return r?JSON.parse(r.v):undefined},put:async(k,v)=>{q.p.run(g,k,JSON.stringify(v))},delete:async k=>{q.d.run(g,k)},list:async({prefix,startAfter='',limit=-1})=>new Map(q.l.all(g,prefix,prefix+'\uffff',startAfter,limit).map(r=>[r.k,JSON.parse(r.v)]))});
+const ORIG=(E.ORIGENS||'http://localhost:8771').split(','),cfg={...CFG,codigoDono:E.CODIGO_DONO||'',codigoCopia:E.CODIGO_COPIA||'',...(E.POR_SALA?{porSala:+E.POR_SALA}:{})},C=new Map,S=new Map;let M,L;
 const amb={cfg,contas:i=>C.get(i)||C.set(i,new Contas(cofre('c'+i),amb)).get(i),mundo:()=>M||=new Mundo(cofre('mundo'),amb),lista:()=>L||=new Lista(cofre('lista'),amb),sala:id=>{let s=S.get(id);if(!s){s=new Sala(id,amb);s.vazia=()=>S.delete(id);S.set(id,s)}return s}};
 const TI={'.html':'text/html; charset=utf-8','.json':'application/json','.webp':'image/webp','.mp4':'video/mp4','.txt':'text/plain; charset=utf-8','.js':'text/javascript'};
 const ipDe=r=>E.ATRAS_DE_PROXY?String(r.headers['x-forwarded-for']||'').split(',').pop().trim():r.socket.remoteAddress;

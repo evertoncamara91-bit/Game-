@@ -20,7 +20,7 @@ def mastro(m,h,r,yb,vergas,lados,esteio=(),cesto=None,cor=MD):
     for (y0,q) in esteio: viga(m,(0,Y(y0),0),(q[0],Y(q[1]),q[2]),.04,.04,CB)
 def nome(k,f): m=Mod(); f(m); M[k]=m
 LD=lambda z,B,S:[(B(z+d)+.06,S(z+d)+.05,d-.5) for d in (-1.0,0,1.0)]
-nome('mt_medio0',lambda m:mastro(m,17.2,.3,2.9,[(10.3,8.6),(15.6,6.0)],LD(-1.6,B_,SH),[(16.8,(0,13.6,6.8)),(16.6,(2.1,4.3,-9.0)),(16.6,(-2.1,4.3,-9.0))],11.45))
+nome('mt_medio0',lambda m:mastro(m,17.2,.3,2.9,[(10.3,8.6),(15.6,6.0)],LD(-1.6,B_,SH),[(16.6,(2.1,4.3,-9.0)),(16.6,(-2.1,4.3,-9.0))],11.45))
 nome('mt_medio1',lambda m:mastro(m,14.4,.26,2.9,[(9.1,7.2),(13.4,5.0)],LD(5.2,B_,SH),[(14.0,(0,5.3,11.9))]))
 def _mb(m):
     m.cil(.135,.1,4.4,(0,2.2,0),MD,8); [m.cil(.16,.16,.09,(0,y,0),FR,8) for y in (.25,1.95)]; m.cil(.16,.13,.3,(0,4.35,0),0x2f6f86,8); m.ico(.12,(0,4.61,0),0xe9b93f,0)
@@ -88,16 +88,16 @@ def navioP(m,c):
 def escotilha(m,y,z,w=2.2,l=1.9): m.caixa((w,.24,l),(0,y+.1,z),MA2); [viga(m,(-w/2+.2+i*(w-.4)/5,y+.25,z-l/2+.12),(-w/2+.2+i*(w-.4)/5,y+.25,z+l/2-.12),.12,.08,VG) for i in range(6)]; [viga(m,(-w/2+.1,y+.27,z-l/2+.25+i*(l-.5)/4),(w/2-.1,y+.27,z-l/2+.25+i*(l-.5)/4),.12,.08,MD) for i in range(5)]
 CSC={
  'caravela':dict(B=[(-7.8,1.6),(-6,2.0),(-3,2.35),(1,2.4),(4,2.0),(6,1.3),(7.4,.65),(8.3,.07)],K=[(-7.8,-.55),(-5,-1.1),(4,-1.15),(6.2,-.8),(7.5,0),(8.3,1.25)],sh=(1.75,.0125,.007),y1=1.0,zq=-3.7,yq=2.5,zf=5.4,yf=1.35,sx=1.35,
-   cores=[0x3b2a24,0x3b2a24,0x3b2a24,0xd8a24a,0xe2b45c,0xd8a24a,0x2f5a4a],cast=0x2f5a4a,cast2=0x3a6b58,trim=0xe8d3a4,porta=0x2f5a4a,jan=3,lamp=1,gur=(4.3,11.4),mt=[(.9,11.6,.24),(-5.2,8.8,.19)],yb=[2.4,3.7],can=[-1.2,2.7]),
+   cores=[0x3b2a24,0x3b2a24,0x3b2a24,0xd8a24a,0xe2b45c,0xd8a24a,0x2f5a4a],cast=0x2f5a4a,cast2=0x3a6b58,trim=0xe8d3a4,porta=0x2f5a4a,jan=3,lamp=1,gur=(4.3,11.4),mt=[(.9,11.6,.24),(-6.7,8.8,.19)],yb=[2.4,3.7],can=[-1.2,2.7]),
  'nau':dict(B=[(-13,2.6),(-10,3.3),(-6,4.0),(-1,4.3),(4,4.2),(7.5,3.6),(10,2.6),(12,1.35),(13.4,.09)],K=[(-13,-1.3),(-9.5,-1.9),(6,-1.9),(9.5,-1.6),(11.8,-.6),(12.8,.6),(13.4,2.0)],sh=(2.95,.0075,.0075),y1=1.75,zq=-5.2,yq=4.1,zf=8.3,yf=3.35,sx=2.75,
    cores=[0x54352a,0x54352a,0x7a4a30,0x7a4a30,0x8a5636,0x8a3428,0x6b2a22],cast=0x8a3428,cast2=0xa4483a,trim=0xe9b93f,porta=0x2f4a5a,jan=5,lamp=2,gur=(7.6,19.6),mt=[(-.6,20.5,.38),(9.4,17.0,.32),(-8.6,14.2,.26)],yb=[3.4,4.9,5.6],can=[-.9,1.4,3.7,6.0]),
  'explora':dict(B=[(-11.4,2.3),(-9,2.8),(-5,3.2),(0,3.35),(4,3.2),(7,2.6),(9.2,1.75),(11,.8),(12.1,.08)],K=[(-11.4,-1.0),(-8.5,-1.65),(5,-1.65),(8.6,-1.35),(10.6,-.5),(11.5,.5),(12.1,1.7)],sh=(2.4,.0082,.0055),y1=1.45,zq=-4.8,yq=3.4,zf=7.4,yf=2.05,sx=2.15,
-   cores=[0x3f7f8a,0x3f7f8a,0x4b8f9a,0xf1ead8,0xf1ead8,0xf1ead8,0x35566b],cast=0x35566b,cast2=0x43697f,trim=0xd9a441,porta=0xc4503a,jan=4,lamp=1,gur=(6.0,17.6),mt=[(-.8,18.4,.31),(6.2,15.6,.27),(-7.6,12.6,.22)],yb=[3.0,3.0,4.8],can=[-1.8,2.6]),
+   cores=[0x3f7f8a,0x3f7f8a,0x4b8f9a,0xf1ead8,0xf1ead8,0xf1ead8,0x35566b],cast=0x35566b,cast2=0x43697f,trim=0xd9a441,porta=0xc4503a,jan=4,lamp=1,gur=(6.0,17.6),mt=[(-.8,18.4,.31),(6.2,15.6,.27),(-7.6,12.6,.22)],yb=[3.0,3.0,4.8],can=[-1.2,2.6]),
  'combate':dict(B=[(-12.6,2.35),(-10,2.9),(-5,3.45),(1,3.6),(6,3.35),(9.4,2.35),(11.6,1.2),(13.3,.08)],K=[(-12.6,-1.2),(-9.5,-1.75),(6,-1.75),(9.6,-1.4),(11.8,-.4),(12.7,.6),(13.3,1.7)],sh=(2.3,.0062,.0048),y1=1.4,zq=-6.6,yq=3.0,zf=9.2,yf=1.95,sx=2.3,
    cores=[0x6e2a22,0x6e2a22,0x24222a,0x24222a,0xd9a441,0x24222a,0x1c1a20],cast=0x24222a,cast2=0x312d38,trim=0xb8452f,porta=0xb8452f,jan=4,lamp=2,gur=(5.6,19.4),mt=[(-.9,19.4,.34),(6.9,17.0,.3),(-8.6,13.4,.24)],yb=[3.0,3.0,4.4],can=[-3.0,-1.4,.4,2.2,4.0,5.8,7.6])}
 # ---------- os dois piratas: Corvo (exploração: comprido, raso, convés quase corrido) e Carrasco (combate). Pretos por inteiro
 CSC['corvo']=dict(B=[(-11.2,2.1),(-9,2.6),(-5,3.0),(0,3.15),(4,3.0),(7,2.4),(9.4,1.55),(11.4,.65),(12.6,.07)],K=[(-11.2,-.85),(-8.5,-1.4),(5,-1.4),(8.6,-1.1),(10.8,-.3),(11.9,.6),(12.6,1.7)],sh=(2.2,.0085,.006),y1=1.3,zq=-5.6,yq=2.75,zf=7.8,yf=1.75,sx=1.95,
-   cores=[0x151416,0x151416,0x1b1a1c,0x131214,0x1b1a1c,0x151416,0x121113],cast=0x151416,cast2=0x1b1a1c,trim=0x1b1a1c,porta=0x5a4a3a,jan=4,lamp=1,gur=(5.8,18.6),mt=[(-.6,18.2,.3),(6.6,15.4,.26),(-7.9,12.4,.21)],yb=[2.9,2.9,4.2],can=[-1.9,1.9,4.2])
+   cores=[0x151416,0x151416,0x1b1a1c,0x131214,0x1b1a1c,0x151416,0x121113],cast=0x151416,cast2=0x1b1a1c,trim=0x1b1a1c,porta=0x5a4a3a,jan=4,lamp=1,gur=(5.8,18.6),mt=[(-.6,18.2,.3),(6.6,15.4,.26),(-6.7,12.4,.21)],yb=[2.9,2.9,4.2],can=[-1.9,1.9,4.2])
 CSC['carrasco']=dict(B=[(-13.2,2.5),(-10.5,3.1),(-5,3.7),(1,3.85),(6,3.6),(9.8,2.5),(12,1.3),(13.8,.08)],K=[(-13.2,-1.3),(-10,-1.85),(6.2,-1.85),(10,-1.5),(12.2,-.5),(13.2,.6),(13.8,1.8)],sh=(2.5,.0066,.0055),y1=1.5,zq=-7.0,yq=3.3,zf=9.4,yf=2.25,sx=2.45,
    cores=[0x151416,0x151416,0x1b1a1c,0x131214,0x1b1a1c,0x151416,0x121113],cast=0x151416,cast2=0x1b1a1c,trim=0x1b1a1c,porta=0x6e1d1a,jan=5,lamp=2,gur=(6.4,20.4),mt=[(-.9,20.2,.36),(7.0,17.8,.31),(-9.0,14.0,.25)],yb=[3.1,3.1,4.7],can=[-3.2,-1.4,.4,2.2,4.0,5.8,7.6])
 OSSO,NEG=0xd9d0ba,(0x121113,0x171618,0x1b1a1c)
@@ -106,7 +106,7 @@ def preto(m,ys=(),de=0):   # tudo vira carvão; piso fica cinza-madeira para se 
     for i in range(de,len(m.t)):
         a,b,c,k=m.t[i]; k3=k[:3]; mx,mn=max(k3),min(k3); lum=k3[0]*.3+k3[1]*.59+k3[2]*.11; n=(V(b)-V(a)).cross(V(c)-V(a)); up=n.y/(n.length or 1)
         if k3[0]>.92 and k3[1]>.74 and k3[2]>.4 and k3[2]<.75: q=hexc(0xffb545)
-        elif any(max(abs(k3[j]-p[j]) for j in range(3))<.09 for p in porta) and mx-mn>.1 and lum<.33: q=k3
+        elif any(max(abs(k3[j]-p[j]) for j in range(3))<.05 for p in porta) and mx-mn>.1 and lum<.33: q=k3
         elif up>.8 and lum>.42 and mx-mn>.2 and any(abs((a[1]+b[1]+c[1])/3-y)<.06 for y in ys): v=.86+.28*lum; q=tuple(x*v for x in P)
         elif up>.8 and lum>.5 and mx-mn>.2 and ys: q=hexc(0x4c443d)
         else: h=hexc(NEG[2] if lum>.45 else NEG[1] if lum>.25 else NEG[0]); q=h
@@ -142,7 +142,7 @@ def nau(m):
     for i in range(10): a=i/10*2*pi; m.cil(.09,0,.42,(cos(a)*.82,5.35+sin(a)*.82,13.95),0xe9b93f,4,(0,0,a-pi/2))   # sol dourado na proa
 def explora(m):
     navioP(m,CSC['explora']); escotilha(m,1.45,-2.9,1.9,1.4); b=Mod(); casco_bote(b,1.7,.7,.62,0xc4503a,0xf1ead8); junta(m,b,(0,1.62,2.6)); [m.caixa((1.5,.2,.2),(0,1.55,2.6+d),MA2) for d in (-.9,.9)]   # bote de serviço
-    barril_(m,(2.3,1.45,-.3),.85); barril_(m,(-2.3,1.45,-.4),.85); caixote(m,(2.25,1.45,5.0),.7,.2); m.caixa((1.5,.75,1.0),(0,3.78,-6.0),0x35566b); m.caixa((1.6,.08,1.1),(0,4.18,-6.0),0xd9a441); m.ico(.22,(.35,4.36,-6.0),0x4b8f9a,1); m.caixa((.6,.02,.7),(-.3,4.23,-6.0),0xf1e4c8,(0,.3,0),0)   # mesa de cartas e globo
+    barril_(m,(2.3,1.45,.75),.85); barril_(m,(-2.3,1.45,.7),.85); caixote(m,(2.25,1.45,5.0),.7,.2); m.caixa((1.5,.75,1.0),(0,3.78,-6.0),0x35566b); m.caixa((1.6,.08,1.1),(0,4.18,-6.0),0xd9a441); m.ico(.22,(.35,4.36,-6.0),0x4b8f9a,1); m.caixa((.6,.02,.7),(-.3,4.23,-6.0),0xf1e4c8,(0,.3,0),0)   # mesa de cartas e globo
     m.ico(.3,(0,4.3,12.7),0xf1ead8,0); m.loft([((0,3.5,12.45),.26,.3,.3),((0,4.0,12.8),.2,.24,.5),((0,4.35,13.3),.1,.12,.9),((0,4.4,13.7),.03,.04,1.2)],0xf1ead8,6)
 def combate(m):
     navioP(m,CSC['combate']); escotilha(m,1.4,2.6,2.0,1.6); [m.ico(.15,(x*.32-.6,1.4+.15+.24*(y),1.0+.28*(z)),0x2a2a30,0) for y in (0,1) for x in range(5-y) for z in range(2-y)]; corda(m,(-1.0,1.95,10.2)); barril_(m,(0,1.4,-4.6),.8); viga(m,(0,2.2,13.1),(0,2.5,15.0),.42,.5,0x3f3b40); m.cil(.3,0,1.1,(0,2.55,15.4),0x5a5f66,6,(pi/2-.1,0,0)); [viga(m,(0,2.3,13.6),(s*.5,2.35,14.4),.1,.1,0x3f3b40) for s in (-1,1)]
@@ -152,7 +152,7 @@ for k,c in CSC.items():
     VS={'caravela':[[],[]],'nau':[[(11.6,11.2),(18.2,7.6)],[(10.4,9.4),(15.2,6.4)],[]],'explora':[[(10.6,9.0),(16.4,6.3)],[(9.4,7.8),(14.0,5.4)],[]],'combate':[[(11.0,9.8),(17.2,6.8)],[(9.9,8.4),(15.2,5.8)],[]],'corvo':[[(10.4,9.2),(16.2,6.4)],[(9.2,7.9),(13.8,5.4)],[]],'carrasco':[[(11.5,10.6),(18.0,7.4)],[(10.4,9.0),(15.9,6.2)],[]]}[k]; c['vg']=VS
     for i,(z,h,r) in enumerate(c['mt']):
         L='q' if z<c['zq'] else 'f' if z>c['zf'] else 'm'; T=c['TOP']; yb=c['yb'][i]; e=[]
-        if i<2 and k!='caravela': e=[(h*.93,(0,c['mt'][1][1]*.9,c['mt'][1][0]-z))] if i==0 else [(h*.95,(0,c['gur'][0]-.15,c['gur'][1]-.4-z))]
+        if i==1 and k!='caravela': e=[(h*.95,(0,c['gur'][0]-.15,c['gur'][1]-.4-z))]
         if k=='caravela' and i==0: e=[(h*.9,(0,c['gur'][0]-.1,c['gur'][1]-.4-z))]
         ld=[(B(z+d)*(.9 if L!='m' else 1),T(z+d,L)+.05,d-.4) for d in ((-1,0,1) if h>11 else (-.7,.5))]
         nome(f'mt_{k}{i}',lambda m:mastro(m,h,r,yb,VS[i],ld,e,h*.66 if i==0 and k!='caravela' else None)); k in PIR and preto(M[f'mt_{k}{i}'])
@@ -177,7 +177,7 @@ def velaP(m,wt,wb,h,bel,emb,sem):
     def P(u,v): w=(wt+(wb-wt)*v)/2; return V(((u*2-1)*w,-h*v+.55*(1-(u*2-1)**2)*v**3,bel*sin(min(1,v*1.02)*pi*.86)*(1-(u*2-1)**2*.55)))
     for i in range(nu):
         for j in range(nv):
-            co=(0x171618,0x1b1a1c,0x131214)[(i*3+j*2+sem)%3] if G.random()>.09 else 0x2b2725; a,b,v0,v1=i/nu,(i+1)/nu,j/nv,(j+1)/nv
+            co=(0x151416,0x181719,0x121113)[(i*3+j*2+sem)%3] if G.random()>.07 else 0x3a322c; a,b,v0,v1=i/nu,(i+1)/nu,j/nv,(j+1)/nv
             if j<nv-1: quad(m,P(a,v1),P(b,v1),P(b,v0),P(a,v0),co,.05)
             else: t=v0+(v1-v0)*tira[i]; c_=(a+b)/2+(.5-tira[i])*.06; m.t.append((P(a,v0),P(c_,t),P(b,v0),hexc(co)))
     if emb:
@@ -210,7 +210,7 @@ def latina(m,c1,c2):   # latina grande, na mesma medida da vela5
             cor=lambda i,j:c2 if i+j>=n-2 else c1
             tri(m,P(i,j),P(i,j+1),P(i+1,j),cor(i,j),.045)
             if i+j<n-1: tri(m,P(i+1,j),P(i,j+1),P(i+1,j+1),cor(i,j),.045)
-for k,a in (('caravela',(0xf1e2c0,0x2f7f6a)),('nau',(0xe2cfa0,0x8a3428)),('explora',(0xf4efe2,0x43697f)),('combate',(0x7a2a24,0x24222a)),('corvo',(0x1b1a1c,0x131214)),('carrasco',(0x1b1a1c,0x131214))): nome('l_'+k,lambda m:latina(m,*a))
+for k,a in (('caravela',(0xf1e2c0,0x2f7f6a)),('nau',(0xe2cfa0,0x8a3428)),('explora',(0xf4efe2,0x43697f)),('combate',(0x7a2a24,0x24222a)),('corvo',(0x171618,0x121113)),('carrasco',(0x171618,0x121113))): nome('l_'+k,lambda m:latina(m,*a))
 def buj(m,A,B,C,cor):
     A,B,C=V(A),V(B),V(C); n=5; P=lambda i,j:(lambda a,b:A*(1-a-b)+B*a+C*b+V((4.2*a*b*1.1+(1-a-b)*b*1.6,0,0)))(i/n,j/n)
     for i in range(n):

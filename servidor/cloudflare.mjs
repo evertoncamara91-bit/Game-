@@ -1,11 +1,11 @@
 // ENCAIXE PARA A CLOUDFLARE: cada sala, cada parte das contas, o mundo e a lista são um objeto que ela põe na máquina que quiser
 import {DurableObject} from 'cloudflare:workers';
 import {Contas,Mundo,Lista,Sala,CFG,porta,salaOk,origemOk} from './nucleo.mjs';
-const amb=e=>({cfg:{...CFG,codigoDono:e.CODIGO_DONO||'',...(e.POR_SALA?{porSala:+e.POR_SALA}:{})},contas:i=>e.CONTAS.get(e.CONTAS.idFromName('c'+i)),mundo:()=>e.MUNDO.get(e.MUNDO.idFromName('mundo')),lista:()=>e.LISTA.get(e.LISTA.idFromName('lista')),sala:id=>e.SALA.get(e.SALA.idFromName(id))});
+const amb=e=>({cfg:{...CFG,codigoDono:e.CODIGO_DONO||'',codigoCopia:e.CODIGO_COPIA||'',...(e.POR_SALA?{porSala:+e.POR_SALA}:{})},contas:i=>e.CONTAS.get(e.CONTAS.idFromName('c'+i)),mundo:()=>e.MUNDO.get(e.MUNDO.idFromName('mundo')),lista:()=>e.LISTA.get(e.LISTA.idFromName('lista')),sala:id=>e.SALA.get(e.SALA.idFromName(id))});
 // os métodos do núcleo viram chamadas entre máquinas
 const casca=(K,N)=>{const X=class extends DurableObject{constructor(c,e){super(c,e);this.n=new K(c.storage,amb(e))}};for(const m of N)X.prototype[m]=function(...a){return this.n[m](...a)};return X};
-export const ContasDO=casca(Contas,['cria','entra','quem','sai','recupera','dono','guarda','busca']);
-export const MundoDO=casca(Mundo,['le','rascunho','rabisca','larga','publica','volta','entraSala','saiSala']);
+export const ContasDO=casca(Contas,['cria','entra','quem','sai','recupera','dono','guarda','busca','copia']);
+export const MundoDO=casca(Mundo,['le','rascunho','rabisca','larga','publica','volta','entraSala','saiSala','copia']);
 export const ListaDO=casca(Lista,['acha','conta','quantos']);
 export class SalaDO extends DurableObject{
  sala(id){return this.s||=new Sala(id,amb(this.env))}

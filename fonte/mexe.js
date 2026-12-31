@@ -11,12 +11,11 @@ function cordaM(L=3.9){const c=new THREE.Group();c.rotation.order='YXZ';peca([[c
 fincaCorda(18.6,264,PI/2,CAIS.y);
 {const z=BPT[1]+13,X=rioX(z);let a=null;for(const s of [1,-1]){for(let d=3;d<26&&!a;d+=.4)if(alt(X+s*d,z)>AG+.5)a=[X+s*(d+.2),s];if(a)break}if(a)fincaCorda(a[0],z,a[1]>0?-PI/2:PI/2,alt(a[0],z)-.05)}
 // no navio: cordas presas na verga, uma de cada lado, e a gávea no mastro grande
-const FIOM=new THREE.MeshLambertMaterial({color:0x4a3a2c});
-for(const k of ['caravela','medio','nau','explora','combate','corvo','carrasco']){const c=CLS[k];if(!c.MT||!c.MT[0])continue;const G=c.MT[0],H=G.h-G.yb,yn=H*.62,r=.16;const n=new THREE.Group();G.add(n);const P=[[cil(.72,.55,.12,8),0x8a5a2e,[0,yn,0]]];for(let i=0;i<8;i++){const a=i*PI/4;P.push([box(.07,.75,.07),0x7d4522,[sin(a)*.68,yn+.4,cos(a)*.68]],[box(.56,.08,.06),0xa8713c,[sin(a+PI/8)*.64,yn+.76,cos(a+PI/8)*.64],[0,a+PI/8,0]])}for(let y=.9;y<yn-.3;y+=.42)P.push([box(.5,.06,.07),0xb97a42,[0,y,-.3]]);peca(P,n);c.gav={y:G.yb+yn+.07,z:G.z};
+for(const k of ['caravela','medio','nau','explora','combate','corvo','carrasco']){const c=CLS[k];if(!c.MT||!c.MT[0])continue;const G=c.MT[0],H=G.h-G.yb,yn=H*.62,r=.16;const n=new THREE.Group();G.add(n);const P=[[cil(.72,.55,.12,8),0x8a5a2e,[0,yn,0]]];for(let i=0;i<8;i++){const a=i*PI/4;P.push([box(.07,.75,.07),0x7d4522,[sin(a)*.68,yn+.4,cos(a)*.68]],[box(.56,.08,.06),0xa8713c,[sin(a+PI/8)*.64,yn+.76,cos(a+PI/8)*.64],[0,a+PI/8,0]])}for(let y=.9;y<yn-.3;y+=.42)P.push([box(.5,.06,.07),0xb97a42,[0,y,-.3]]);peca(P,n);{const Q=[],y0=c.hN(0,G.z-.62);for(let y=y0+.45;y<G.yb+.75;y+=.42)Q.push([box(.56,.06,.09),0xb97a42,[0,y,G.z-.42]]);peca(Q,c.g)}c.gav={y:G.yb+yn+.07,z:G.z};
  // a corda de balançar é filha do mastro: ele cai, ela vai junto. Pende dos cabos da mastreação e a ponta fica na mão de quem está no convés
  // ga = quanto a pessoa sobe pela corda ao agarrar, para os pés passarem por cima da borda; L e o ritmo saem da altura
  const zc=G.z+2.1,xc=c.ox-.55,dc=c.hN(xc,zc),bo=max(dc+.9,bdN(c,zc)[2]),py=bo+5.6,L=py-bo-2.08,cb=py-L-dc-1.15,yt=G.children[0]?Math.min(H*.86,py-G.yb+5.5):H;
- const fio=(a,b)=>{const A=new V3(...a),B=new V3(...b),d=B.clone().sub(A),m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,d.length(),4),FIOM);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new V3(0,1,0),d.normalize());G.add(m)};
+ const fio=(a,b)=>caboNv(G,a,b);
  c.crd=[1,-1].map(s=>{const o=cordaM(L+cb);o.position.set(s*xc,py-G.yb,2.1);G.add(o);fio([s*xc,py-G.yb,2.1],[0,yt,.12]);fio([s*xc,py-G.yb,2.1],[s*xc*1.35,H*.6,.3]);peca([[esf(.13),0x5a3a22,[s*xc,py-G.yb+.04,2.1]]],G);return{c:o,L,ga:bo+.12-dc,k:(L+.3)/(L+cb),s,lx:s*xc,ly:py,lz:zc}})}
 const v4A=new V3(),cordaPt=q=>q.s?nv.localToWorld(v4A.set(q.lx,q.ly,q.lz)).clone():v4A.set(q.x,q.y,q.z).clone();
 // ---------- ações de cada lugar
@@ -37,7 +36,7 @@ function botaoP(){if(PU&&PU.k==='corda'){PU.solta=1;return}if(CHAO_){CHAO_=null;
  if(MI.L)return;if(!S.bordo&&tentaSubir())return;PU={k:'pulo',t:0,y:0,d:.62};S.ene=max(2,S.ene-.25);sfx('pulo')}
 const protegeP=()=>!PU?1:PU.k==='esquiva'&&PU.t<PU.d*.8?0:PU.k==='defende'&&PU.t<PU.d?.2:1;
 // ---------- a cada quadro. Devolve true quando o andar comum não deve rodar
-function mexeP(dt){const u=PU,P=S.eu;if(!u)return false;u.t+=dt;if(S.mont||painel==='x'){PU=null;return false}
+function mexeP(dt){caiMast();const u=PU,P=S.eu;if(!u)return false;u.t+=dt;if(S.mont||painel==='x'){PU=null;return false}
  if(u.k==='pulo'){const p=cl(u.t/u.d);u.y=u.t<.07?0:3.4*(p*(1-p));if(dt>0&&beiraM(u,dt))return true;if(u.t>=u.d){if(!S.bordo&&chE(P.x,P.z)<P.y0-.5&&funda(P.x,P.z)<.3)som(110,.14,'square',.08,60);PU=null;sfx('pouso')}return false}
  if(u.k==='esquiva'){const f=1-cl(u.t/u.d)**2;if(S.bordo){const B=S.bordo,r=S.nav.r,lx=u.vx*cos(r)-u.vz*sin(r),lz=u.vx*sin(r)+u.vz*cos(r);const k=hN(B.x+lx*f*dt,B.z+lz*f*dt);if(k!=null&&abs(B.x+lx*f*dt)<C.ox-.6){B.x+=lx*f*dt;B.z+=lz*f*dt}}else{P.x+=u.vx*f*dt;P.z+=u.vz*f*dt;bate(P,.35)}vel=0;mvx=mvz=0;if(u.t>=u.d+.1)PU=null;return true}
  if(u.k==='defende'){vel=0;mvx=mvz=0;P.r=wr(CAM.yaw);if(u.t>u.d)PU=null;return true}
@@ -61,6 +60,8 @@ function puloY(){const u=PU,P=S.eu;P.y0=eu.position.y;if(!u)return;
  else if(u.k==='corda'){const q=u.q,p=cordaPt(q),r=cordaR(q),e=eu.scale.y;eu.rotation.set(-u.a,r,0,'YXZ');iA.set(0,1.88*e,.13).applyQuaternion(iQ.setFromEuler(eu.rotation));eu.position.set(p.x+sin(r)*sin(u.a)*q.L,p.y-cos(u.a)*q.L-(q.ga||0)*(1-sm(0,.45,u.t)),p.z+cos(r)*sin(u.a)*q.L).sub(iA);if(!q.s){P.x=eu.position.x;P.z=eu.position.z;P.r=r}}
  else if(u.k==='queda'||u.k==='mergulho'){eu.position.set(P.x,u.ya,P.z);eu.rotation.set(0,P.r,0)}
  else if(u.k==='sobe'){eu.position.set(u.x,u.ya,u.z);eu.rotation.set(0,u.r,0)}else puloX(u)}
+// o mastro caiu com gente nele: a pessoa cai no mar
+function caiMast(){if(PU&&PU.m&&S.bordo&&nauA()?.m?.[0]<=0){PU.k='alto';botaoP();if(PU&&PU.m){const y=eu.position.y,s=random()<.5?-1:1,p=nvM(0,C.gav.z);pula();nadando=false;ndQ=0;S.bordo=null;S.eu.x=p[0];S.eu.z=p[1];const w=S.nav.r+s*PI/2;PU={k:'queda',ya:y,vy:2,vx:sin(w)*(C.ox+3.4)/1.7,vz:cos(w)*(C.ox+3.4)/1.7,t:0}}}}
 function cordasT(){const t=performance.now()/1000;for(const q of CORDAS){const s=PU&&PU.k==='corda'&&PU.q===q;q.c.rotation.set(s?-PU.a:sin(t*1.1+q.x)*.05,0,0)}if(nv.visible&&C.crd)for(const q of C.crd){const s=PU&&PU.k==='corda'&&PU.q===q;q.c.rotation.set(s?-PU.a:sin(t*1.1+q.s)*.05,q.s*PI/2,0);q.c.scale.y=s?q.k:1}if(BAQ){BAQ.t-=0}}
 // ---------- qual movimento gravado combina
 function quemPU(a,dt){const u=PU,M=id=>MOVI[id].d;
