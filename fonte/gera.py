@@ -659,7 +659,7 @@ rep("if(painel==='obra')h+=painelO();","if(painel==='obra')h+=painelO();if(paine
 rep("if(D.sn)return clicaS(D.sn);","if(D.sn)return clicaS(D.sn);if(D.du!=null)return tocaDu(+D.du);")
 rep("lojasT(dt);","lojasT(dt);dueloT(dt);forteT(dt);")
 rep("acoesIl(ad);","acoesIl(ad);acoesBc(ad);")
-rep("if(painel&&painel!=='rend')return;","if(painel&&painel!=='rend')return;if(I.st==='rende')return;")
+rep("if(painel!=='rend'&&!mareP())return;","if(painel!=='rend'&&!mareP())return;if(I.st==='rende')return;")
 rep("${bt('rend:acordo','certo','Levar metade','ganha fama')}","${bt('rend:acordo','certo','Levar metade','ganha fama')}${I.duel?bt('toma','navio','Ficar com o navio',cabeF()?'vai para a doca':'frota cheia',!cabeF()):''}")
 rep("'kit','via','trip','dtrip'].includes(k)&&acEq(k,v))return true;","'kit','via','trip','dtrip'].includes(k)&&acEq(k,v))return true;if(k==='toma'){tomaN();return true}if(k==='trab')mandaT(+v);")
 rep("diaT()}","diaT();diaV()}")

@@ -49,7 +49,11 @@ function povoP(dt){const P=S.eu;for(const o of GP2){const d=hypot(P.x-o.x,P.z-o.
 const nv=new THREE.Group();nv.rotation.order='YXZ';scene.add(nv);
 const NAU={v:0,w:0,pano:0,roll:0,luz:null,av:0,rc:0},faixaN=(T,z)=>{for(let i=1;i<T.length;i++)if(z<=T[i][0])return lerp(T[i-1][1],T[i][1],cl((z-T[i-1][0])/(T[i][0]-T[i-1][0])));return T[T.length-1][1]};
 // mastro: peça à parte, com o pivô no ponto em que quebra; velas e vergas dele vão junto
-const mastN=(c,g,k,extra={})=>CSC[k].mt.map(([z,h,yb],i)=>{const G=new THREE.Group();G.position.set(0,yb,z);G.rotation.order='YXZ';g.add(G);mod(`mt_${k}${i}`,G);Object.assign(G,{z,h,yb,...extra});return G});
+const FIOM=new THREE.MeshLambertMaterial({color:0x4a3a2c}),caboNv=(G,a,b,r=.03)=>{const A=new V3(...a),B=new V3(...b),d=B.clone().sub(A),m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),4),FIOM);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new V3(0,1,0),d.normalize());G.add(m);return m};
+// canhões: um de cada bordo por vez, para navio meio armado não ficar com todos do mesmo lado
+const mastN=(c,g,k,extra={})=>{const L=CSC[k].mt.map(([z,h,yb],i)=>{const G=new THREE.Group();G.position.set(0,yb,z);G.rotation.order='YXZ';g.add(G);mod(`mt_${k}${i}`,G);Object.assign(G,{z,h,yb,...extra});return G});
+ // o cabo do mastro grande ao da frente existe enquanto os dois estão de pé
+ if(k!=='barco'&&k!=='caravela'){const [A,B]=L;A.est=caboNv(A,[0,A.h*.93-A.yb,0],[0,B.h*.9-A.yb,B.z-A.z],.04)}return L};
 const velaM=(c,k,i,y,z,b=1)=>{const M=c.MT[i],m=mod(k,M,panoM(k,b));m.position.set(0,y-M.yb,z-M.z);m.ms=i;m.k=k;return m},latM=(c,k,i,y,e,verga)=>{const M=c.MT[i],l=new THREE.Group();l.position.set(0,y-M.yb,0);l.rotation.order='YXZ';l.rotation.set(0,2,.8);l.scale.setScalar(e);M.add(l);if(verga)mod(verga,l);const m=mod(k,l,panoM(k,1));m.ms=i;m.k=k;m.lat=l;(c.LATS||=[]).push(l);return m};
 const canhN=(g,L,e=1)=>L.map(([s,x,y,z])=>{const m=mod('canhao',g);m.position.set(s*x,y,z);m.rotation.y=s*PI/2;m.scale.setScalar(e);Object.assign(m,{s,x0:x,rec:0,e});return m});
 // medidas de cada classe. vel = com vento forte a favor; cal = até onde pode ir no raso; oz/ox = meio comprimento e meia largura para a onda
@@ -64,15 +68,15 @@ const CLS={
   PC:[[0,11.6],[1.9,8],[-1.9,8],[3.1,3],[-3.1,3],[3.1,-4],[-3.1,-4],[2.4,-10.6],[-2.4,-10.6]],hw:[[-11,2.35],[-9,2.75],[-6,3.05],[-2,3.25],[2,3.25],[4,3.1],[6.6,2.65],[8.4,2],[10.2,1.15],[11.2,.6],[11.3,.5]],
   hN:(x,z)=>z<-5.5?3.35:z<-3.3&&abs(x)>1.5&&abs(x)<2.8?lerp(1.35,3.35,(-3.3-z)/2.2):z>6.6?2:z>6.1?lerp(1.35,2,(z-6.1)*2):abs(x)<1.2&&z>.8&&z<2.8?1.6:1.35,
   ob:[[0,-1.6,.42],[0,5.2,.4],[0,-7.55,.42],[-.8,-4.95,.42],[.8,-4.95,.42],[-.8,7.9,.42],[.9,8,.36]],mast:2,
-  faz(g){mod('navio',g);this.MT=mastN(this,g,'medio');mod('timaope',g).position.set(0,3.35,-7.4);this.leme=mod('timao',g);this.leme.position.set(0,4.5,-7.74);this.VELA=[['vela1',10.3,-1.2],['vela2',15.6,-1.2],['vela3',9.1,5.6],['vela4',13.4,5.6]].map(([k,y,z],i)=>velaM(this,k,i>1?1:0,y,z));this.buja=mod('bujarrona',g,panoM('bujarrona',2));this.buja.k='bujarrona';this.flam=mod('flamula',this.MT[0],MAT2);this.flam.position.set(0,14.45,0);this.CANH=canhN(g,[-1,1].flatMap(s=>[-.6,1.6,3.7].map(z=>[s,2.35,1.35,z])))}}};
+  faz(g){mod('navio',g);this.MT=mastN(this,g,'medio');mod('timaope',g).position.set(0,3.35,-7.4);this.leme=mod('timao',g);this.leme.position.set(0,4.5,-7.74);this.VELA=[['vela1',10.3,-1.2],['vela2',15.6,-1.2],['vela3',9.1,5.6],['vela4',13.4,5.6]].map(([k,y,z],i)=>velaM(this,k,i>1?1:0,y,z));this.buja=mod('bujarrona',g,panoM('bujarrona',2));this.buja.k='bujarrona';this.flam=mod('flamula',this.MT[0],MAT2);this.flam.position.set(0,14.45,0);this.CANH=canhN(g,[-.6,1.6,3.7].flatMap(z=>[-1,1].map(s=>[s,2.35,1.35,z])))}}};
 // ---------- as quatro grandes: as medidas do casco vêm de cascos.js, geradas junto com o desenho
 {const V=(k,o)=>{const q=CSC[k],bw=z=>faixaN(q.hw,z),r=q.mt.map(([z])=>[0,z,.44]),bd=z=>faixaN(q.bd,z),L=q.zb-q.za;CLS[k]={gi:.5,vr:5.6,cam2:14,cais:[6,270],af:1.1,cal:-1.15+q.bd.reduce((a,b)=>min(a,b[3]),0)+.45,...o,oz:L*.4,ox:bd(0)*.94,pr:q.zb-.6,pp:q.za+.2,esp:bd(q.za)*.8,bx:bd(0)+1.4,lz:q.za+(k==='nau'?2.7:2.35),z0:q.za+.55,z1:q.zf+(q.zb-q.zf)*.6,hw:q.hw.map(([z,w])=>[z,max(.3,w-.12)]),mast:q.mt.length,
    PC:[[0,q.zb-.4],...[.72,.3,-.05,-.4].flatMap(f=>{const z=f>0?q.zb*f:-q.za*f;return[[bd(z)*.96,z],[-bd(z)*.96,z]]}),[bd(q.za)*.95,q.za+.2],[-bd(q.za)*.95,q.za+.2]],
    hN:(x,z)=>z<q.zq?q.yq:z<q.zq+q.run&&abs(abs(x)-q.sx)<.66?lerp(q.yq,q.y1,(z-q.zq)/q.run):z>q.zf?q.yf:q.run2&&z>q.zf-q.run2&&abs(x)<.8?lerp(q.y1,q.yf,(z-q.zf+q.run2)/q.run2):q.y1,
-   ob:[...r,[0,q.za+(k==='nau'?3.3:2.95)-.1,.42]],sobe:[q.sx,q.zq+q.run+.7],sai:[1,q.za+2.6],
+   ob:[...r,[0,q.za+(k==='nau'?3.3:2.95)-.1,.42]],sobe:[k==='caravela'?.5:k==='explora'?.9:q.sx,q.zq+q.run+.7],sai:[1,q.za+2.6],
    faz(g){const p=q.za+(k==='nau'?3.54:3.19);mod(k,g);this.MT=mastN(this,g,k);mod('timaope',g).position.set(0,q.yq,p);this.leme=mod('timao',g);this.leme.position.set(0,q.yq+1.15,p-.34);this.VELA=q.velas.map(([n,y,z,i])=>velaM(this,n,i,y,z));
     if(k==='caravela')this.VELA=[latM(this,'l_caravela',0,q.mt[0][1]*.82,1.65,'verga5'),latM(this,'l_caravela',1,q.mt[1][1]*.82,1.1,'verga5')];else{this.VELA.push(latM(this,'l_'+k,2,q.mt[2][1]*.8,1.2,'verga5'));this.buja=mod('b_'+k,g,panoM('b_'+k,2));this.buja.k='b_'+k}
-    this.flam=mod('flamula',this.MT[0],MAT2);this.flam.position.set(0,q.mt[0][1]*.995-q.mt[0][2],0);const e=k==='caravela'?.8:k==='combate'?.92:1;this.CANH=canhN(g,[-1,1].flatMap(s=>q.can.map(z=>[s,bw(z)-.95*e,q.y1,z])),e)}}};
+    this.flam=mod('flamula',this.MT[0],MAT2);this.flam.position.set(0,q.mt[0][1]*.995-q.mt[0][2],0);const e=k==='caravela'?.8:k==='combate'?.92:1;this.CANH=canhN(g,q.can.flatMap(z=>[-1,1].map(s=>[s,bw(z)-.95*e,q.y1,z])),e)}}};
  V('caravela',{n:'Caravela',$:1200,gente:6,porao:24,vel:14,hp:160,bau:6,gi:.72,cam:28,vp:.7});
  V('nau',{n:'Nau',$:5000,gente:14,porao:80,vel:11,hp:400,bau:16,gi:.34,cam:42,cam2:16,vp:1.5,cais:[6,271.4]});
  V('explora',{n:'De exploração',$:6000,gente:8,porao:60,vel:17,hp:220,bau:20,gi:.48,cam:38,vp:1.3,cais:[6,270.4]});
@@ -82,7 +86,7 @@ const CLS={
  const o={};for(const k of ['bote','barco','caravela','medio','nau','explora','combate'])o[k]=CLS[k];for(const k in CLS)delete CLS[k];Object.assign(CLS,o)}
 for(const k in CLS){const c=CLS[k];c.k=k;c.vm=12.5*c.vel/15;c.VELA=[];c.CANH=[];c.g=new THREE.Group();nv.add(c.g);c.faz(c.g);porao(c);c.g.visible=false}
 let C=CLS.medio,leme,VELA,buja,flam,CANH,PC,hN,OBN,nauV=0,ultK=0;const hwN=z=>faixaN(C.hw,z);
-function vesteN(k){C=CLS[k];for(const q in CLS)CLS[q].g.visible=q===k;({leme,VELA,buja,flam,CANH,PC,hN}=C);const A_=nauA();if(A_&&A_.n>CANH.length)A_.n=CANH.length;const n=A_?.n??CANH.length;CANH.forEach((c,i)=>c.visible=i<n);OBN=[...C.ob,...CANH.filter(c=>c.visible).map(c=>[c.position.x,c.position.z,.55*c.e])]}
+function vesteN(k){C=CLS[k];for(const q in CLS)CLS[q].g.visible=q===k;({leme,VELA,buja,flam,CANH,PC,hN}=C);const A_=nauA();if(A_&&A_.n>CANH.length)A_.n=CANH.length;if(A_)while(A_.m.length<C.mast)A_.m.push(100);const n=A_?.n??CANH.length;CANH.forEach((c,i)=>c.visible=i<n);OBN=[...C.ob,...CANH.filter(c=>c.visible).map(c=>[c.position.x,c.position.z,.55*c.e])]}
 const nvM=(x,z,p=S.nav)=>[p.x+cos(p.r)*x+sin(p.r)*z,p.z-sin(p.r)*x+cos(p.r)*z],nvL=(x,z)=>{const a=x-S.nav.x,b=z-S.nav.z,c=cos(S.nav.r),s=sin(S.nav.r);return[a*c-b*s,a*s+b*c]};
 function preN(x,z,r,c_=C){let qx=0,qz=0,n=0,cais=false,ds=null;for(const [a,b] of c_.PC){const u=x+cos(r)*a+sin(r)*b,v=z-sin(r)*a+cos(r)*b;let ruim=abs(u)>194||v>434||v<16||alt(u,v)<c_.cal-(c_===C?NAU.cx||0:0)?abs(u)>194||v>434||v<16:true;if(!ruim)for(const D of CAIS.R)if(u>D[0]-.35&&u<D[1]+.35&&v>D[2]-.35&&v<D[3]+.35){ruim=cais=true;(ds||=new Set).add(D);break}if(!ruim&&rochaN(u,v))ruim=true;if(ruim){const l=hypot(x-u,z-v)||1;qx+=(x-u)/l;qz+=(z-v)/l;n++}}
   // pedra pequena entre dois pontos do casco também conta
