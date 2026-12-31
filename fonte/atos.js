@@ -32,7 +32,7 @@ const PONTA={'chop-tree':[-.3,.78],mining:[.12,.86],hammering:[-.13,.6],'chop-wo
 const maoCabo=g=>a=>{const G=a.G,P=a.P,I=IXA,h=I['hand.R'],w=I['hand.L'],p=giraV(G,h*4,.04,-.075,g,v1A),q=giraV(G,w*4,-.04,-.075,0,v2A),T=[P[h*3]+p[0]-q[0],P[h*3+1]+p[1]-q[1],P[h*3+2]+p[2]-q[2]],e=I['forearm.L'],H=G.slice(w*4,w*4+4);dobra2(a,I['upper_arm.L'],e,w,a.M.la,a.M.lb,T,[P[e*3]+.12,P[e*3+1]-.1,P[e*3+2]]);G.set(H,w*4);dedoP(a,'L')};
 const GOLPM=[['sword-regular-a',.05,1],['sword-regular-b',.05,1],['dagger-stab',.12,.7],['sword-regular-c',.1,.8]];
 let ferV=null,parT=0;
-function quemEu(a,dt){const P=S.eu,pu=PU,v=S.mont?0:EU.mv||0;ferV=null;
+function quemEu(a,dt){const P=S.eu,pu=PU,v=S.mont?0:EU.mv||0;ferV=null;soZ(EU);if(CHZ&&CHZ.z)return trancaM(a,CHZ.z,CHZ.id,CHZ.at);
  if(pu){const d=quemPU(a,dt);if(d)return d}
  if(EU.mm)return EU.mv<.3&&!MI.on?{id:'mount-idle',t:a.at,topo:1,mao:1,solto:1,hip:.935,k:4}:{id:null,mao:1,solto:1,k:4};
  if(ndQ>.45&&!S.bordo)return{id:v>.5?'swim-fwd':'swim-idle',t:v>.5?passoM(a,'swim-fwd',v,dt,1.9)*MOVI['swim-fwd'].d:a.at,solto:1,k:4};
