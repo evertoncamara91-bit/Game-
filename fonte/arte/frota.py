@@ -117,11 +117,30 @@ def espinhos(m,k,n,passo=1.0):   # ferros na borda, para ninguém abordar
 def curva(m,pts,r0,r1,cor):
     n=len(pts)-1
     for i in range(n): a,b=r0+(r1-r0)*i/n,r0+(r1-r0)*(i+1)/n; viga(m,pts[i],pts[i+1],a*2,a*2,cor)
-def caveiraP(m,x,y,z,e):   # crânio de bicho chifrudo, de frente para a proa
-    p=Mod(); p.ico(.5,(0,.12,0),OSSO,1); p.loft([((0,.02,.25),.38,.34,.3),((0,-.22,.75),.27,.24,.25),((0,-.42,1.15),.2,.15,.2)],OSSO,7)
+def carrascoP(m,x,y,z,e):   # pedido do dono: mão estendida para a frente, com a espada cruzada para a esquerda (bombordo = +x)
+    PT,PR,VM,AC,FE,OU,CB=0x1b1a1c,0x232224,0x7a1f1b,0xd6d9dc,0x9aa0a6,0xc9973a,0x3a2a22; p=Mod(); T=lambda a,b,r,c:viga(p,a,b,r,r,c)
+    p.loft([((0,-.75,-1.5),.3,.34,.2),((0,-.4,-.9),.44,.46,.2),((0,-.12,-.3),.5,.5,.15),((0,.02,.12),.56,.56,.1)],PT,9,(1,0))   # manga larga saindo da roda de proa
+    p.loft([((0,.02,.1),.6,.6,.1),((0,.07,.34),.62,.62,.1)],VM,9,(0,0)); p.loft([((0,.07,.34),.62,.62,.1),((0,.03,.08),.3,.3,.1)],0x0c0b0d,9,(0,1))   # punho vermelho virado
+    for k in range(5): a=-.9+.45*k; viga(p,(sin(a)*.5,-.1-cos(a)*.42,.1),(sin(a)*.62,-.55-cos(a)*.5,-.75),.05,.26,PT if k%2 else PR)   # barra rasgada ao vento
+    for s in (-1,1): T((s*.13,.05,.1),(s*.1,.26,.98),.15,OSSO); p.ico(.12,(s*.1,.26,.98),OSSO,0)   # os dois ossos do braço
+    p.caixa((.5,.4,.3),(0,.34,1.2),OSSO,(-.2,0,0),.07)
+    # eixo do cabo: atravessa a palma, sobe para a esquerda
+    A=.42; u=(cos(A),sin(A)); G=lambda d,h=0,f=0:(u[0]*d-u[1]*h,.42+u[1]*d+u[0]*h,1.5+f)
+    T(G(-.52),G(.46),.17,CB); p.ico(.14,G(-.6),OU,0); p.caixa((.1,.62,.3),G(.48),OU,(0,0,A),.03)   # cabo, pomo, guarda
+    q=[G(.48,-.28),G(.2,-.42,.1),G(-.2,-.42,.1),G(-.55,-.12)]; [T(q[i],q[i+1],.07,OU) for i in range(3)]   # arco que protege os dedos
+    for k in range(4):
+        d=-.3+.19*k; T(G(d,.16,-.24),G(d,.2,.12),.15,OSSO); T(G(d,.2,.12),G(d,-.13,.17),.14,OSSO); T(G(d,-.13,.17),G(d,-.18,-.1),.12,OSSO); p.ico(.095,G(d,.2,.13),OSSO,0)   # dedos fechados
+    T(G(.36,.05,-.25),G(.3,.26,.02),.14,OSSO); T(G(.3,.26,.02),G(.02,.27,.16),.13,OSSO)   # polegar
+    N=9; L=3.0; Q=[]
+    for i in range(N+1): t=i/N; w=.2+.07*sin(t*pi*.8); w=w if t<.8 else w*(1-t)/.2; h=.62*t*t; Q.append((G(.52+L*t,h+w*(1 if t<.8 else .9)),G(.52+L*t,h-w),G(.52+L*t,h-w*.35)))
+    def q4(a,b,c,d,k,inv):
+        t=[V(a),V(b),V(c),V(d)]; t=t[::-1] if inv else t
+        for w in ((t[0],t[1],t[2]),(t[0],t[2],t[3])): p.t.append((*w,hexc(k)))
     for s in (-1,1):
-        p.ico(.17,(s*.27,.16,.40),0x121113,0); p.ico(.06,(s*.1,-.36,1.2),0x121113,0)
-        curva(p,[(s*.36,.38,0),(s*.85,.62,-.1),(s*1.3,.5,.12),(s*1.55,.12,.5),(s*1.5,-.2,.95)],.15,.03,OSSO)
+        for i in range(N):
+            c0,f0,m0=Q[i]; c1,f1,m1=Q[i+1]; g=lambda v,e:(v[0],v[1],v[2]+s*e)
+            q4(g(f0,.0),g(f1,.0),g(m1,.06),g(m0,.06),AC,s<0); q4(g(m0,.06),g(m1,.06),g(c1,.05),g(c0,.05),FE,s<0)
+            if s>0: q4(g(c0,.05),g(c1,.05),g(c1,-.05),g(c0,-.05),FE,0)
     junta(m,p,(x,y,z),0,0,0,e)
 def corvoP(m,x,y,z,e):   # ave de asas para trás na roda de proa
     p=Mod(); p.loft([((0,-.75,-.75),.1,.1,.2),((0,-.35,-.2),.34,.4,.2),((0,.1,.25),.3,.32,.2),((0,.42,.55),.22,.22,.2),((0,.5,.85),.12,.12,.2)],0x1b1a1c,7); p.loft([((0,.48,.82),.11,.1,.2),((0,.38,1.2),.06,.06,.2),((0,.22,1.38),.01,.01,.2)],OSSO,5)
@@ -134,7 +153,7 @@ def corvo(m):
     preto(m,(1.3,2.75,1.75)); corvoP(m,0,3.2,13.0,1.45)
 def carrasco(m):
     c=CSC['carrasco']; navioP(m,c); escotilha(m,1.5,2.8,2.2,1.8); [m.ico(.15,(x*.32-.6,1.5+.15+.24*(y),1.1+.28*(z)),0x2a2a30,0) for y in (0,1) for x in range(5-y) for z in range(2-y)]; corda(m,(-1.0,2.25,10.6)); barril_(m,(.95,1.5,8.6),.8)
-    preto(m,(1.5,3.3,2.25)); espinhos(m,'carrasco',15); caveiraP(m,0,3.55,14.35,1.25)
+    preto(m,(1.5,3.3,2.25)); espinhos(m,'carrasco',15); carrascoP(m,0,3.1,13.9,1.15)
     for s in (-1,1): junta(m,(lambda p:(p.ico(.3,(0,0,0),OSSO,1),p.caixa((.3,.2,.26),(0,-.28,.06),OSSO,bis=.03),[p.ico(.09,(q*.12,.02,.25),0x121113,0) for q in (-1,1)],p)[-1])(Mod()),(s*(ip(-7,c['B'])*.94),4.75,-7.0),0,0,0,1)
 def caravela(m): navioP(m,CSC['caravela']); escotilha(m,1.0,-1.6,1.7,1.4); barril_(m,(1.35,1.0,4.6),.75); barril_(m,(-1.4,1.0,4.5),.7); corda(m,(.6,1.35,6.4)); m.ico(.34,(0,3.55,8.85),0xe9b93f,0)
 def nau(m):

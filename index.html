@@ -568,7 +568,7 @@ function peca(ps,pai=scene){const m=new THREE.Mesh(geo(ps),MAT);m.castShadow=m.r
 
 // ===================== MODELOS (feitos no Blender, ver arte/modelos.py) =====================
 const b64=t=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-const ART=await(async()=>{const r=await fetch('modelos.json');if(!r.ok)throw new Error('modelos '+r.status);const tot=2499236,rd=r.body.getReader(),ch=[];let n=0;
+const ART=await(async()=>{const r=await fetch('modelos.json');if(!r.ok)throw new Error('modelos '+r.status);const tot=2502584,rd=r.body.getReader(),ch=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('go').textContent='Montando o porto… '+min(99,floor(n/tot*100))+'%'}
   // aparelho antigo sem descompressão no navegador: usa o arquivo completo
   if(typeof DecompressionStream==='undefined'){const q=await fetch('arte.json');if(!q.ok)throw new Error('modelos '+q.status);return q.json()}
