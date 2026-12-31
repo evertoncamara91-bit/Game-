@@ -981,7 +981,7 @@ rep("identC(CRI.p);if(MI.on)guarda();","identC(CRI.p);EU.armR='';if(MI.on)guarda
 rep("""`<button class="r" data-ab="${k}" aria-label="${n}" aria-selected="${k===CRI.ab}">${ic(i)}</button>`""","""`<button data-ab="${k}" aria-label="${n}" aria-selected="${k===CRI.ab}">${ic(i)}<span>${n.split(' ')[0]}</span></button>`""")
 rep("des=min(.48,430/w)*.5+.012","des=min(.56,500/w)*.5")
 # armas por cima (ou por baixo) da roupa certa
-_a=s.index("cinto.visible=coldre.visible=S.arm.tem.includes('revolver');");_b=s.index("noCol.visible=",_a);s=s[:_a]+"""{const q=(S.arm.tem.includes('revolver')?'r':'')+(S.arm.tem.some(k=>LONGA[k])?'l':'');if((EU.armR||'')!==q){EU.armR=q;fazAv(EU)}}cinto.visible=band.visible=false;const ANC=EU.av.M.anc||{};coldre.visible=!!ANC.coldre;coldre.children[0].visible=false;if(ANC.coldre)coldre.position.set(ANC.coldre[0]*.96,ANC.coldre[1]+.035,ANC.coldre[2]+.01);vesteW(k);if(ANC.costas!=null)for(const w in COSW)if(COSW[w].visible)COSW[w].position.z+=min(.03,ANC.costas+.175);if(ANC.lado)for(const w in CINT)if(CINT[w].visible&&CINT[w].parent===EU.q){const p=CINT[w].position;p.x*=max(1,(ANC.lado+.025)/.222)}"""+s[_b:]
+_a=s.index("cinto.visible=coldre.visible=S.arm.tem.includes('revolver');");_b=s.index("noCol.visible=",_a);s=s[:_a]+"""{const q=(S.arm.tem.includes('revolver')?'r':'')+(S.arm.tem.some(k=>LONGA[k])?'l':'');if((EU.armR||'')!==q){EU.armR=q;fazAv(EU)}}cinto.visible=band.visible=false;const ANC=EU.av.M.anc||{};coldre.visible=!!ANC.coldre;coldre.children[0].visible=false;if(ANC.coldre)coldre.position.set(ANC.coldre[0]*.96,ANC.coldre[1]+.035,ANC.coldre[2]+.01);vesteW(k);if(ANC.costas!=null)for(const w in COSW)if(COSW[w].visible)COSW[w].position.z+=min(.03,ANC.costas+.175);if(ANC.moc)emPeR(ANC.moc);if(ANC.lado)for(const w in CINT)if(CINT[w].visible&&CINT[w].parent===EU.q){const p=CINT[w].position;p.x*=max(1,(ANC.lado+.025)/.222)}"""+s[_b:]
 rep("noCol.visible=!(MI.on&&k==='revolver')","noCol.visible=!ANC.casaca&&!(MI.on&&k==='revolver')")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,LUR,LUK,LUDE,CATR,CONJR,tiraR,poR,roupaA,migraR,limpaR,fichaEu,poeConj,roupaPara,sorteiaR,FOTR,coldre,COSW,")
 # ===== saúde: coração sempre à vista, micróbio, fome e sede matam (31/12/2026) =====
@@ -991,7 +991,7 @@ rep("b.parentNode.classList.toggle('baixo',S[k]<20)}{const m=floor","b.parentNod
 rep("if(MI.sd>5&&S.vida<100)","if(MI.sd>5&&S.vida<100&&!semCura())")
 rep("if(S.fome<=0||S.sede<=0)S.ene=max(0,S.ene-h*5);","saudeH(h,dorme);if(S.fome<=0||S.sede<=0)S.ene=max(0,S.ene-h*5);")
 _a=s.index("if(S.ene<=0&&S.fome<=0&&S.sede<=0){S.din=max(0,S.din-30)");_b=s.index("Sumiram $30.',6)}",_a)+len("Sumiram $30.',6)}");s=s[:_a]+"morreSA();"+s[_b:]
-rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,saudeH,semCura,hudSA,morreSA,comeu,")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,emPeR,vesteW,fazAv,saudeH,semCura,hudSA,morreSA,comeu,")
 # ===== pegadas de quem corre, iguais para todos (31/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'pegadas.js').read()+"carregaMov();\nconst TAPA=")
 rep("juntoT(dt);pcT();","juntoT(dt);pegadaT(dt);pcT();")
