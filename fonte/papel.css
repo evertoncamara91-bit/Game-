@@ -128,3 +128,6 @@ body.binoc #rot,body.binoc #aviso,body.binoc #avn{display:none!important}#avn .i
 #cria button:focus-visible{outline:3px solid #f08a2c;outline-offset:2px}@media (prefers-reduced-motion:reduce){.st_{transition:none}}
 
 .cred{grid-column:1/-1;flex-basis:100%;width:100%;opacity:.55;font-size:11px;text-align:center;padding-top:6px}
+
+/* saúde */
+#st{gap:13px}#mal[hidden]{display:none}#mal{animation:malP 1.6s ease-in-out infinite}#mal .ic{color:#6f4391;fill:#6f4391}@keyframes malP{50%{transform:scale(1.12) rotate(6deg)}}
