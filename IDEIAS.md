@@ -90,3 +90,8 @@ Feito assim até ele decidir: quando alguém do grupo muda de sala, os outros re
 ## Bar e o campana (31/12/2026)
 - O bar ainda vai ser modelado. Atrás dele, na sombra, fica o campana, que nunca aparece na luz para não ser pego.
 - Compra o que foi roubado dos túmulos e vende passagem para o submundo.
+
+## Modo Deus no jogo inteiro (ideia do dono, 31/12/2026, mais para a frente)
+- Só no perfil dele, admin geral: criar e editar terreno, pôr, mover e tirar coisas em qualquer lugar do mapa, sem depender do Claude para cada mudança.
+- Base pronta no esboço da arena: `fonte/prototipos/arena/editor.js` (câmera, puxadores, medidas, desfazer, salvar) e a ideia de tudo nascer de uma PLANTA.
+- Para resolver antes: como o jogo sabe que é ele (hoje não há conta com login); onde a mudança fica guardada para todos os jogadores verem igual; o que acontece com quem está no lugar na hora; no jogo, chão novo passa por `alt`, `FIX`, `RET` e `SOLK`.
