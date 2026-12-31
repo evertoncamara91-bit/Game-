@@ -36,6 +36,7 @@ export const TIPOS={
  caixam:{n:'Caixote',d:{l:1.25,p:1.25,h:1.25},m:[['l','Comprimento',.5,8,.25],P(.5,8),AL(.25,5)]},
  caixab:{n:'Caixote baixo',d:{l:1.75,p:1,h:.75},m:[['l','Comprimento',.5,8,.25],P(.5,8),AL(.25,5)]},
  cubo:{n:'Quadradinho',d:{l:.6,p:.6,h:.6},m:[['l','Comprimento',.5,8,.25],P(.5,8),AL(.25,5)]},
+ molotov:{n:'Molotov',d:{e:2},m:[],mo:'garrafa'},// quem passa por cima pega
  tablado:{n:'Tablado',d:{l:4,p:3,h:.75},m:[L(1,20),P(1,20),AL(.25,4)]},
  rampa:{n:'Rampa',d:{l:3,p:1.5,h:.75},m:[L(1,12),P(.75,8),AL(.25,4)]},
  escada:{n:'Escada',d:{l:3,p:1.5,h:1.25},m:[L(1,12),P(.75,8),AL(.25,4)]},
