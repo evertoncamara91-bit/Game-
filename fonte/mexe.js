@@ -33,7 +33,7 @@ function botaoP(){if(PU&&PU.k==='corda'){PU.solta=1;return}if(CHAO_){CHAO_=null;
 const protegeP=()=>!PU?1:PU.k==='esquiva'&&PU.t<PU.d*.8?0:PU.k==='defende'&&PU.t<PU.d?.2:1;
 // ---------- a cada quadro. Devolve true quando o andar comum não deve rodar
 function mexeP(dt){const u=PU,P=S.eu;if(!u)return false;u.t+=dt;if(S.mont||painel==='x'){PU=null;return false}
- if(u.k==='pulo'){const p=cl(u.t/u.d);u.y=u.t<.07?0:3.4*(p*(1-p));if(u.t>=u.d){if(!S.bordo&&chE(P.x,P.z)<P.y0-.5&&funda(P.x,P.z)<.3)som(110,.14,'square',.08,60);PU=null;sfx('pouso')}return false}
+ if(u.k==='pulo'){const p=cl(u.t/u.d);u.y=u.t<.07?0:3.4*(p*(1-p));if(dt>0&&beiraM(u,dt))return true;if(u.t>=u.d){if(!S.bordo&&chE(P.x,P.z)<P.y0-.5&&funda(P.x,P.z)<.3)som(110,.14,'square',.08,60);PU=null;sfx('pouso')}return false}
  if(u.k==='esquiva'){const f=1-cl(u.t/u.d)**2;if(S.bordo){const B=S.bordo,r=S.nav.r,lx=u.vx*cos(r)-u.vz*sin(r),lz=u.vx*sin(r)+u.vz*cos(r);const k=hN(B.x+lx*f*dt,B.z+lz*f*dt);if(k!=null&&abs(B.x+lx*f*dt)<C.ox-.6){B.x+=lx*f*dt;B.z+=lz*f*dt}}else{P.x+=u.vx*f*dt;P.z+=u.vz*f*dt;bate(P,.35)}vel=0;mvx=mvz=0;if(u.t>=u.d+.1)PU=null;return true}
  if(u.k==='defende'){vel=0;mvx=mvz=0;P.r=wr(CAM.yaw);if(u.t>u.d)PU=null;return true}
  if(u.k==='escada'){vel=0;const y0=u.m?u.y0:u.e.y0,y1=u.m?u.y1:u.e.y1;u.ya+=u.d*dt*1.25;if(floor(u.t*2.1)!==u.n){u.n=floor(u.t*2.1);sfx('escada')}
@@ -43,17 +43,18 @@ function mexeP(dt){const u=PU,P=S.eu;if(!u)return false;u.t+=dt;if(S.mont||paine
  if(u.k==='corda'){vel=0;const q=u.q,w=2.0,A=.82;u.a=u.t<.7?-A*sm(0,.7,u.t):-A*cos((u.t-.7)*w)*(1+min(.12,u.t*.02));const va=u.t<.7?0:A*w*sin((u.t-.7)*w)*q.L,ok=u.t>.9&&va>3&&u.a>.28;
   if(ok&&(u.solta||u.t>4.2)){const p=cordaPt(q),r=cordaR(q),y=p.y-cos(u.a)*q.L-1.9*cos(u.a),h=sin(u.a)*q.L;if(q.s){S.bordo=null;modoB();perdeCh();camOk=true;TP.k=null}P.x=p.x+sin(r)*h;P.z=p.z+cos(r)*h;P.r=r;PU={k:'queda',ya:y,vx:sin(r)*va*cos(u.a)*.85,vz:cos(r)*va*cos(u.a)*.85,vy:va*sin(u.a)+1.6,t:0,co:1};q.sv=1;sfx('solta')}
   return true}
- if(u.k==='queda'){u.vy-=10.5*dt;u.ya+=u.vy*dt;P.x=cl(P.x+u.vx*dt,-190,190);P.z=cl(P.z+u.vz*dt,-168,432);P.r=wr(P.r);bate(P,.35);if(pousaX(u,dt))return true;const cy=chE(P.x,P.z),ag=fundaE(P.x,P.z)>PEITO&&deck(P.x,P.z)==null&&!naPt(P.x,P.z);if(u.vy<0&&u.ya<=(ag?supA(P.x,P.z)-.9:cy)){PU=null;vel=0;if(ag){esguicho(P.x,P.z,18,1.4);nadando=true;ndQ=.6;document.body.classList.add('nada');perdeCh();ndY=null}else{som(110,.16,'square',.1,55);for(let i=0;i<6;i++)pof(P.x+(random()-.5),cy+.1,P.z+(random()-.5),(random()-.5)*1.5,.7,(random()-.5)*1.5,.6,.18,0xd6b083);bate(P,.35);if(u.vy<-11){S.vida=max(5,S.vida-(-u.vy-11)*5);gesto('hit-knockback',1.1)}else gesto('jump-2',1.3,.62,1)}salvar()}return true}
+ if(u.k==='queda'){u.vy-=10.5*dt;u.ya+=u.vy*dt;P.x=cl(P.x+u.vx*dt,-190,190);P.z=cl(P.z+u.vz*dt,-168,432);P.r=wr(P.r);bate(P,.35);if(pousaX(u,dt))return true;if(quedaM(u,dt))return true;const cy=chE(P.x,P.z),ag=fundaE(P.x,P.z)>PEITO&&deck(P.x,P.z)==null&&!naPt(P.x,P.z);if(u.vy<0&&u.ya<=(ag?supA(P.x,P.z)-.9:cy)){PU=null;vel=0;if(ag){esguicho(P.x,P.z,18,1.4);nadando=true;ndQ=.6;document.body.classList.add('nada');perdeCh();ndY=null}else{som(110,.16,'square',.1,55);for(let i=0;i<6;i++)pof(P.x+(random()-.5),cy+.1,P.z+(random()-.5),(random()-.5)*1.5,.7,(random()-.5)*1.5,.6,.18,0xd6b083);bate(P,.35);if(u.vy<-11){S.vida=max(5,S.vida-(-u.vy-11)*5);gesto('hit-knockback',1.1)}else gesto('jump-2',1.3,.62,1)}salvar()}return true}
+ if(u.k==='mergulho')return mergulhaT(u,dt);
  if(u.k==='sobe'){vel=0;if(u.t>=u.d){PU=null;u.f()}return true}
  if(u.k==='cai'){vel=0;return true}
  return mexeX(u,dt)}
 const cordaR=q=>q.s?S.nav.r+q.s*PI/2:q.r;
 // põe o corpo na altura certa depois que a pose comum foi escolhida
 function puloY(){const u=PU,P=S.eu;P.y0=eu.position.y;if(!u)return;
- if(u.k==='pulo')eu.position.y+=u.y;
+ if(u.k==='pulo'){if(u.g0!==undefined&&!S.bordo&&eu.position.y<u.g0-1&&hypot(P.x-u.px,P.z-u.pz)<1.2)eu.position.y=u.g0;eu.position.y+=u.y}
  else if(u.k==='escada'||u.k==='alto'){if(S.bordo){const B=S.bordo;nv.localToWorld(eu.position.set(B.x,u.ya,B.z))}else{if(u.k==='alto'){const e=u.e,a=P.x-e.cx,b=P.z-e.cz,c=cos(e.cr),s=sin(e.cr),X=cl(a*c-b*s,-e.w,e.w),Z=cl(a*s+b*c,-e.p,e.p);P.x=e.cx+c*X+s*Z;P.z=e.cz-s*X+c*Z}eu.position.set(P.x,u.ya,P.z);eu.rotation.set(0,P.r,0)}}
  else if(u.k==='corda'){const q=u.q,p=cordaPt(q),r=cordaR(q),e=eu.scale.y;eu.rotation.set(-u.a,r,0,'YXZ');iA.set(0,1.88*e,.13).applyQuaternion(iQ.setFromEuler(eu.rotation));eu.position.set(p.x+sin(r)*sin(u.a)*q.L,p.y-cos(u.a)*q.L,p.z+cos(r)*sin(u.a)*q.L).sub(iA);if(!q.s){P.x=eu.position.x;P.z=eu.position.z;P.r=r}}
- else if(u.k==='queda'){eu.position.set(P.x,u.ya,P.z);eu.rotation.set(0,P.r,0)}
+ else if(u.k==='queda'||u.k==='mergulho'){eu.position.set(P.x,u.ya,P.z);eu.rotation.set(0,P.r,0)}
  else if(u.k==='sobe'){eu.position.set(u.x,u.ya,u.z);eu.rotation.set(0,u.r,0)}else puloX(u)}
 function cordasT(){const t=performance.now()/1000;for(const q of CORDAS){const s=PU&&PU.k==='corda'&&PU.q===q;q.c.rotation.set(s?-PU.a:sin(t*1.1+q.x)*.05,0,0)}if(nv.visible&&C.crd)for(const q of C.crd){const s=PU&&PU.k==='corda'&&PU.q===q;q.c.rotation.set(s?-PU.a:sin(t*1.1+q.s)*.05,q.s*PI/2,0)}if(BAQ){BAQ.t-=0}}
 // ---------- qual movimento gravado combina
@@ -64,6 +65,7 @@ function quemPU(a,dt){const u=PU,M=id=>MOVI[id].d;
  if(u.k==='salta')return{id:'jump-2',t:M('jump-2')*lerp(.06,.6,cl(u.t/u.d)),solto:1,k:14};if(u.k==='escN')return{id:'climb-ladder',t:((u.y+3)/1.5%1)*M('climb-ladder'),solto:1,k:7};
  if(u.k==='escada'){const id=u.m?'climb-pipe':'climb-ladder',L=u.m?1.05:1.5;return{id,t:(u.ya/L%1+1)%1*M(id),solto:1,k:7}}
  if(u.k==='corda')return{id:'rope-swing',t:u.t*1.0,solto:1,k:8};
+ if(u.k==='mergulho'||u.k==='queda'&&u.mc)return poseM(u);
  if(u.k==='queda')return{id:'jump-2',t:M('jump-2')*.3,solto:1,k:7};
  if(u.k==='sobe')return{id:'climbup-1m-rm',t:M('climbup-1m-rm')*cl(u.t/u.d),solto:1,k:14};
  if(u.k==='cai')return{id:'death-a',t:min(4.5,u.t*2.4),k:10};return null}

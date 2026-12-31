@@ -8,8 +8,10 @@ function topoR(x,z){let m=null,f=null;for(const q of ROK){if(abs(q.x-x)>q.R||abs
 const chE=(x,z)=>{const c=chaoP(x,z,PEITO),k=topoR(x,z);return k&&k.y>c?k.y:c},fundaE=(x,z)=>{const f=funda(x,z);if(f<.2)return f;const k=topoR(x,z);return k?min(f,supA(x,z)-k.y):f};
 // quanto a pedra passa do que o corpo consegue vencer (acima de 0 = barra)
 function sobraE(x,z,pe,r){let m=-1;const c=topoR(x,z);if(c&&c.y>chaoP(x,z,PEITO)+.3)m=max(c.y-pe-.36,c.n[1]<FIRME?c.y-pe-.03:-1);for(const [a,b] of LAD_E){const k=topoR(x+a*r,z+b*r);if(k)m=max(m,k.y-pe-.62)}return m}
+// quantos pontos do corpo encostam na pedra: encostado nela dá para sair, nunca para entrar mais
+function tocaE(x,z,pe,r){let n=0;for(const [a,b] of LAD_E){const k=topoR(x+a*r,z+b*r);if(k&&k.y-pe>.62)n++}const c=topoR(x,z);return c&&c.y-pe>.36?n+20:n}
 var RPE=null;
-function pedraE(o,r,pe){const p=RPE;if(!p)return;const dx=o.x-p.x,dz=o.z-p.z,D=hypot(dx,dz);if(D<1e-5||D>2)return;if(!ROK.some(q=>abs(q.x-o.x)<q.R+r&&abs(q.z-o.z)<q.R+r))return;const s0=max(0,sobraE(p.x,p.z,pe,r)),ok=(x,z)=>{const s=sobraE(x,z,pe,r);return s<=0||s<s0-1e-4};if(ok(o.x,o.z))return;
+function pedraE(o,r,pe){const p=RPE;if(!p)return;const dx=o.x-p.x,dz=o.z-p.z,D=hypot(dx,dz);if(D<1e-5||D>2)return;if(!ROK.some(q=>abs(q.x-o.x)<q.R+r&&abs(q.z-o.z)<q.R+r))return;const s0=max(0,sobraE(p.x,p.z,pe,r)),n0=s0>0?tocaE(p.x,p.z,pe,r):0,ok=(x,z)=>{const s=sobraE(x,z,pe,r);return s<=0||s<s0-1e-4||s0>0&&n0<20&&s<s0+.02&&tocaE(x,z,pe,r)<n0||s0>0&&n0>0&&n0<20&&s<s0+.02&&tocaE(x,z,pe,r)===n0&&topoR(x+dx/D*(r+.02),z+dz/D*(r+.02))===null};if(ok(o.x,o.z))return;
  const a0=atan2(dx,dz);for(let i=1;i<7;i++)for(const s of [1,-1]){const a=a0+s*i*.25,d=D*cos(i*.25),x=p.x+sin(a)*d,z=p.z+cos(a)*d;if(ok(x,z)){o.x=x;o.z=z;return}}o.x=p.x;o.z=p.z}
 // dentro de uma casa da cidade (medida das paredes)? devolve a saída mais perto
 function dentroE(x,z,r=.35){for(const h of PJ){if(!h.seg)continue;const dx=x-h.cx,dz=z-h.cz;if(abs(dx)>9||abs(dz)>9)continue;const c=cos(h.r),s=sin(h.r),a=dx*c-dz*s,b=dx*s+dz*c,u=h.w/2-abs(a),v=h.p/2-abs(b);if(u<.02||v<.02)continue;const A=u<v?(a<0?-1:1)*(h.w/2+r):a,B=u<v?b:(b<0?-1:1)*(h.p/2+r);return[h.cx+c*A+s*B,h.cz-s*A+c*B]}return null}

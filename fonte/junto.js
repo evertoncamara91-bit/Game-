@@ -46,6 +46,8 @@ function poeJP(p,dt){const L=p.L;if(!L.length||!p.f||!movOk)return;if(!p.o||p.nf
  const fora=e.o||DEN||CRI;o.g.visible=!fora;if(p.cv)p.cv.g.visible=!fora&&!!(e.m||e.h);if(p.nv)p.nv.visible=false;p.x=P[0];p.y=P[1];p.z=P[2];p.r=P[3];if(p.nI&&!DEN&&!CRI&&!(CAJ&&CAJ.p===p)&&hypot(p.nI[1]-cam.position.x,p.nI[2]-cam.position.z)<250&&!escNJ(p,p.nI))desNJ(p,dt);if(fora)return;
  // ritmo do movimento: medido entre dois recados
  if(p.ea!==e.a){p.ea=e.a;p.at=e.q;p.rt=1;p.eq=e}else if(e.a&&p.eq!==e){const D=MOVI[e.a].d,c=MOVI[e.a].c,d=e.q-p.eq.q,dd=c?((d%D)+D)%D:d,T=(e.t-p.eq.t)/1000;if(T>.05&&T<.6)p.rt=cl(dd/T,0,4);let er=e.q-p.at;if(c)er-=Math.round(er/D)*D;p.at+=abs(er)>.45?er:er*.35;p.eq=e}
+ // o amigo entrou de cabeça: a água espirra aqui também
+ if(e.a===CABM){const h=p.at>=1;if(h&&!p.mg)esguicho(P[0],P[2],24,1.6);p.mg=h}else p.mg=0;
  for(const q in p.W||{})p.W[q].visible=q===e.w;if(e.w&&!(p.W||={})[e.w])p.W[e.w]=mod(e.w,o.g);
  // cavalo solto do outro: todo mundo vê ele vindo ao apito
  if(e.h&&!e.m){const a=A.h||e.h,b=B.h||e.h,l=hypot(a[0]-b[0],a[2]-b[2])>9,M=misJ(a,b,l?1:K);p.cv||=cavaloJ();p.cv.g.visible=true;p.cv.g.position.set(M[0],M[1],M[2]);p.cv.g.rotation.set(0,gJ(a[3],b[3],l?1:K),0);animR(p.cv,M[4],dt)}

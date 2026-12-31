@@ -1151,6 +1151,11 @@ rep("carregaMov();\nconst TAPA=",open(P+'botoes.js').read()+"carregaMov();\ncons
 rep("giro((e.clientX-r.left-r.width/2)/42,(e.clientY-r.top-r.height/2)/42)","giro((e.clientX-r.left-r.width/2)/(r.width/128*42),(e.clientY-r.top-r.height/2)/(r.width/128*42))")
 rep("['J','amigos']","['J','amigos'],['O','menu e ajustes']")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,btMn,get BTO(){return BTO},get EDT(){return EDT},medeB,poeBtn,")
+# ===== mergulho de cabeça (31/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'mergulho.js').read()+"carregaMov();\nconst TAPA=")
+rep("mexeP(dt)?0:SBI?","(cabT(),mexeP(dt))?0:SBI?")
+rep("function camera(dt){const P=S.eu,y=lerp(eu.position.y,","function camera(dt){const P=S.eu,y=lerp(PU&&PU.k==='mergulho'?max(eu.position.y,supA(P.x,P.z)-.55):eu.position.y,")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,preveM,MOVI,CABM,")
 # ===== caminho (31/12/2026): cavalo, moradores, guarda e bandidos contornam tudo e desviam uns dos outros =====
 rep("carregaMov();\nconst TAPA=",open(P+'caminho.js').read()+"carregaMov();\nconst TAPA=")
 rep("povoP(dt);povoI(dt);","caminhoT(dt);povoP(dt);povoI(dt);")

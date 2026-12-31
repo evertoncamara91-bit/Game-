@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pt import *
 JS=r"""async()=>{const g=__g,S=g.S,R=[],ok=(t,c,x='')=>R.push([t,!!c,String(x)]);window.__para=true;g.comeca();S.h=10;S.cli={k:'sol',h:9999};S.chuva=0;S.gado.length=0;S.bic.length=0;S.cav.x=-190;S.cav.z=-190;
 const q=(n=3,f)=>{for(let i=0;i<n;i++){S.fome=S.sede=S.ene=90;g.quadro(1/30);g.corpoTeste();f&&f(i)}},vai=(x,z,r=0)=>{S.mont=false;S.eu.x=x;S.eu.z=z;S.eu.r=r;g.J.x=g.J.y=0;q(6)},t=()=>g.atual&&g.atual.t,a=()=>g.EU.av,puxa=(L,re)=>L.find(a=>re.test(a.t));
-const M=Object.values(g.MOVI);ok('todos os movimentos chegaram',M.length===83&&g.movOk,M.length);ok('nenhum número quebrado',M.every(c=>c.v.every(Number.isFinite)));
+const M=Object.values(g.MOVI).filter(m=>m.id!=='mergulho-cab');ok('todos os movimentos chegaram',M.length===83&&g.movOk,M.length);ok('nenhum número quebrado',M.every(c=>c.v.every(Number.isFinite)));
 ok('todo mundo com o corpo novo',[...g.AVS].every(o=>o.av&&o.av.M.tri>900&&o.av.M.tri<7000)&&!g.EU.ms.some(m=>m.parent===g.EU.pE),[...g.AVS].map(o=>o.av.M.tri).join().slice(0,60));
 // andar: o quadril não dá tranco
 vai(-20,150);g.J.y=.42;q(30);let mx=0,y0=null;q(60,()=>{const y=a().P[1];if(y0!=null)mx=Math.max(mx,Math.abs(y-y0));y0=y});ok('andar sem tranco para cima',mx<.022&&a().src==='walk',mx.toFixed(3)+' '+a().src);
@@ -22,7 +22,7 @@ const e=g.ESC[0];g.BN.length=0;S.band=S.dia+9;vai(e.x,e.z,e.r);{const b=puxa(g.a
 for(const [i,c] of g.CORDAS.entries()){vai(c.x-Math.sin(c.r)*.9,c.z-Math.cos(c.r)*.9,c.r);g.PU=null;g.pegaCorda(c);q(30);ok('segura a corda '+i,g.PU.k==='corda');q(150);ok('solta e cai na água '+i,!g.PU&&document.body.classList.contains('nada'),[S.eu.x|0,S.eu.z|0])}
 ok('na água o corpo fica dentro dela',g.EU.g.position.y<-.9,g.EU.g.position.y.toFixed(2));q(40);ok('a água se mexe em volta',g.ANL.some(m=>m.visible));
 // navio: mastro, pulo, corda, náufrago
-S.nav.x=-20;S.nav.z=345;S.nav.r=0;const C=g.C;S.bordo={x:0,z:C.gav.z-.6,r:0,l:0};q(5);{const b=puxa(g.acoesPU([]),/mastro/);ok('oferece subir no mastro',!!b);b&&b.f()}q(260);ok('chega na gávea',g.PU&&g.PU.k==='alto'&&g.PU.m&&g.EU.g.position.y>8,g.EU.g.position.y.toFixed(1));g.botaoP();q(90);ok('pula da gávea no mar, fora do casco',!S.bordo&&!g.PU&&document.body.classList.contains('nada')&&Math.hypot(S.eu.x-S.nav.x,S.eu.z-S.nav.z)>2.5);
+S.nav.x=-20;S.nav.z=345;S.nav.r=0;const C=g.C;S.bordo={x:0,z:C.gav.z-.6,r:0,l:0};q(5);{const b=puxa(g.acoesPU([]),/mastro/);ok('oferece subir no mastro',!!b);b&&b.f()}q(260);ok('chega na gávea',g.PU&&g.PU.k==='alto'&&g.PU.m&&g.EU.g.position.y>8,g.EU.g.position.y.toFixed(1));g.botaoP();q(130);ok('pula da gávea no mar, fora do casco',!S.bordo&&!g.PU&&document.body.classList.contains('nada')&&Math.hypot(S.eu.x-S.nav.x,S.eu.z-S.nav.z)>2.5);
 S.bordo={x:C.crd[0].lx-.3,z:C.crd[0].lz,r:0,l:0};q(4);{const b=puxa(g.acoesPU([]),/corda/);ok('corda no navio',!!b);b&&b.f()}q(230);ok('a corda leva para o mar',!S.bordo&&!g.PU,JSON.stringify([!!S.bordo,g.PU&&g.PU.k,g.PU&&g.PU.t]));
 S.bordo={x:0,z:0,r:0,l:0};S.fez.nfg=null;for(let i=0;i<300&&!(g.NFG&&g.NFG.on);i++)g.nfgT(.2);ok('aparece um náufrago',g.NFG&&g.NFG.on);g.NFG.x=S.nav.x+9;g.NFG.z=S.nav.z;q(5);const d0=S.din;{const b=puxa(g.acoesV_([]),/náufrago/);ok('dá para puxar com a corda',!!b);b&&b.f()}ok('salvar rende',S.din>d0&&S.fez.nfg===S.dia);S.bordo=null;document.body.classList.remove('bordo','leme');
 // casa: coisas na mesa
