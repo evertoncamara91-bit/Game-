@@ -33,7 +33,8 @@ Antes de fazer:
   2. faca ou espada, conforme a escolha na sala de aquecimento;
   3. molotov (ainda não existe no jogo, precisa ser criado).
 - A equipe que vence leva um baú com coisas difíceis de fazer ou de achar.
-- Ainda sem definir: de quanto em quanto tempo acontece, como o jogador é chamado, quantas rodadas, o que perde quem morre.
+- Decidido pelo dono em 31/12/2026: só existe dentro do submundo. Acontece quando um grupo marca com outro, ou em desafio individual. Cada um paga a sua entrada, de valor alto. Todo o dinheiro e loot que a pessoa tem na mão vai para o prêmio do grupo campeão. No fim, os vencedores saem para a sala de aquecimento e abrem um baú para cada jogador que morreu.
+- PROPOSTA do Claude, esperando o sim do dono: 1x1 até 4x4, lados iguais; vida única, uma rodada; armas iguais dadas pela arena, as próprias entram no baú; roupa, banco, casa e navio não entram; antes de aceitar, cada grupo vê o valor em jogo do outro; companheiro morto do lado campeão recebe de volta o que é dele e a parte dos tickets; baú aberto por turnos, um item por vez, quem mais derrubou começa; submundo fica com 10% dos tickets; quem cai da internet tem 20 s para voltar, depois conta como morto; antes de começar, desistir devolve tudo; depois de 3 minutos a água sobe e empurra todos para o meio.
 
 ## Roupa comprada com dinheiro de verdade (30/12/2026)
 Ideia do dono: algumas roupas bonitas da galeria ficariam à venda por dinheiro real. Hoje a regra ainda é "pessoal, não será vendido", então nada foi feito. Antes de começar: decidir se o jogo vira produto, ter conta de jogador (a compra não pode sumir com o navegador), e vender só aparência, nunca vantagem.
@@ -71,3 +72,13 @@ Feito assim até ele decidir: quando alguém do grupo muda de sala, os outros re
 - Sugestões do Claude, sem resposta ainda: três estados (nova, surrada, rasgada) em vez de porcentagem; o que não cabe mais não cai, só impede de pegar; consertar com tecido ou couro; os outros jogadores veem a mochila e o estado dela; jogo salvo antigo ganha a maior para ninguém perder nada.
 - 31/12/2026: modeladas no ramo `mochilas` (peças `mochImp`, `alforje`, `mochila` em `pecas.js`, compartimento `ri`; arma longa em pé do lado por `emPeR`; ainda fora do jogo, à espera do sim dele sobre a imagem). Espaços propostos, menores porque ele achou 40/80/120 demais: bolso 8, improvisada 15 (fibra e graveto), embornal 25, alforje 40, couro 60. Madeira, tábua e pedra ocupam 2, ferramenta 3, bala quase nada.
 - Menus novos (protótipo aprovado por ele em 31/12/2026: "Boa é isso") entram no jogo junto com o espaço da mochila, começando por Mochila e Fazer.
+
+## Cemitério vivo e roubo de túmulo (31/12/2026)
+- O cemitério atrás da igreja começa vazio. Túmulos e lápides aparecem conforme as pessoas morrem, iguais para todos.
+- Alguns túmulos têm coisa valiosa. Roubar tem consequência.
+- O que sai dali só se vende no submundo ou com o campana.
+- PROPOSTA, esperando o sim: nome e dia na lápide; cavar com pá, de noite, demora; quem vê denuncia (multa e comércio fechado, como já é na igreja); o dono do túmulo é avisado, e só sabe quem foi se alguém viu; no máximo uns 24 túmulos, os antigos dão lugar.
+
+## Bar e o campana (31/12/2026)
+- O bar ainda vai ser modelado. Atrás dele, na sombra, fica o campana, que nunca aparece na luz para não ser pego.
+- Compra o que foi roubado dos túmulos e vende passagem para o submundo.
