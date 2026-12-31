@@ -1,0 +1,6 @@
+DEGOLA: créditos do material de fora
+
+Ícones: game-icons.net (https://game-icons.net), licença CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), com alterações de cor e tamanho.
+Letras: Kalam (Indian Type Foundry) e Caveat Brush (Impallari Type), licença SIL Open Font License 1.1.
+Movimentos: Quaternius e Mesh2Motion, domínio público.
+Motor 3D: three.js, licença MIT.

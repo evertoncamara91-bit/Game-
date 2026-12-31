@@ -389,7 +389,8 @@ for _n in ('bt','ba','base','pomo','placa','painel','ct','ce'):
     s,_q=_re.subn(r'--'+_n+r':url\(data:image/webp;base64,[A-Za-z0-9+/=]+\)',lambda m:'--'+_n+':'+_u(_n+'.webp','image/webp'),s);assert _q==1,(_n,_q)
 s,_q=_re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis[^>]*>','',s);assert _q==1
 _i=s.index('</style>',s.index('/* luneta */'));s=s[:_i]+"@font-face{font-family:GizT;src:"+_u('letra.woff2','font/woff2')+" format('woff2');font-weight:100 900;size-adjust:97%;ascent-override:92%;descent-override:30%}@font-face{font-family:GizB;src:"+_u('titulo.woff2','font/woff2')+" format('woff2')}:root{--placav:"+_u('placav.webp','image/webp')+";--placaz:"+_u('placaz.webp','image/webp')+";--logo:"+_u('logo.webp','image/webp')+"}"+open(P+'papel.css').read()+s[_i:]
-rep("Ícones: game-icons.net, CC BY 3.0</small>","Ícones: game-icons.net, CC BY 3.0. Letras: Kalam e Caveat Brush, OFL</small>")
+# créditos: fora da tela a pedido do dono (31/12/2026); ficam no arquivo creditos.txt, que vai junto do jogo (a licença dos ícones exige)
+rep('<small style="position:absolute;right:16px;bottom:10px;color:#f3e3c0b0;font-size:12px;font-weight:500">Ícones: game-icons.net, CC BY 3.0</small>',"")
 # mapa: papel onde ainda não se pintou, cor onde já
 rep("g.drawImage(mapaBase,(ox+HALF-W/2/e)*ME,(oz+HALF-H/2/e)*ME,W/e*ME,H/e*ME,0,0,W,H);","g.drawImage(mapaBase,(ox+HALF-W/2/e)*ME,(oz+HALF-H/2/e)*ME,W/e*ME,H/e*ME,0,0,W,H);if(GF.giz)papelMapa(g,ox,oz,W,H,e);")
 rep("g.fillStyle=l.cla?'#ead8b4':'#2b170ce8';g.fill();g.lineWidth=sel?3.5:1.8;g.strokeStyle=sel?'#ff7a2b':'#b98f55'","g.fillStyle=l.cla?'#f7bd35':'#fffdf6';g.fill();g.lineWidth=sel?4:2.5;g.strokeStyle=sel?'#e2452e':'#23305e'")
@@ -459,7 +460,7 @@ rep("const ICA=[","const ICA=[[/no fogão/,'panela'],[/fogueira/,'fogo'],")
 rep("'Peixe assado enche mais que milho.'","'Peixe no espeto enche mais que milho. Leve um graveto.'")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,FGM,lugarFg,naoFg,abreFg,horaF,luzFg,achaPn,gastaFg,FOGO,refazFg,abreF:o=>abreFg(o),")
 # ===== igreja, cemitério, freira, velho doido e roubo do cofre (28/12/2026) =====
-rep("const TAPA=ART._tapa||{};",open(P+'tranca.js').read()+open(P+'arromba.js').read()+open(P+'igreja.js').read()+"const TAPA=ART._tapa||{};")
+rep("const TAPA=ART._tapa||{};",open(P+'tranca.js').read()+open(P+'arromba.js').read()+open(P+'largada.js').read()+open(P+'prosa.js').read()+open(P+'igreja.js').read()+"const TAPA=ART._tapa||{};")
 rep("inv:{ensopado:0,","inv:{gazua:0,ensopado:0,")
 rep("const EST=ESTB;","const EST=[...ESTB,[[2,200],[-7,198]],[[-7,198],[-27,194]]];")
 rep("// tamanho de cada árvore: fina","for(const a of ARV)if(a.x>-66&&a.x<-26&&a.z>184&&a.z<204){a.x=-67-hash(a.x,a.z)*5;a.y=alt(a.x,a.z)}\n// tamanho de cada árvore: fina")
@@ -877,7 +878,7 @@ rep("gunH=''}if(!A)return;let f=0,da=0;","gunH=''}if(!A)return;if(CAJ)NAU.v=NAU.
 rep("  const T=aguaU.t.value,F=NAU.F||={};if(ultK!==","  if(CAJ)guiaCJ();const T=aguaU.t.value,F=NAU.F||={};if(ultK!==")
 rep("function danoN(p,tp,on){","function danoN(p,tp,on){if(CAJ)return;")
 rep("function avariaN(dt,A,f){if(!S.bordo){return}","function avariaN(dt,A,f){if(!S.bordo){return}if(CAJ){NAU.rc=max(0,NAU.rc-dt);if((hudT_-=dt)<0){hudT_=.2;hudN()}return}")
-rep("function timaoOn(){","function timaoOn(){if(CAJ)return;")
+rep("function timaoOn(){","function timaoOn(){if(CAJ)return;LAR='ja';")
 rep("abre('barco')","abreBJ()",2)
 rep("function fecha(){painel=null;","function abreBJ(){if(CAJ)aviso('Isso é com '+CAJ.p.nome+', que é o capitão.',3);else abre('barco')}\nfunction fecha(){painel=null;")
 rep("acoesV_(acoesPU(acaoV(S.bordo?acoesBd(acoes()):!S.chp&&!CHF.length?acoes():acaoCh(acoes()).sort((a,b)=>a.d-b.d))))","tripJ(acoesV_(acoesPU(acaoV(S.bordo?acoesBd(acoes()):!S.chp&&!CHF.length?acoes():acaoCh(acoes()).sort((a,b)=>a.d-b.d)))))")
@@ -902,8 +903,6 @@ rep("if((rodando||CRI)&&!document.hidden&&qN<3&&cru<.5)","if((rodando||CRI)&&!pa
 rep("if(qF/qT<33&&","if(qF/qT<(EC.on?23:27)&&")
 rep("quadro(dt);pinta(dt)}requestAnimationFrame(laco)","quadro(dt);pintaB(n,dt)}requestAnimationFrame(laco)")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,EC,ritmoB,pulaB,pintaB,")
-# créditos obrigatórios das licenças: saíram do menu e ficam no pé do alforje (31/12/2026)
-rep("${tlP()}</div>`;if(painel==='merc')","${tlP()}<small class=\"cred\">Ícones: game-icons.net, CC BY 3.0. Letras: Kalam e Caveat Brush, OFL</small></div>`;if(painel==='merc')")
 # ===== abertura: filme na carga, DEGOLA, pintor e pinceladas (30/12/2026) =====
 import json as _j;AB=_j.load(open(P+'abertura.json'));rep("</head><body>","</head><body>"+open(P+'abertura.html').read().replace('/*BAT*/',_j.dumps(AB['bat'],separators=(',',':'))).replace('/*TZ*/',str(AB['tz'])))
 rep("if(!window.__para&&pulaB(n,ult))","if(!window.__para&&(paraA()||pulaB(n,ult)))")
@@ -917,6 +916,7 @@ rep("if(location.hash==='#debug')window.__g=","if(/^#debug/.test(location.hash))
 # ===== criador de personagem no esquema de RP (30/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'criador.js').read()+"carregaMov();\nconst TAPA=")
 # ===== caderno de amigos (31/12/2026) =====
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,PROSA,prosa,amizP,")
 rep("carregaMov();\nconst TAPA=",open(P+'amigos.js').read()+"carregaMov();\nconst TAPA=")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,FJ,CTA,CADA,btF,fotoG,cadr,abreF,fechaF,FF,tickF,poeAv,lutaF,salaF,")
 _K='xcl xca xcp xta xtp xsa xsi xsg xsp xoa xod xot xoi xop xnl xnc xnp xnb xnt xml xma xmp xbl xba xbp xjl xja xjp xql xqa xqp xet xea xfo xom xpe xci xqu xpn xps xtc'.split()

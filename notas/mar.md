@@ -22,3 +22,4 @@ Regra do dono (26/12/2026): trancar a embarcação é função do capitão ou de
 7. Uma embarcação de combate.
 Prontos as sete (28/12/2026): `bote`, `barco`, `caravela`, `medio`, `nau`, `explora`, `combate`. As quatro novas foram adiantadas a pedido do dono. Classe nova = uma entrada em `CLS` (porto.js) mais o modelo; o inimigo usa as mesmas classes.
 Passos da página já no jogo: 1 a 4. Próximo: 5 (tripulação nos postos), depois duelo, âncora e cadeado, online.
+- **Largar o cais (`largada.js`, 31/12/2026, pedido do dono):** ao pegar o timão encostado, o navio se afasta sozinho, de lado, em 3,6 s (`largaC`/`largaT`), e a vela pega aos poucos. Encostou andando, o casco escorrega na madeira e a proa vira para o lado livre (`deslizaC`); antes ele enganchava porque o empurrão era medido do ponto que batia até o meio do navio. `preN` devolve em `D` as partes do cais tocadas. Teste: `testes/cais.py` (22, as sete embarcações).
