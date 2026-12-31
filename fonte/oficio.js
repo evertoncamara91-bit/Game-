@@ -14,7 +14,7 @@ const colB={a:[],p:[]};let colP=false;
 function prepC(){colP=true;for(const [t,m] of [['a',ARBU],['p',PDRA]]){const M=m.mm||m.instanceMatrix.array;for(let i=0;i<m.count||i*16<(m.mm?m.mm.length:0);i++){const j=i*16,s=hypot(M[j],M[j+1],M[j+2]);if(s<.01)continue;colB[t].push({t,i,m,x:M[j+12],z:M[j+14],s,M:M.slice(j,j+12)})}}for(const k in S.col||={})mostraC(k,false)}
 const achaC=k=>colB[k[0]].find(o=>o.i===+k.slice(1));
 function mostraC(k,sim){const o=achaC(k);if(!o)return;const M=o.m.mm||o.m.instanceMatrix.array,f=sim?1:o.t==='a'?.6:.0001;for(let i=0;i<12;i++)M[o.i*16+i]=o.M[i]*f;if(o.m.mm)VIlv.suj=true;else o.m.instanceMatrix.needsUpdate=true;
- if(o.t==='p'){for(const q of SOL.get(K8(floor(o.x/8)+99,floor(o.z/8)+99))||[])if(hypot(q.x-o.x,q.z-o.z)<.5){q.R0??=q.R;q.R=sim?q.R0:-99}for(const b of OBS)if(b.sol&&hypot(b.x-o.x,b.z-o.z)<.1){b.r0??=b.r;b.r=sim?b.r0:-9}}}
+ if(o.t==='p'){for(const q of SOL.get(K8(floor(o.x/8)+99,floor(o.z/8)+99))||[])if(hypot(q.x-o.x,q.z-o.z)<.5){q.R0??=q.R;q.R=sim?q.R0:-99}for(const q of ROK)if(!q.o&&hypot(q.x-o.x,q.z-o.z)<.1)q.fora=!sim;for(const b of OBS)if(b.sol&&hypot(b.x-o.x,b.z-o.z)<.1){b.r0??=b.r;b.r=sim?b.r0:-9}}}
 function leva(o,dias){const k=o.t+o.i;(S.col||={})[k]=dias;mostraC(k,false)}
 const daQ=q=>{let t=0;for(const k in q)if(q[k]){const n=q[k];t?setTimeout(()=>ganha(k,n),t):ganha(k,n);t+=700}};
 function diaC(){for(const k in S.col||={})if(--S.col[k]<=0){delete S.col[k];mostraC(k,true)}}
