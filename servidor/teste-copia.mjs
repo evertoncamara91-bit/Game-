@@ -7,7 +7,7 @@ const liga=(u,token)=>new Promise(k=>{const w=new WebSocket(u.replace('http','ws
 rmSync('/tmp/dg-copia.db',{force:true});rmSync('/tmp/dg-copia-cf',{recursive:true,force:true});
 try{
  P.push(spawn('node',['node.mjs'],{env:{...process.env,PORTA:8795,BANCO:'/tmp/dg-copia.db',CODIGO_DONO:COD,CODIGO_COPIA:COP,ORIGENS:'*'},stdio:'ignore'}));
- P.push(spawn('node_modules/.bin/wrangler',['dev','--port','8796','--persist-to','/tmp/dg-copia-cf','--var','CODIGO_DONO:'+COD,'--var','CODIGO_COPIA:'+COP],{stdio:'ignore',detached:true}));
+ P.push(spawn('node_modules/.bin/wrangler',['dev','--cwd','..','--port','8796','--persist-to','/tmp/dg-copia-cf','--var','CODIGO_DONO:'+COD,'--var','CODIGO_COPIA:'+COP],{stdio:'ignore',detached:true}));
  for(const u of[A,B])for(let i=0;i<90;i++){try{if((await fetch(u+'/api/vivo')).ok)break}catch(e){}await dorme(1000)}
  const jogo=JSON.stringify({x:'"á"'.repeat(60000)}),a=await pede(A,'cria',{u:'everton',s:'senha-boa-1'});await pede(A,'dono',{token:a.token,cod:COD});await pede(A,'guarda',{token:a.token,d:jogo,r:0});for(let i=0;i<5;i++)await pede(A,'cria',{u:'gente'+i,s:'senha-gente-'+i});
  const g=await liga(A,a.token);await g.w.D({a:'rabisca',p:Array.from({length:150},(_,i)=>({id:'peca'+i,t:'bloco',x:i,y:0,z:1,e:[1,1,1]}))});await g.w.D({a:'publica'});g.w.close();
