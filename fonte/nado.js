@@ -17,14 +17,14 @@ function poeN(g,x,z,r,a,e,q,y0){const s=supA(x,z)+sin(performance.now()/520+x)*.
 function esguicho(x,z,n=10,v=1){const y=supA(x,z)+.1;for(let i=0;i<n;i++){const a=random()*TAU;pof(x+cos(a)*.3,y,z+sin(a)*.3,cos(a)*1.5*v,1.4+random()*2.2*v,sin(a)*1.5*v,.7,.1+random()*.1,0xe6fbf8)}poca(x,z,0,0,1.5,1);som(420,.22,'sine',.09,90);setTimeout(()=>som(260,.3,'triangle',.05,60),60)}
 const funda=(x,z)=>supA(x,z)-alt(x,z);
 const perdeCh=()=>{if(!S.chp&&EU.per.ch)tiraCh(EU,true)};
-function nado(dt){if(!DEN)chapeus(dt);const P=S.eu,f=funda(P.x,P.z),era=nadando;if(S.bordo||S.mont||DEN)nadando=false;else if(nadando)nadando=f>PEITO-.16;else nadando=f>PEITO&&!naPt(P.x,P.z)&&deck(P.x,P.z)==null;
+function nado(dt){if(!DEN)chapeus(dt);const P=S.eu,f=fundaE(P.x,P.z),era=nadando;if(S.bordo||S.mont||DEN)nadando=false;else if(nadando)nadando=f>PEITO-.16;else nadando=f>PEITO&&!naPt(P.x,P.z)&&deck(P.x,P.z)==null;
  if(nadando!==era){document.body.classList.toggle('nada',nadando);if(nadando){if(MI.on)guarda();if(RO.on)fechaR();esguicho(P.x,P.z,vel>3?14:7,vel>3?1.2:.7);perdeCh()}}
  ndQ+=((nadando?1:0)-ndQ)*min(1,dt*7);if(ndQ<.004)ndQ=0;if(!nadando)return;
  ndP+=dt*(1.2+vel*2.1)*cl(vel*2);if(rodando&&!painel){const v_=cl(vel/2.7);if(vel>.4){S.ene=max(0,S.ene-dt*(.7+1.5*v_*v_));if(S.ene<=4&&(ndF-=dt)<0){ndF=1.1;MI.sd=0;S.vida=max(0,S.vida-2.5);som(190,.2,'sine',.06,110);if(!ndA){ndA=1;aviso('Sem fôlego! Pare e boie, ou procure uma escada.',4)}if(S.vida<=0){S.vida=1;cai({x:P.x,z:P.z+1})}}}else if(S.ene<30)S.ene=min(30,S.ene+dt*1.6);if(S.ene>14)ndA=0;const [cx,cz]=corre(P.x,P.z);P.x+=cx*dt*.3;P.z+=cz*dt*.3;
   // o casco do navio parado não deixa passar por dentro
   if(nv.visible&&nauA()){const [a,b]=nvL(P.x,P.z);if(b>C.pp-.3&&b<C.pr+.3){const w=larg(C,b,.1)+.45;if(abs(a)<w)[P.x,P.z]=nvM((a<0?-1:1)*w,b)}}bate(P,.35)}
  if((ndO-=dt*(.5+vel))<0){ndO=vel>.8?1.9:1;poca(P.x,P.z,-sin(P.r)*vel*.3,-cos(P.r)*vel*.3,.55,random()<.5?1:-1);const y=supA(P.x,P.z)+.06;if(vel>.8){for(let i=0;i<3;i++)pof(P.x-sin(P.r)*(1+random()*.3),y,P.z-cos(P.r)*(1+random()*.3),(random()-.5)*.8,.9+random()*.8,(random()-.5)*.8,.5,.1,0xf2fffb);if(random()<.6)som(300+random()*120,.13,'sine',.03,120)}}}
-function poeEu(y0,dt){const P=S.eu,e=eu.scale.y;let y=nadando?eu.position.y:chaoP(P.x,P.z,PEITO)+y0;
+function poeEu(y0,dt){const P=S.eu,e=eu.scale.y;let y=nadando?eu.position.y:pisaE(dt)+y0;
  // subir no cais ou cair dele não é um pulo seco
  if(ndY!=null){ndY=lerp(ndY,y,min(1,dt*9));if(abs(ndY-y)<.03)ndY=null;else y=ndY}
  if(ndQ>0){const a=poseN(EU,ndP,cl(vel/1.5),ndQ);poeN(eu,P.x,P.z,P.r,a,e,ndQ,y)}else{eu.position.set(P.x,y,P.z);eu.rotation.set(0,P.r,0)}}
