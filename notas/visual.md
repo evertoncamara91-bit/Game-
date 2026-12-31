@@ -26,4 +26,4 @@ Menus (31/12/2026): protótipo https://claude.ai/artifact/ViMAhnaoogVcqZSbMH1WSw
 
 ## Central de sons (31/12/2026)
 - Página de escolha em `fonte/prototipos/sons/`: `lista.py` (143 sons do jogo, com o código de hoje e as gravações novas), `monta.py` (junta, nivela e gera `somN.json` e `index.html`; `index.html` é gerado de `pagina.html`). Pacotes livres (CC0): npm `game-sound-effects` e GitHub `Robj1925/free-sfx-library`.
-- As escolhas do dono ficam no banco do artifact, coleção `escolhas` (um documento por som: `e` = a, b, c, hoje, mudo ou nenhum; `n` = recado). Só trocar no jogo depois que ele escolher; tudo sai por `sdS()` e o crédito vai em `creditos.txt`.
+- As escolhas do dono ficam no banco do artifact `418a1429-533f-439c-aa06-044f4055ec62`, coleção `escolhas` (um documento por som: `e` = a, b, c, hoje, mudo ou nenhum; `n` = recado). Só trocar no jogo depois que ele escolher; tudo sai por `sdS()` e o crédito vai em `creditos.txt`.
