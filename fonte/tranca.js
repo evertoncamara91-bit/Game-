@@ -21,7 +21,7 @@ function cabeZ(g,x){if(x<TZ.ch[0]-7)return[-34,84];let hi=TZ.rep-TZ.te-4;const l
 function andaZ(g,dx){const pa=Math.sign(dx)*2;let q=abs(dx);while(q>0){const nx=cl(g.px+pa*min(1,q/2),84,TZ.x1+24);q-=2;const [lo,hi]=cabeZ(g,nx);if(g.h>hi+5||g.h<lo-5){if(!(g.bt>0)){g.bt=.25;som(g.px<TZ.ch[0]?190:260,.05,'triangle',.05,130)}break}
   // encosta de leve na ponta de um pino: a gazua abaixa e passa raspando
   if(g.h>hi){g.h=hi;if(!(g.rs>0)){g.rs=.09;som(520,.02,'triangle',.025)}}if(g.h<lo)g.h=lo;g.px=nx}}
-function moveZ(dx,dy){const g=GZN;if(!g||g.cai||g.abre)return;if(giraN(g)&&g.te){giraZ(0,dy);return}
+function moveZ(dx,dy){const g=GZN;if(!g||g.cai||g.abre)return;if(giraN(g)){giraZ(0,dy);return}
  const u=TZ.ganho;if(dx&&abs(dx)>abs(dy)*.6)andaZ(g,dx*u*1.7);g.at=g.P.findIndex(p=>abs(p.x-g.px)<=8);
  // subindo na beirada de uma casa, a ponta escorrega para dentro dela
  if(g.at<0&&dy<0){const p=g.P.find(p=>abs(p.x-g.px)<15);if(p){andaZ(g,cl(p.x-g.px,-1.6,1.6));g.at=g.P.findIndex(p=>abs(p.x-g.px)<=8)}}
@@ -32,15 +32,16 @@ function moveZ(dx,dy){const g=GZN;if(!g||g.cai||g.abre)return;if(giraN(g)&&g.te)
  const h0=g.h;g.h=cl(g.h+q,lo,hi);if(p&&!p.ok)p.h=cl(g.h-TZ.rep+TZ.ba+p.b,0,p.r+13);g.vy=(g.vy||0)+g.h-h0}
 function soltaZ(){if(GZN)GZN.dedo=false}
 // ---- dedo da tensão
-function apertaZ(on){const g=GZN;if(!g||g.cai||g.abre)return;if(on){if(!g.te){g.te=1;clique(420,.05)}g.lg=0}else if(g.te)g.lg=.001}
-function largouZ(g){g.te=0;g.lg=0;const n=okZ(),p=g.P[g.at],em=p&&!p.ok&&p.h>1.5||g.gl+g.gr>.05;for(const q of g.P)if(q.ok){q.ok=0;q.h=q.r;q.tr=1}g.gl=g.gr=0;g.seg=0;if(n)for(let i=0;i<n;i++)setTimeout(()=>clique(700-i*70,.06),i*45);if(em&&(n||p.h>4))quebraZ(g)}
-// ---- giro final: os dois dedos descem juntos
-function giraZ(l,r){const g=GZN;if(!g||!g.te||!giraN(g))return;g.gl=cl(g.gl+l/64);g.gr=cl(g.gr+r/64);g.ge=(g.ge||0)+max(0,l);g.gd=(g.gd||0)+max(0,r)}
+function apertaZ(on){const g=GZN;if(!g||g.cai||g.abre||giraN(g))return;if(on){if(!g.te){g.te=1;clique(420,.05)}g.lg=0}else if(g.te)g.lg=.001}
+function largouZ(g){g.te=0;g.lg=0;const n=okZ(),p=g.P[g.at],em=p&&!p.ok&&p.h>1.5;for(const q of g.P)if(q.ok){q.ok=0;q.h=q.r;q.tr=1}g.gl=g.gr=0;g.seg=0;if(n)for(let i=0;i<n;i++)setTimeout(()=>clique(700-i*70,.06),i*45);if(em&&(n||p.h>4))quebraZ(g)}
+// ---- fim (31/12/2026, pedido do dono): duas bolinhas, uma para cada dedo; chegou dentro do círculo, prende. As duas dentro, abre. Aqui nada quebra e pode soltar o dedo
+const BOL={x:[165,525],y0:72,y1:246,r:31,R:43};
+function giraZ(l,r){const g=GZN;if(!g||g.cai||g.abre||g.jg>0||!giraN(g))return;const L=(BOL.y1-BOL.y0)*(g.esc||1),f=(k,d)=>{if(g[k]>=1||!d)return;g[k]=cl(g[k]+d/L);if(g[k]>.9){g[k]=1;clique(900,.08);navigator.vibrate&&navigator.vibrate(15)}};f('gl',l);f('gr',r)}
 function quebraZ(g){S.inv.gazua--;const q=cadZ();q.k[g.id]=gastaZ(g.id)+1;g.cai={t:0,x:g.px,h:g.h};g.ten=0;g.seg=0;g.fo=0;g.treme=1;bateM();for(const p of g.P)if(!p.ok)p.tr=1;
- // o tranco solta o último pino; no meio do giro, solta dois
- const gi=g.gl+g.gr>.02;for(let i=0;i<(gi?2:1);i++){const u=g.P.filter(p=>p.ok).pop();if(u){u.ok=0;u.h=u.r;u.tr=1}}g.gl=g.gr=0;barulho()}
+ // o tranco solta o último pino
+ {const u=g.P.filter(p=>p.ok).pop();if(u){u.ok=0;u.h=u.r;u.tr=1}}g.gl=g.gr=0;barulho()}
 {const pn=$('pn'),D=new Map();
- pn.addEventListener('pointerdown',e=>{if(painel!=='gaz'||!GZN||e.target.closest('button'))return;const [sx]=DEITA?[e.clientY/innerHeight]:[e.clientX/innerWidth],esq=e.pointerType!=='mouse'&&sx<.4&&![...D.values()].some(d=>d.k==='te');D.set(e.pointerId,{k:esq?'te':'ga',x:e.clientX,y:e.clientY});if(esq)apertaZ(true);else GZN.dedo=true;try{pn.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ pn.addEventListener('pointerdown',e=>{if(painel!=='gaz'||!GZN||e.target.closest('button'))return;const [sx]=DEITA?[e.clientY/innerHeight]:[e.clientX/innerWidth],fim=giraN(GZN),esq=fim?sx<.5:e.pointerType!=='mouse'&&sx<.4&&![...D.values()].some(d=>d.k==='te');D.set(e.pointerId,{k:esq?'te':'ga',x:e.clientX,y:e.clientY});if(esq)apertaZ(true);else GZN.dedo=true;try{pn.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
  pn.addEventListener('pointermove',e=>{const d=D.get(e.pointerId);if(!d||!GZN)return;const [a,b]=giro(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;if(d.k==='te')giraZ(b,0);else{moveZ(a,b);if(GZN.tcl)giraZ(b,0)}});
  for(const k of ['pointerup','pointercancel'])pn.addEventListener(k,e=>{const d=D.get(e.pointerId);if(!d)return;D.delete(e.pointerId);if(d.k==='te')apertaZ(false);else if(![...D.values()].some(d=>d.k==='ga'))soltaZ()});
  // no computador, a barra de espaço é o dedo da tensão
@@ -49,18 +50,17 @@ function quebraZ(g){S.inv.gazua--;const q=cadZ();q.k[g.id]=gastaZ(g.id)+1;g.cai=
 function gazT(dt){if(painel!=='gaz'){GZN=null;return}const g=GZN;if(!g)return;g.t+=dt;g.treme=max(0,g.treme-dt*3);g.bt=max(0,(g.bt||0)-dt);g.rs=max(0,(g.rs||0)-dt);g.tk+=((g.te?1:0)-g.tk)*min(1,dt*12);
  for(const p of g.P){p.tr=max(0,p.tr-dt*4);if(p!==g.P[g.at]||p.ok)p.h=max(0,p.h-dt*170*p.mo);if(!p.ok&&abs(p.x-g.px)<20&&!g.cai)p.h=max(p.h,g.h-TZ.rep+TZ.ba+p.b)}
  if(g.abre){g.abre+=dt;if(g.abre>.95){const f=g.f;GZN=null;fecha();f();return}desenhaZ(g);return}
- if(g.lg&&(g.lg+=dt)>.16)largouZ(g);
+ if(giraN(g))g.lg=0;if(g.lg&&(g.lg+=dt)>.16)largouZ(g);
  if(g.cai){g.cai.t+=dt;if(g.cai.t>.85){g.cai=null;Object.assign(g,{px:118,h:44,at:-1,fo:0});const a=podeZ(g.id)<1;if(a||S.inv.gazua<1){GZN=null;fecha();aviso(a?'Três gazuas quebradas nesta tranca. Só amanhã.':'A última gazua quebrou.',3.5);return}}desenhaZ(g);return}
- // último pino preso: hora de girar com cautela
- if(giraN(g)){if(g.jg>0){g.jg-=dt;g.gl=g.gr=g.gd=g.ge=0}const v=max(g.gd||0,g.ge||0)/max(dt,.008);g.gd=g.ge=0;g.gv+=(v-g.gv)*min(1,dt*10);const di=abs(g.gl-g.gr);if(g.gv>85)g.ten+=(g.gv-85)*.062*g.vel*dt;if(di>.26)g.ten+=(di-.26)*3.2*g.vel*dt;if(g.gv<70&&di<.2)g.ten=max(0,g.ten-dt*.35);
-  const s=floor(min(g.gl,g.gr)*9);if(s!==g.gs){g.gs=s;som(150+s*16,.05,'triangle',.05)}
-  if(g.ten>=1)quebraZ(g);else if(min(g.gl,g.gr)>=.97){g.abre=.01;S.fez.gz2=(S.fez.gz2||0)+1;SOM.madeira();[523,659,784].forEach((f,i)=>setTimeout(()=>som(f,.18,'triangle',.08),160+i*90))}desenhaZ(g);return}
+ // último pino preso: as duas bolinhas
+ if(giraN(g)){g.ten=0;g.te=1;if(g.jg>0){g.jg-=dt;g.gl=g.gr=0}g.bo=min(1,(g.bo||0)+dt*4);
+  if(g.gl>=1&&g.gr>=1){g.abre=.01;S.fez.gz2=(S.fez.gz2||0)+1;SOM.madeira();[523,659,784].forEach((f,i)=>setTimeout(()=>som(f,.18,'triangle',.08),160+i*90))}desenhaZ(g);return}g.bo=0;
  const p=g.P[g.at],c=p?TZ.rep-TZ.ba-p.b:0;
  if(g.px>TZ.ch[0]-7){if(!g.dedo){g.h=max(0,g.h-dt*190);g.fo=0}else if(p&&!p.ok&&g.h>c)g.h=max(c,g.h-dt*p.mo*(p.vo||1.9))}
  const sobe=(g.vy||0)/max(dt,.008);g.vy=0;
  if(p&&!p.ok){const h0=p.h;p.h=cl(g.h-c,0,p.r+13);const e=p.h-p.r;
   if(p.h>1.5&&abs(p.h-g.ult)>(e>-6?1.3:3.2)){g.ult=p.h;som((e>-6?760+e*24:330)+p.mo*40,.03,'triangle',.035)}
-  if(abs(e)<=p.fo&&g.te){if(!g.seg)som(1050,.05,'sine',.05);g.seg+=dt;p.tr=max(p.tr,.45);if(g.seg>.65){p.ok=1;g.seg=0;g.fo=0;g.ult=0;g.ten*=.5;g.h=min(g.h,c);clique(900,.07);setTimeout(()=>clique(1300,.05),60);if(giraN(g)){g.gl=g.gr=0;g.gv=g.gd=0;g.ten=0;g.jg=.5;som(620,.12,'triangle',.07,880)}}}else g.seg=0;
+  if(abs(e)<=p.fo&&g.te){if(!g.seg)som(1050,.05,'sine',.05);g.seg+=dt;p.tr=max(p.tr,.45);if(g.seg>.65){p.ok=1;g.seg=0;g.fo=0;g.ult=0;g.ten*=.5;g.h=min(g.h,c);clique(900,.07);setTimeout(()=>clique(1300,.05),60);if(giraN(g)){g.gl=g.gr=0;g.ten=0;g.jg=.35;som(620,.12,'triangle',.07,880)}}}else g.seg=0;
   // passou da linha, empurrou com pressa ou apertou mola dura demais: entorta
   if(e>p.fo)g.ten+=dt*(1.15+(e-p.fo)*.3)*g.vel*(.7+p.mo*.35);g.su=(g.su||0)+(abs(sobe)-(g.su||0))*min(1,dt*14);const lim=86-p.mo*14;if(g.su>lim&&p.h>2)g.ten+=(g.su-lim)*.012*g.vel*dt;if(e>p.fo&&h0-p.r<=p.fo){p.tr=1;som(210,.06,'square',.05,150)}}else g.seg=0;
  if(!p||p.ok||p.h<1)g.ten=max(0,g.ten-dt*.5);else if(p.h-p.r<=p.fo)g.ten=max(0,g.ten-dt*.08);
@@ -73,7 +73,7 @@ function hasteZ(px,h,ten){const T=TZ.rep-h,b=T+TZ.ga,de=px>TZ.ch[0]-7,cx=px-46,P
  for(let i=1;i<=5;i++){const t=i/5;P.push([lerp(cx,px,t),lerp(y1,b,t*t)])}P.push([px+1.5,b-9],[px,T+3]);return P}
 // ---- desenho: tudo em giz e lápis, com o traço tremendo de leve como desenho à mão
 const TINZ='#23305e',PAPZ='#fbf5e6';
-function desenhaZ(g){const c=$('gzc');if(!c||!c.clientWidth)return;const D=min(2.5,devicePixelRatio||1),w=Math.round(c.clientWidth*D),h=Math.round(c.clientHeight*D);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d'),E=min(w/TZ.W,h/TZ.H);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(E,0,0,E,(w-TZ.W*E)/2+(g.treme>0?sin(g.t*70)*4*g.treme*E:0),(h-TZ.H*E)/2);x.lineJoin=x.lineCap='round';
+function desenhaZ(g){const c=$('gzc');if(!c||!c.clientWidth)return;const D=min(2.5,devicePixelRatio||1),w=Math.round(c.clientWidth*D),h=Math.round(c.clientHeight*D);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d'),E=min(w/TZ.W,h/TZ.H);g.esc=E/D;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(E,0,0,E,(w-TZ.W*E)/2+(g.treme>0?sin(g.t*70)*4*g.treme*E:0),(h-TZ.H*E)/2);x.lineJoin=x.lineCap='round';
  const fr=floor(g.t*7);let sd=1;const J=a=>(hash(sd++*.731,fr*1.37)-.5)*a,
  fio=(P,fe,cor=TINZ,lw=3.2,a=1.5)=>{x.strokeStyle=cor;x.lineWidth=lw;x.beginPath();P.forEach(([u,v],i)=>i?x.lineTo(u+J(a),v+J(a)):x.moveTo(u+J(a),v+J(a)));if(fe)x.closePath();x.stroke()},
  giz=(P,cor,op=1,ri=.3,pa=9)=>{x.save();x.beginPath();P.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));x.closePath();x.globalAlpha=op;x.fillStyle=cor;x.fill();x.clip();let a=1e9,b=-1e9,m=1e9,n=-1e9;for(const [u,v] of P){a=min(a,u);b=max(b,u);m=min(m,v);n=max(n,v)}x.globalAlpha=ri;x.strokeStyle='#fffdf6';x.lineWidth=1.9;for(let u=a-(n-m);u<b;u+=pa){const o=hash(u|0,7)*pa;x.beginPath();x.moveTo(u+o,n);x.lineTo(u+o+(n-m)*.9,m);x.stroke()}x.restore()},
@@ -105,8 +105,11 @@ function desenhaZ(g){const c=$('gzc');if(!c||!c.clientWidth)return;const D=min(2
  // chapa da frente: cortada, com a boca por onde passam a gazua e a chave
  for(const q of [[[c0,40],[c1,40],[c1,Y],[c0+5,Y],[c0,Y-6]],[[c0,F+19],[c0+5,F+13],[c1,F+13],[c1,302],[c0,302]]]){giz(q,'#8d96a0',1,.3,7);fio(q,1,TINZ,3.2,1)}
  fio(co,0,TINZ,4);
- // giro: duas setas para baixo, a cor avisa a pressa
- if(giraN(g)&&!ab){const y=(g.t*40)%16;for(const [u,k] of [[60,g.gl],[660,g.gr]]){const q=g.ten>.55?'#e2452e':g.ten>.25?'#ef8a2c':'#4f8f3f';fio([[u,88+y],[u,142+y]],0,TINZ,13,1);fio([[u-18,124+y],[u,144+y],[u+18,124+y]],0,TINZ,13,1);fio([[u,88+y],[u,142+y]],0,q,8,.6);fio([[u-18,124+y],[u,144+y],[u+18,124+y]],0,q,8,.6);x.strokeStyle='#23305e33';x.lineWidth=7;x.beginPath();x.moveTo(u-24,184);x.lineTo(u+24,184);x.stroke();x.strokeStyle=q;x.beginPath();x.moveTo(u-24,184);x.lineTo(u-24+48*k,184);x.stroke()}}
+ // as duas bolinhas: a fechadura fica clara atrás, e cada bolinha desce pelo pontilhado até o círculo dela
+ if(giraN(g)&&!ab){x.globalAlpha=.7*(g.bo||0);x.fillStyle=PAPZ;x.fillRect(-40,-4,TZ.W+80,311);x.globalAlpha=g.bo||0;[g.gl,g.gr].forEach((k,i)=>{const u=BOL.x[i],y=lerp(BOL.y0,BOL.y1,k),ok=k>=1,B=BOL,pu=ok?0:sin(g.t*5)*2.5;
+  giz(ov(u,B.y1,B.R+pu,B.R+pu,26),ok?'#a9cf8f':'#fffdf6',1,.25,8);fio(ov(u,B.y1,B.R+pu,B.R+pu,26),1,ok?'#3f7a35':TINZ,5,1);
+  if(!ok){x.setLineDash([9,9]);if(B.y1-B.R-y-B.r>8)fio([[u,y+B.r+4],[u,B.y1-B.R-6]],0,TINZ,3.4,.8);x.setLineDash([]);const h=(g.t*46)%30,m=y+B.r+16+h;if(m<B.y1-B.R-8)fio([[u-13,m-12],[u,m],[u+13,m-12]],0,'#e2452e',6,.8)}
+  giz(ov(u,y,B.r,B.r,24),ok?'#6fae5c':i?'#5b9bd5':'#efb552',1,.3,7);fio(ov(u,y,B.r,B.r,24),1,TINZ,4.4,1);if(ok)fio([[u-13,y+1],[u-4,y+11],[u+15,y-11]],0,'#fffdf6',6,.6)});x.globalAlpha=1}
  // gazuas que ainda servem nesta tranca
  const re=max(0,min(podeZ(g.id),S.inv.gazua)-(g.cai?0:0));for(let i=0;i<TZ.max;i++){x.save();x.globalAlpha=i<re?1:.2;x.fillStyle=TINZ;x.translate(8+i*36,14);x.scale(.062,.062);x.fill(new Path2D(IC.gazua));x.restore()}
- if(g.dica&&!g.cai&&!ab){x.fillStyle=TINZ;x.textBaseline='middle';x.textAlign='center';x.font='19px GizT,sans-serif';const p=g.P[g.at],f=!TOQUE,m=!g.te?(f?'Segure a barra de espaço: é a chave de tensão':'Segure a chave com o dedo esquerdo, até o fim'):giraN(g)?(f?'Arraste para baixo, bem devagar':'Agora desça os dois dedos juntos, devagar'):g.px<TZ.ch[0]?g.h>24?'Abaixe a gazua até a boca da fechadura':'Agora enfie para a direita':!p?'Leve até embaixo de um pino':p.ok?'Este já foi. Vá para outro':p.h<p.r-p.fo?'Empurre devagar para cima':p.h<=p.r+p.fo?'Aí! Segure parado':'Passou! Desça um pouco';const W=x.measureText(m).width/2+16;giz(cx(396-W,311,W*2,26),PAPZ,1,0);fio(cx(396-W,311,W*2,26),1,TINZ,2.2,1);x.fillStyle=TINZ;x.fillText(m,396,325)}}
+ if((g.dica||giraN(g))&&!g.cai&&!ab){x.fillStyle=TINZ;x.textBaseline='middle';x.textAlign='center';x.font='19px GizT,sans-serif';const p=g.P[g.at],f=!TOQUE,m=giraN(g)?'Arraste as duas bolinhas até os círculos':!g.te?(f?'Segure a barra de espaço: é a chave de tensão':'Segure a chave com o dedo esquerdo, até o fim'):g.px<TZ.ch[0]?g.h>24?'Abaixe a gazua até a boca da fechadura':'Agora enfie para a direita':!p?'Leve até embaixo de um pino':p.ok?'Este já foi. Vá para outro':p.h<p.r-p.fo?'Empurre devagar para cima':p.h<=p.r+p.fo?'Aí! Segure parado':'Passou! Desça um pouco';const W=x.measureText(m).width/2+16;giz(cx(396-W,311,W*2,26),PAPZ,1,0);fio(cx(396-W,311,W*2,26),1,TINZ,2.2,1);x.fillStyle=TINZ;x.fillText(m,396,325)}}
