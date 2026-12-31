@@ -24,3 +24,4 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/some.py 80 3 /tmp`: compara fotos com e sem o corte do que não se vê, em lugares ao acaso; tem que dar "com diferença 0".
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
+- Pegadas: `testes/pegadas.py` (três jogadores).
