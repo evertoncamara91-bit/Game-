@@ -54,7 +54,7 @@ async def main():
             if i>0 and os.path.exists(path):await r.fulfill(path=path,content_type="application/javascript")
             else:await r.abort()
         await pg.route("https://cdn.jsdelivr.net/**",route);await pg.route("https://fonts.googleapis.com/**",lambda r:r.abort())
-        await pg.goto("http://localhost:8771/index.html#debug");await pg.wait_for_function("window.pronto===true",timeout=60000)
+        await pg.goto("http://localhost:8771/index.html#debug");await pg.wait_for_function("window.pronto===true",timeout=60000);import pt;await pg.evaluate(pt.ACHA)
         await pg.evaluate("()=>{const g=__g;if(!g.S.fr.l.length){g.S.fr.l.push(g.novaNau('medio'));g.noCais(0);g.S.meta=2}window.__para=true;g.comeca()}")
         N=[0]
         async def shot(js,n=60):
@@ -63,7 +63,7 @@ async def main():
         import json
         L=json.loads(await pg.evaluate(JS));bad=[l for l in L if l[0]!='ok ']
         print(len(L)-len(bad),'certas de',len(L));[print(*l) for l in (L if '-v' in sys.argv else bad)]
-        await pg.reload();await pg.wait_for_function("window.pronto===true",timeout=60000);await pg.evaluate("()=>{window.__para=true;__g.comeca();for(let i=0;i<20;i++)__g.quadro(.03)}")
+        await pg.reload();await pg.wait_for_function("window.pronto===true",timeout=60000);import pt;await pg.evaluate(pt.ACHA);await pg.evaluate("()=>{window.__para=true;__g.comeca();for(let i=0;i<20;i++)__g.quadro(.03)}")
         print('reabriu salvo:',await pg.evaluate("[document.querySelector('#go').textContent,__g.S.con.length,__g.S.arm.tem.length,__g.S.dia].join(' ')"))
         print(errs);await b.close()
 asyncio.run(main())

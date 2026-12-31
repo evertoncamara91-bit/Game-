@@ -18,6 +18,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/arromba.py`: 28, quem está perto vê a pessoa abrindo porta, baú e cofre.
 - `testes/atos.py`: 51 da gente nova, dos movimentos, pulo, escada, corda, soco e náufrago.
 - `testes/relacao.py`: 75 da relação de 29/12.
+- `testes/amigos.py`: 40 do caderno de amigos, com dois jogadores (aceita a pasta das fotos).
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/menus.py`: 12, nenhum menu abre espremido. Em 30/12/2026 uma classe `.cp` criada no criador espremeu todos (`.cp` é o miolo do `#pn`): antes de criar classe nova no `papel.css`, conferir se o nome já existe.
@@ -26,3 +27,5 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 - Pegadas: `testes/pegadas.py` (três jogadores).
+- Bolsa, sacos e menu novo: `testes/bolsa.py` (25, dois jogadores). Nos outros testes `ACHA` (em `pt.py`) tira o limite da bolsa e acha o botão pelo nome antigo na ficha.
+- `testes/empunho.py [foto.jpg]`: 22 do corpo armado, com dois jogadores. Não rodar `junto`, `mesmo` e `empunho` ao mesmo tempo: usam o mesmo correio e a mesma sala, e um atrapalha o outro.

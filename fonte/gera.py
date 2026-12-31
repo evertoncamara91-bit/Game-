@@ -916,6 +916,9 @@ rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return M
 rep("if(location.hash==='#debug')window.__g=","if(/^#debug/.test(location.hash))window.__g=")
 # ===== criador de personagem no esquema de RP (30/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'criador.js').read()+"carregaMov();\nconst TAPA=")
+# ===== caderno de amigos (31/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'amigos.js').read()+"carregaMov();\nconst TAPA=")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,FJ,CTA,CADA,btF,fotoG,cadr,abreF,fechaF,FF,tickF,poeAv,lutaF,salaF,")
 _K='xcl xca xcp xta xtp xsa xsi xsg xsp xoa xod xot xoi xop xnl xnc xnp xnb xnt xml xma xmp xbl xba xbp xjl xja xjp xql xqa xqp xet xea xfo xom xpe xci xqu xpn xps xtc'.split()
 rep("ln:1,c4:0xe9b93f,...o});","ln:1,c4:0xe9b93f,cb:-1,"+','.join(k+':0' for k in _K)+",...o});")
 rep("...(ex.op||{})};\n","...(ex.op||{})};if(p.sx!=null)medeC(p,op);\n")
@@ -981,7 +984,7 @@ rep("identC(CRI.p);if(MI.on)guarda();","identC(CRI.p);EU.armR='';if(MI.on)guarda
 rep("""`<button class="r" data-ab="${k}" aria-label="${n}" aria-selected="${k===CRI.ab}">${ic(i)}</button>`""","""`<button data-ab="${k}" aria-label="${n}" aria-selected="${k===CRI.ab}">${ic(i)}<span>${n.split(' ')[0]}</span></button>`""")
 rep("des=min(.48,430/w)*.5+.012","des=min(.56,500/w)*.5")
 # armas por cima (ou por baixo) da roupa certa
-_a=s.index("cinto.visible=coldre.visible=S.arm.tem.includes('revolver');");_b=s.index("noCol.visible=",_a);s=s[:_a]+"""{const q=(S.arm.tem.includes('revolver')?'r':'')+(S.arm.tem.some(k=>LONGA[k])?'l':'');if((EU.armR||'')!==q){EU.armR=q;fazAv(EU)}}cinto.visible=band.visible=false;const ANC=EU.av.M.anc||{};coldre.visible=!!ANC.coldre;coldre.children[0].visible=false;if(ANC.coldre)coldre.position.set(ANC.coldre[0]*.96,ANC.coldre[1]+.035,ANC.coldre[2]+.01);vesteW(k);if(ANC.costas!=null)for(const w in COSW)if(COSW[w].visible)COSW[w].position.z+=min(.03,ANC.costas+.175);if(ANC.lado)for(const w in CINT)if(CINT[w].visible&&CINT[w].parent===EU.q){const p=CINT[w].position;p.x*=max(1,(ANC.lado+.025)/.222)}"""+s[_b:]
+_a=s.index("cinto.visible=coldre.visible=S.arm.tem.includes('revolver');");_b=s.index("noCol.visible=",_a);s=s[:_a]+"""{const q=(S.arm.tem.includes('revolver')?'r':'')+(S.arm.tem.some(k=>LONGA[k])?'l':'');if((EU.armR||'')!==q){EU.armR=q;fazAv(EU)}}cinto.visible=band.visible=false;const ANC=EU.av.M.anc||{};coldre.visible=!!ANC.coldre;coldre.children[0].visible=false;if(ANC.coldre)coldre.position.set(ANC.coldre[0]*.96,ANC.coldre[1]+.035,ANC.coldre[2]+.01);vesteW(k);if(ANC.costas!=null)for(const w in COSW)if(COSW[w].visible)COSW[w].position.z+=min(.03,ANC.costas+.175);if(ANC.moc)emPeR(ANC.moc);if(ANC.lado)for(const w in CINT)if(CINT[w].visible&&CINT[w].parent===EU.q){const p=CINT[w].position;p.x*=max(1,(ANC.lado+.025)/.222)}"""+s[_b:]
 rep("noCol.visible=!(MI.on&&k==='revolver')","noCol.visible=!ANC.casaca&&!(MI.on&&k==='revolver')")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,LUR,LUK,LUDE,CATR,CONJR,tiraR,poR,roupaA,migraR,limpaR,fichaEu,poeConj,roupaPara,sorteiaR,FOTR,coldre,COSW,")
 # ===== saúde: coração sempre à vista, micróbio, fome e sede matam (31/12/2026) =====
@@ -991,7 +994,7 @@ rep("b.parentNode.classList.toggle('baixo',S[k]<20)}{const m=floor","b.parentNod
 rep("if(MI.sd>5&&S.vida<100)","if(MI.sd>5&&S.vida<100&&!semCura())")
 rep("if(S.fome<=0||S.sede<=0)S.ene=max(0,S.ene-h*5);","saudeH(h,dorme);if(S.fome<=0||S.sede<=0)S.ene=max(0,S.ene-h*5);")
 _a=s.index("if(S.ene<=0&&S.fome<=0&&S.sede<=0){S.din=max(0,S.din-30)");_b=s.index("Sumiram $30.',6)}",_a)+len("Sumiram $30.',6)}");s=s[:_a]+"morreSA();"+s[_b:]
-rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,saudeH,semCura,hudSA,morreSA,comeu,")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,emPeR,vesteW,fazAv,saudeH,semCura,hudSA,morreSA,comeu,")
 # ===== pegadas de quem corre, iguais para todos (31/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'pegadas.js').read()+"carregaMov();\nconst TAPA=")
 rep("juntoT(dt);pcT();","juntoT(dt);pegadaT(dt);pcT();")
@@ -1015,5 +1018,60 @@ rep("if(EU.av&&EU.av.of)bo.y+=EU.av.of[1];","const bc_=canoEmp(EU,A.cano);if(bc_
 rep("b=n.w.localToWorld(new V3(0,.07,L2.cano))","b=canoEmp(n,L2.cano)||n.w.localToWorld(new V3(0,.07,L2.cano))")
 rep("b=n.w.localToWorld(new V3(0,.07,1.24))","b=canoEmp(n,1.24)||n.w.localToWorld(new V3(0,.07,1.24))")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,ARN,canoEmp,IXA,sobeMi,")
+# ===== bolsa com espaço e menus na moldura única (31/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'bolsa.js').read()+open(P+'menu.js').read()+"carregaMov();\nconst TAPA=")
+rep("terra:[0],con:[],","terra:[0],bol:0,sac:[],con:[],")
+rep("S.inv=Object.assign(NOVO().inv,j.inv);temSave=true","S.inv=Object.assign(NOVO().inv,j.inv);if(j.bol===undefined)S.bol={k:'mochila',d:100};temSave=true")
+rep("if(MUNV[k])entraM(k,n,.55);S.inv[k]+=n;flut(k,'+'+n);SOM.ok()","if(MUNV[k])entraM(k,n,.55);const c=entra_(k,n);if(c)flut(k,'+'+c);SOM.ok()")
+rep("p=c?c.$:5;if(S.din>=p){","p=c?c.$:5;if(S.din>=p&&cabeU(D.cs,1)){")
+rep("&&!(D.c==='mapa'&&temMp())){S.din-=","&&!(D.c==='mapa'&&temMp())&&cabeU(D.c,1)){S.din-=")
+rep("const [k,n,p]=MUN[D.mu];if(S.din>=p){","const [k,n,p]=MUN[D.mu];if(S.din>=p&&cabeU(k,n)){")
+rep("for(const k in o.c)S.inv[k]+=max(1,floor(o.c[k]/2))","for(const k in o.c)entra_(k,max(1,floor(o.c[k]/2)))")
+rep("S.inv.bala+=n.chefe?8:3;if(random()<.45)S.inv.tecido++;","entra_('bala',n.chefe?8:3);if(random()<.45)entra_('tecido',1);")
+rep("{S.inv.gazua++;setTimeout(()=>flut('gazua'","{entra_('gazua',1);setTimeout(()=>flut('gazua'")
+rep("S.inv.cartucho+=4}","entra_('cartucho',4)}")
+rep("const n=min(10,A.p[v]||0);A.p[v]-=n;","const n=min(10,A.p[v]||0,cabemM(v));if(!n&&A.p[v])bolCheia();A.p[v]-=n;")
+rep("const n=min(10,A.b[v]||0);A.b[v]-=n;","const n=min(10,A.b[v]||0,cabemM(v));if(!n&&A.b[v])bolCheia();A.b[v]-=n;")
+rep("for(const q in o)S.inv[q]=(S.inv[q]||0)+o[q];S.din+=vale(n)","for(const q in o)entra_(q,o[q]);S.din+=vale(n)")
+rep("S.fez.rasga=S.dia;S.inv.tecido++;","S.fez.rasga=S.dia;entra_('tecido',1);")
+rep("if(S.din<MERC[b]||b==='vara'&&varas().length>2)return;","if(S.din<MERC[b]||b==='vara'&&varas().length>2||b!=='vara'&&!cabeU(b,1))return;")
+rep("const n=it.h>0?it.k:it.o;S.inv[n]=(S.inv[n]||0)+it.q}","entra_(it.h>0?it.k:it.o,it.q)}")
+rep("n=min(I.l||1,floor(ljE(k,it)));if(n<1||I.f&&temF(it))return;","n=min(I.l||1,floor(ljE(k,it)));if(n<1||I.f&&temF(it)||!I.f&&!cabeU(it,n))return;")
+rep("for(const k in o.dep)S.inv[k]=(S.inv[k]||0)+floor(o.dep[k]/2)","for(const k in o.dep)entra_(k,floor(o.dep[k]/2))")
+rep("for(const k in m)S.inv[k]=(S.inv[k]||0)+floor(m[k]/2)","for(const k in m)entra_(k,floor(m[k]/2))")
+rep("if(!it||it.h>0)return;L.splice(i,1);ganha(it.o,it.q)","if(!it||it.h>0||!cabeU(it.o,it.q))return;L.splice(i,1);ganha(it.o,it.q)")
+rep("if(!q||q.h>0)return;L.splice(n,1);if(REC[p])","if(!q||q.h>0)return;if(!cabeB_(p,q)){bolCheia();return}L.splice(n,1);if(REC[p])")
+rep("levaV(b,b.it,S,S.inv,k,b.it[k]);delete b.it[k]}","const n=min(b.it[k],cabemM(k));if(n<1){bolCheia();return}levaV(b,b.it,S,S.inv,k,n);if(!(b.it[k]>0))delete b.it[k]}")
+rep("levaV(q.a,q.i,S,S.inv,it,min(+v,q.i[it]||0));","{const n=min(+v,q.i[it]||0,cabemM(it));if(n<1){bolCheia();return}levaV(q.a,q.i,S,S.inv,it,n)}")
+rep("S.vida-=d;MI.tr=1;","S.vida-=d;gastaBol(d>12?7:4);MI.tr=1;")
+rep("S.per=c.p;","S.per=c.p;bolCri();")
+# a bolsa gasta escurece, em mim e nos outros
+rep("xtc:0,...o}","xtc:0,xus:0,...o}")
+rep("L.push([q[0],CATR[q[0]][3][q[1]]])}const t=","L.push([q[0],k==='ri'&&p.xus>0?gastaT(CATR[q[0]][3][q[1]],p.xus):CATR[q[0]][3][q[1]]])}const t=")
+rep("// lista de peças da pessoa.","const gastaT=(t,n)=>{const r={};for(const k in t)r[k]=typeof t[k]==='string'&&t[k][0]==='#'?escR(nuR(t[k]),n>1?.5:.74):t[k];return r};\n// lista de peças da pessoa.")
+# sacos no chão, na rede e no botão de fazer
+rep("juntoT(dt);pegadaT(dt);","juntoT(dt);pegadaT(dt);sacosT(dt);")
+rep("pg:pgTodas(),l:[","pg:pgTodas(),sc:sacSai(),l:[")
+rep("if(!p.pgv){p.pgv=1;","sacChega(p,o.sc);if(!p.pgv){p.pgv=1;")
+rep("let imJ=0;function certoJ(p,o){","let imJ=0;function certoJ(p,o){if(o.k==='sq'||o.k==='sg'){sacJ(p,o);return}")
+rep("function acaoCh(A){","function acaoCh(A){acaoSac(A);")
+rep("!S.chp&&!CHF.length?acoes()","!S.chp&&!CHF.length&&!SACM.size?acoes()")
+# armazém vende bolsa, até existir a loja de roupas
+rep("if(painel==='armeiro')h+=painelW();","if(painel==='arm')h+=`<div class=\"sep\">${ic('saco')}Bolsas</div><div class=\"gr\">${Object.keys(BOLS).filter(k=>BOLS[k].$).map(k=>btV('bol_'+k,'saco',BOLS[k].n,bolRuim(k)?'já tem':'$'+BOLS[k].$,bolRuim(k)||S.din<BOLS[k].$,`<span class=\"nota\">cabem ${BOLS[k].v}</span>`)).join('')}</div>`;if(painel==='armeiro')h+=painelW();")
+rep("else if(a==='q'){const [p,n]=b.split(':');","else if(a==='bol'){if(!BOLS[b]||bolRuim(b)||S.din<BOLS[b].$)return;S.din-=BOLS[b].$;novaBol(b)}else if(a==='q'){const [p,n]=b.split(':');")
+rep("Rasgar um pano da roupa","Rasgar um pano")
+rep("mat:{n:'Materiais',i:'tecido',l:()=>[","mat:{n:'Materiais',i:'tecido',l:()=>[DEF('mochImp'),")
+rep("k==='fogueira'?naoFg():","k==='fogueira'?naoFg():k==='mochImp'?bolRuim(k)?'já tem':'':")
+# a moldura
+rep("function desenha(){const T=","function desenha(){if(MNS[painel])return desMN();$('pn').classList.remove('mq');const T=")
+rep("VC=-1;BAUM=0;ABA=0;","VC=-1;BAUM=0;ABA=0;MNA=0;MNK=null;MNQ=1;")
+rep("if(!b)return;const D=b.dataset;\n  if(D.r!=null)","if(!b)return;let D=b.dataset;if(MNS[painel]){D=clicaMN(D);if(!Object.keys(D).length)return}\n  if(D.r!=null)")
+rep("if((vivoT-=dt)>0)return;vivoT=.25;const F=","if((vivoT-=dt)>0)return;vivoT=.25;if(MNS[p])return vivoMN(p);const F=")
+rep("no alforje, em Criar.","na mochila, em Fazer.",2)
+rep("ou faça a sua no alforje.","ou faça a sua na mochila.")
+rep("Do seu alforje","Da sua mochila");rep("Seu alforje</h3>","Sua mochila</h3>")
+rep("['B','alforje']","['B','mochila']")
+rep("estragaram no alforje","estragaram na mochila");rep("estragou no alforje","estragou na mochila")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,achaMN,REC,abaFaz,capT(v){CAPT=v},BOLS,capM,cheioM,cabemM,pesM,entra_,ganha,gastaBol,novaBol,poeBol,estB,poeSac,todosSac,SACM,largaM,MNS,bolCri,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
