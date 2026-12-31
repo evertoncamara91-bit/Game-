@@ -37,3 +37,30 @@ Antes de fazer:
 
 ## Roupa comprada com dinheiro de verdade (30/12/2026)
 Ideia do dono: algumas roupas bonitas da galeria ficariam à venda por dinheiro real. Hoje a regra ainda é "pessoal, não será vendido", então nada foi feito. Antes de começar: decidir se o jogo vira produto, ter conta de jogador (a compra não pode sumir com o navegador), e vender só aparência, nunca vantagem.
+
+## Caderno de amigos (31/12/2026)
+Ideia do dono. NÃO está no jogo: só existe o teste isolado em `fonte/prototipos/amigos/` (artifact "Caderno de amigos"). Esperar o sim dele antes de colocar no jogo.
+
+O que ele pediu:
+- Botão pequeno na tela do jogo com a sombra de uma cabeça. Abre um caderno igual ao de criar o personagem, menor.
+- Aba Amigos: só quem aceitou. Ordem: grupo (party), online com bolinha verde, offline. "Jogar junto" leva para a sala em que o amigo está.
+- Aba Recentes: todos com quem se conversou no jogo. Quem não é amigo tem o ícone de cabeça com um mais, que manda o pedido.
+- Aba Mensagens: pedidos recebidos e conversa com os amigos, mesmo offline.
+
+Como organizar os três lugares (proposta minha, falta ele aprovar): é um caderno só, com a mesma lista; o que muda é o botão do amigo.
+| Onde estou | Amigo | Botão |
+|---|---|---|
+| Menu inicial | online | Jogar junto: entra no jogo direto na sala dele (sem personagem, cria antes) |
+| No jogo | na mesma sala | Ir até lá |
+| No jogo | em outra sala | Jogar junto: pergunta antes, porque se sai desta sala; chega no cais de lá |
+| Qualquer lugar | sala cheia | Sala cheia, sem ação |
+| Qualquer lugar | offline | Mensagem, guardada até ele entrar |
+- Tocar no nome abre: Mensagem, Chamar para cá, Pôr no grupo, Desfazer amizade.
+- O jogo não para com o caderno aberto; por isso ele cobre só a direita, e o guia do personagem continua livre.
+- Recado durante o jogo: tira de papel no alto por 5 segundos; tocar abre a conversa.
+- Amizade e voz ficam separadas (hoje só vira amigo quem aceita conversar por voz).
+- Mandar mensagem só para amigo. Pedido recusado não avisa quem pediu.
+
+O que precisa existir antes: servidor nosso e uma identidade por jogador que não suma com o navegador (conta com login). Sem isso não há mensagem para quem está offline, nem saber quem está online, nem lista que siga a pessoa em outro aparelho. Os correios públicos de hoje (`JJB`) não guardam nada com segurança.
+
+Ainda sem definir: quantos cabem no grupo; se o grupo viaja junto quando um muda de sala; quantos cabem na sala; o que acontece com quem está no navio de outro ou lutando na hora de trocar de sala; bloquear e denunciar.
