@@ -64,3 +64,8 @@ Como organizar os três lugares (proposta minha, falta ele aprovar): é um cader
 O que precisa existir antes: servidor nosso e uma identidade por jogador que não suma com o navegador (conta com login). Sem isso não há mensagem para quem está offline, nem saber quem está online, nem lista que siga a pessoa em outro aparelho. Os correios públicos de hoje (`JJB`) não guardam nada com segurança.
 
 Ainda sem definir: quantos cabem no grupo; se o grupo viaja junto quando um muda de sala; quantos cabem na sala; o que acontece com quem está no navio de outro ou lutando na hora de trocar de sala; bloquear e denunciar.
+
+## Mochila com tamanho e desgaste (ideia do dono, 31/12/2026, para mais à frente)
+- Loja de roupas e acessórios vende mochilas de tamanhos e capacidades diferentes. Hoje o alforje cabe tudo, e isso acaba.
+- Vida útil do material: tiro e golpe recebidos gastam. Gasta, perde um pouco de capacidade e fica mais escura, com cara de surrada.
+- Sugestões do Claude, sem resposta ainda: três estados (nova, surrada, rasgada) em vez de porcentagem; o que não cabe mais não cai, só impede de pegar; consertar com tecido ou couro; os outros jogadores veem a mochila e o estado dela; jogo salvo antigo ganha a maior para ninguém perder nada.
