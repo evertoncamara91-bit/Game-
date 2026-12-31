@@ -916,6 +916,9 @@ rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return M
 rep("if(location.hash==='#debug')window.__g=","if(/^#debug/.test(location.hash))window.__g=")
 # ===== criador de personagem no esquema de RP (30/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'criador.js').read()+"carregaMov();\nconst TAPA=")
+# ===== caderno de amigos (31/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'amigos.js').read()+"carregaMov();\nconst TAPA=")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,FJ,CTA,CADA,btF,fotoG,cadr,abreF,fechaF,FF,tickF,poeAv,lutaF,salaF,")
 _K='xcl xca xcp xta xtp xsa xsi xsg xsp xoa xod xot xoi xop xnl xnc xnp xnb xnt xml xma xmp xbl xba xbp xjl xja xjp xql xqa xqp xet xea xfo xom xpe xci xqu xpn xps xtc'.split()
 rep("ln:1,c4:0xe9b93f,...o});","ln:1,c4:0xe9b93f,cb:-1,"+','.join(k+':0' for k in _K)+",...o});")
 rep("...(ex.op||{})};\n","...(ex.op||{})};if(p.sx!=null)medeC(p,op);\n")

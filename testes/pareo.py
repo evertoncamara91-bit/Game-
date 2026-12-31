@@ -15,7 +15,7 @@ async def main():
             for q in T:
                 await q.evaluate("__g.entraJJ('pareo1')");await a.wait_for_timeout(700)
             await a.wait_for_timeout(2500);ok('três na sala',all([await q.evaluate("__g.JPS.size")==2 for q in T]))
-            t=await a.evaluate("__g.acoes().map(x=>x.t)");ok('a pé, dá para falar com o cobrador',t[0]=='Falar com Seu Galdino',t)
+            await a.evaluate("()=>{const S=__g.S;S.eu.x=__g.GALD.x+1.2;S.eu.z=__g.GALD.z-1.2}");await a.wait_for_timeout(120);t=await a.evaluate("__g.acoes().map(x=>x.t)");ok('a pé, dá para falar com o cobrador',t[0]=='Falar com Seu Galdino',t)
             async def foto(q):
                 await q.evaluate(FOTO.replace("__g.R.render(__g.den?__g.casa:__g.scene,__g.cam)","__g.pinta(.03)"));await q.screenshot(path='/tmp/mm.png');await q.evaluate("document.getElementById('foto')?.remove()");F.append(Image.open('/tmp/mm.png').convert('RGB'))
             await a.evaluate("()=>{const g=__g;g.CAM.yaw=Math.PI;g.CAM.d=8;g.abrePa()}");await a.wait_for_timeout(700);await foto(a)

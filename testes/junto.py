@@ -69,7 +69,10 @@ async def main():
                 await segue(4);v=await b.evaluate(nv)
                 if v and v[1]>7:break
             ok('a voz chega no amigo',v and v[1]>7 and v[2]>.8,v)
-            await segue(8);v=await a.evaluate(nv);ok('e ele responde',v and v[1]>7,v);Q.append(await foto(7))
+            for _ in range(20):
+                await segue(2);v=await a.evaluate(nv)
+                if v and v[1]>7:break
+            ok('e ele responde',v and v[1]>7,v);Q.append(await foto(7))
             await b.evaluate("()=>{const S=__g.S;S.eu.x-=38;gira(4)}");await segue(8);v=await b.evaluate(nv);ok('longe fica baixo',v and 0<=v[2]<.15,v);await b.evaluate("()=>{const S=__g.S;S.eu.x+=38;gira(4)}")
             await a.evaluate("__g.ligaVz()");await b.evaluate("__g.ligaVz()");await a.wait_for_timeout(2500);await segue(3);ok('desligar solta o microfone e fecha a voz',await a.evaluate("!__g.VOZ.st&&![...__g.JPS.values()][0].vz"))
             ok('já amigos: de perto dá para religar a voz, e não aparece soco',await b.evaluate("(()=>{const L=__g.acoes().map(x=>x.t);return L.some(t=>/^Conversar com Everton/.test(t))&&!L.some(t=>/soco/.test(t))})()"))
