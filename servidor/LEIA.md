@@ -14,7 +14,10 @@
 Limite deste encaixe: uma máquina só. O da Cloudflare já divide as salas e as contas sozinho.
 
 ## Mudar de empresa
-O jogo troca mudando uma linha (`fonte/servidor.json`). Os dados são pares chave/valor iguais nos dois encaixes, mas a ferramenta que copia tudo de um para o outro AINDA NÃO EXISTE: fazer antes de precisar mudar.
+1. Subir o servidor novo, vazio, com o mesmo `CODIGO_DONO`.
+2. Pôr o mesmo `CODIGO_COPIA` (24 letras ou mais, segredo) nos dois e avisar os jogadores para sair: o que mudar durante a cópia pode ficar para trás.
+3. `DE=https://antigo PARA=https://novo CODIGO_COPIA=... node copia.mjs`: leva contas, jogos salvos e mundo, e confere item por item.
+4. Trocar a linha de `fonte/servidor.json` e tirar o `CODIGO_COPIA` dos dois. Sem ele a cópia não existe.
 
 ## Testes
-`node teste.mjs node`, `node teste.mjs cloudflare` (44 cada) e `../testes/servidor.py` (25, jogo com jogadores).
+`node teste.mjs node`, `node teste.mjs cloudflare` (44 cada), `node teste-copia.mjs` (mudança de um para o outro) e `../testes/servidor.py` (25, jogo com jogadores).

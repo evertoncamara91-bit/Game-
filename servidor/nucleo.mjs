@@ -1,5 +1,5 @@
 // NÚCLEO DO SERVIDOR DO DEGOLA. Não sabe em que empresa está rodando: só usa o que recebe.
-// cofre  = { get(k), put(k,v), delete(k), list({prefix}) -> Map }   guarda para sempre
+// cofre  = { get(k), put(k,v), delete(k), list({prefix,startAfter,limit}) -> Map }   guarda para sempre
 // amb    = { contas(i), mundo(), lista(), sala(id), cfg }           as outras peças (cada uma pode estar em outra máquina: tudo aqui é assíncrono e vira JSON)
 // Trocar de empresa = escrever outro encaixe (veja node.mjs e cloudflare.mjs). Este arquivo não muda.
 export const PROTO=1,PARTES=64;
@@ -16,6 +16,11 @@ const erro=(e,st=400)=>({st,erro:e});
 // texto grande vai em pedaços: nem todo cofre aceita valor grande
 async function poeG(c,k,s){const n=Math.ceil(s.length/30000)||1,v=sorte(4),a=await c.get(k);for(let i=0;i<n;i++)await c.put(`${k}:${v}:${i}`,s.slice(i*30000,(i+1)*30000));await c.put(k,{v,n});if(a)for(let i=0;i<a.n;i++)await c.delete(`${k}:${a.v}:${i}`)}
 async function leG(c,k){const a=await c.get(k);if(!a)return null;let s='';for(let i=0;i<a.n;i++)s+=await c.get(`${k}:${a.v}:${i}`)??'';return s}
+
+// mudança de empresa: só existe enquanto CODIGO_COPIA estiver na configuração. Lê aos poucos (leva) ou grava (traz)
+async function copia(c,cfg,{cod,de,p}){const C=cfg.codigoCopia;if(!C||C.length<24)return erro('Não existe.',404);if(typeof cod!=='string'||!igual(await sha(cod),await sha(C)))return erro('Código errado.',401);
+ if(p){if(!Array.isArray(p)||p.length>20||p.some(x=>!Array.isArray(x)||typeof x[0]!=='string'))return erro('Pedido estranho.');for(const [k,v] of p)await c.put(k,v);return{st:200,n:p.length}}
+ const L=[...await c.list({prefix:'',limit:20,...(de?{startAfter:String(de)}:{})})];return{st:200,p:L,fim:L.length<20?1:0}}
 
 // ===================== CONTAS: nome, senha, sessão e jogo salvo =====================
 export class Contas{
@@ -34,6 +39,7 @@ export class Contas{
  async dono({token,cod,ip}){const q=await this.quem(token);if(!q)return erro('Entre na sua conta.',401);if(this.freio('d'+ip,5,36e5)||this.freio('d'+q.u,5,36e5))return erro('Muitas tentativas.',429);const C=this.cfg.codigoDono;if(!C||C.length<12||typeof cod!=='string'||!igual(await sha(cod.trim()),await sha(C)))return erro('Código errado.',401);const c=await this.c.get('u:'+q.u);await this.c.put('u:'+q.u,{...c,dono:1});return{st:200,dono:1}}
  // jogo salvo. r = de qual versão ele partiu: se outro aparelho salvou depois, avisa em vez de apagar
  async guarda({token,d,r,forca}){const q=await this.quem(token);if(!q)return erro('Entre na sua conta.',401);if(typeof d!=='string'||d.length>this.cfg.save)return erro('Jogo salvo grande demais.',413);if(this.freio('g'+q.u,30,6e4))return erro('Devagar.',429);const m=await this.c.get('gm:'+q.u)||{r:0};if(!forca&&m.r!==(r|0))return{st:409,erro:'Outro aparelho salvou depois.',r:m.r,t:m.t};await poeG(this.c,'g:'+q.u,d);const n={r:m.r+1,t:Date.now()};await this.c.put('gm:'+q.u,n);return{st:200,...n}}
+ copia(o){return copia(this.c,this.cfg,o)}
  async busca({token}){const q=await this.quem(token);if(!q)return erro('Entre na sua conta.',401);const m=await this.c.get('gm:'+q.u);return{st:200,u:q.u,dono:q.dono,r:m?.r||0,t:m?.t||0,d:m?await leG(this.c,'g:'+q.u):null}}
 }
 
@@ -55,6 +61,7 @@ export class Mundo{
  publica(){return this.fila(async()=>{await this.abre();if(!this.R.size)return erro('Não há nada novo para publicar.');const p=[],t=[];for(const [i,q] of this.R)q?p.push(q):t.push(i);if(this.P.size+p.length>this.cfg.mundo)return erro('O mundo chegou ao limite de peças.');const d=await this.grava(p,t);for(const i of this.R.keys())await this.c.delete('r:'+i);this.R.clear();return{st:200,rev:d.rev,n:p.length+t.length}})}
  // desfaz a última publicação (e assim por diante, para trás)
  volta(){return this.fila(async()=>{await this.abre();let r=await this.c.get('vt');if(!r||r.em!==this.rev)r={de:this.rev,em:this.rev};const h=r.de>0?await leG(this.c,'h:'+r.de):null;if(!h)return erro('Não há mais o que voltar.');const {a}=JSON.parse(h),d=await this.grava(a.p,a.t);await this.c.put('vt',{de:r.de-1,em:d.rev});return{st:200,rev:d.rev}})}
+ copia(o){return this.fila(async()=>{const r=await copia(this.c,this.cfg,o);if(o.p)this.P=null;return r})}
  entraSala(id){return this.fila(async()=>{await this.abre();if(!this.S.has('s:'+id)){this.S.add('s:'+id);await this.c.put('s:'+id,1)}return this.rev})}
  saiSala(id){return this.fila(async()=>{await this.abre();this.S.delete('s:'+id);await this.c.delete('s:'+id)})}
 }
@@ -96,5 +103,5 @@ export class Sala{
 }
 
 // ===================== PORTA: os pedidos que não são ao vivo =====================
-export async function porta(c,b,ip,amb){if(c==='/api/vivo')return{st:200,ok:1,v:PROTO,...await amb.lista().quantos()};if(c==='/api/acha')return amb.lista().acha();const f={cria:1,entra:1,recupera:1,sai:0,dono:0,guarda:0,busca:0},m=c.replace('/api/','');if(!Object.hasOwn(f,m))return erro('Não existe.',404);if(!b||typeof b!=='object')return erro('Pedido vazio.');if(typeof b.u==='string')b.u=b.u.trim().toLowerCase();const u=f[m]?b.u:String(b.token||'').split('.')[0];if(!nomeOk(u))return f[m]?erro('O nome precisa ter de 3 a 16 letras ou números.'):erro('Entre na sua conta.',401);return amb.contas(parteDe(u))[m]({...b,ip})}
+export async function porta(c,b,ip,amb){if(c==='/api/vivo')return{st:200,ok:1,v:PROTO,...await amb.lista().quantos()};if(c==='/api/acha')return amb.lista().acha();if(c==='/api/copia'){if(!amb.cfg.codigoCopia)return erro('Não existe.',404);if(b?.g==='mundo')return amb.mundo().copia({cod:b.cod,de:b.de,p:b.p});if(Number.isInteger(b?.g)&&b.g>=0&&b.g<PARTES)return amb.contas(b.g).copia({cod:b.cod,de:b.de,p:b.p});return erro('Pedido estranho.')}const f={cria:1,entra:1,recupera:1,sai:0,dono:0,guarda:0,busca:0},m=c.replace('/api/','');if(!Object.hasOwn(f,m))return erro('Não existe.',404);if(!b||typeof b!=='object')return erro('Pedido vazio.');if(typeof b.u==='string')b.u=b.u.trim().toLowerCase();const u=f[m]?b.u:String(b.token||'').split('.')[0];if(!nomeOk(u))return f[m]?erro('O nome precisa ter de 3 a 16 letras ou números.'):erro('Entre na sua conta.',401);return amb.contas(parteDe(u))[m]({...b,ip})}
 export const origemOk=(o,L)=>!o||L.some(x=>x==='*'||o===x||x.startsWith('*.')&&o.startsWith('https://')&&o.endsWith(x.slice(1)));
