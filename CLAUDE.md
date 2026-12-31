@@ -12,7 +12,7 @@ Jogo pirata 3D de mundo aberto no navegador, SEMPRE multiplayer. O dono joga pel
 ## Decisões do dono
 - **TUDO É MULTIPLAYER (30/12/2026).** O jogo não é modo história: é um mundo online que tem histórias dentro, no espírito de um GTA online. Coisa nova já nasce sincronizada: quem está na sala vê a mesma coisa, na mesma hora, no mesmo lugar. Antes de dar algo por pronto, responder: quem manda nisso (o chefe da sala, o dono do navio, cada um)? o que passa pela rede? o que vê quem entra no meio? E testar com dois jogadores (como `testes/mesmo.py`). O que só dá para fazer sozinho por enquanto tem que ser dito ao dono. Quando ele diz "V-Sync", é essa sincronia.
 - 3D low poly bonito, câmera atrás do personagem. Pixel art foi testada e recusada.
-- Visual do jogo (28/12/2026): desenho de giz de cera em papel, no mundo, nos menus e na abertura. É o padrão. O visual antigo só existe no botão "Imagem".
+- Visual do jogo (28/12/2026): desenho de giz de cera em papel, no mundo, nos menus e na abertura. É o padrão. Desde 31/12/2026 não há escolha: sempre giz e sempre economia de bateria (o antigo só com `#debug`).
 - Tela com poucos botões grandes, pouco texto, peças de papel e giz (madeira e couro saíram).
 - O controle da esquerda é o "guia do personagem": no centro para, mais longe anda mais rápido, com o círculo de limite.
 - Mundo aberto (29/12/2026): SEM quadro de tarefa em cima, sem seta e sem marca de destino no mundo. Não trazer de volta. A hora do jogo aparece escrita ao lado do dinheiro (`#hora`). A lista `META` só corre calada.

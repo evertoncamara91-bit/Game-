@@ -901,9 +901,9 @@ rep("function laco(n){const cru=","function laco(n){if(!window.__para&&pulaB(n,u
 rep("if((rodando||CRI)&&!document.hidden&&qN<3&&cru<.5)","if((rodando||CRI)&&!painel&&!document.hidden&&qN<3&&cru<.5&&(!EC.on||n-EC.m<3500))")
 rep("if(qF/qT<33&&","if(qF/qT<(EC.on?23:27)&&")
 rep("quadro(dt);pinta(dt)}requestAnimationFrame(laco)","quadro(dt);pintaB(n,dt)}requestAnimationFrame(laco)")
-rep("${tlJJ()}${tl('martelo','Encher o alforje'","${tlJJ()}<button class=\"t\" data-bat=\"1\">${ic('sol')}<span>Bateria</span><span class=\"pr\">${EC.on?'economia':'mais liso'}</span></button>${tl('martelo','Encher o alforje'")
-rep("if(D.jj)return abreJJ();","if(D.jj)return abreJJ();if(D.bat){trocaB_();desenha();return}")
-rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,EC,ritmoB,pulaB,pintaB,trocaB_,")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,EC,ritmoB,pulaB,pintaB,")
+# créditos obrigatórios das licenças: saíram do menu e ficam no pé do alforje (31/12/2026)
+rep("${tlP()}</div>`;if(painel==='merc')","${tlP()}<small class=\"cred\">Ícones: game-icons.net, CC BY 3.0. Letras: Kalam e Caveat Brush, OFL</small></div>`;if(painel==='merc')")
 # ===== abertura: filme na carga, DEGOLA, pintor e pinceladas (30/12/2026) =====
 import json as _j;AB=_j.load(open(P+'abertura.json'));rep("</head><body>","</head><body>"+open(P+'abertura.html').read().replace('/*BAT*/',_j.dumps(AB['bat'],separators=(',',':'))).replace('/*TZ*/',str(AB['tz'])))
 rep("if(!window.__para&&pulaB(n,ult))","if(!window.__para&&(paraA()||pulaB(n,ult)))")
