@@ -15,6 +15,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/igreja.py`: 52 da igreja, do roubo e das pessoas. `testes/tranca.py`: 45 da fechadura e dos baús, com dois dedos de verdade. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
 - `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Encher o alforje" (antigo "Material de teste", `kitT` em nasce.js, primeiro item do alforje: completa tudo, dá $30.000, conserta e abastece o navio e libera a igreja de novo).
 - `testes/lojas.py` 45, `casas.py` 35, `obra.py` 54, `fazenda.py` 22, `bordo.py` 33, `duelo.py` 23, `ilha.py` 33. `testes/revisa.py` 23: todo balcão e porta se alcança andando, ninguém dentro de parede, peso do quadro na cidade.
+- `testes/arromba.py`: 28, quem está perto vê a pessoa abrindo porta, baú e cofre.
 - `testes/atos.py`: 51 da gente nova, dos movimentos, pulo, escada, corda, soco e náufrago.
 - `testes/relacao.py`: 75 da relação de 29/12.
 - `testes/amigos.py`: 40 do caderno de amigos, com dois jogadores (aceita a pasta das fotos).
@@ -25,3 +26,4 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/some.py 80 3 /tmp`: compara fotos com e sem o corte do que não se vê, em lugares ao acaso; tem que dar "com diferença 0".
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
+- Pegadas: `testes/pegadas.py` (três jogadores).
