@@ -28,6 +28,7 @@ export const TIPOS={
  janelao:{n:'Janela de fora',d:{l:3.5,h:2.5,y:3},m:[['y','Altura do chão',0,13,.25],['h','Altura',.75,10,.25],['l','Largura',.75,14,.25]]},
  piscina:{n:'Piscina',uni:1,d:{l:12,p:16,ra:1,rb:3},m:[['ra','Profundidade de um lado',.5,6,.25],['rb','Profundidade do outro',.5,6,.25],L(3,50,'Largura'),['p','Comprimento',3,50,.5]]},
  trampolim:{n:'Trampolim',uni:1,d:{}},
+ fora:{n:'Parede de fora',m:[['h','Altura',2,15,.5]]},
  parede:{n:'Parede',d:{l:6,p:.44,h:H0},m:[AL(.5,HM,.5),L()]},
  madeira:{n:'Parede de madeira',d:{l:4,p:.16,h:3},m:[AL(.5,HM,.5),L()]},
  porta:{n:'Porta',ab:{w:1.2,h:2.4}},passagem:{n:'Passagem',ab:{w:3,h:3.1}},janela:{n:'Janela',ab:{w:1.6,h:1}},
@@ -55,15 +56,22 @@ export const TIPOS={
 // contorno do salão: retângulo, menos os dentes para dentro, mais os para fora. SEG = pedaços de parede; n = para que lado é dentro
 export const SEG=[];let VAO=[];
 const dentroDe=(o,x,z)=>abs(x-o.x)<o.l/2&&abs(z-o.z)<o.p/2;
-export const dentro=(x,z)=>!PLANTA.i.some(i=>i.t==='dente'&&dentroDe(i,x,z))&&(abs(x)<PLANTA.x/2&&abs(z)<PLANTA.z/2||PLANTA.i.some(i=>i.t==='anexo'&&dentroDe(i,x,z)));
-function contorno(){const D=PLANTA.i.filter(i=>TIPOS[i.t].casco),X0=PLANTA.x/2,Z0=PLANTA.z/2;A.x=X0;A.z=Z0;for(const i of D)if(i.t==='anexo'){A.x=max(A.x,abs(i.x)+i.l/2);A.z=max(A.z,abs(i.z)+i.p/2)}
- const eix=(a,h,c,m,R,pc,pr)=>[...new Set([-a,a,-h,h,...D.flatMap(i=>[i[c]-i[m]/2,i[c]+i[m]/2]),...(PI_.on?[pc-pr-.3,pc+pr+.3]:[])].filter(v=>abs(v)<=a+1e-6).map(v=>round(v*1e3)/1e3))].sort((x,y)=>x-y),xs=eix(A.x,X0,'x','l',0,PI_.cx,PI_.x),zs=eix(A.z,Z0,'z','p',0,PI_.cz,PI_.z),I=(a,b)=>a>=0&&b>=0&&a<xs.length-1&&b<zs.length-1&&dentro((xs[a]+xs[a+1])/2,(zs[b]+zs[b+1])/2);SEG.length=0;VAO=[];const piso=[],poe=(ax,k,a,b,nx,nz)=>{const u=SEG.find(s=>s.ax===ax&&s.k===k&&s.nx===nx&&s.nz===nz&&abs(s.b-a)<1e-6);if(u)u.b=b;else SEG.push({ax,k,a,b,nx,nz})};
+export const dentro=(x,z)=>!PLANTA.i.some(i=>i.t==='dente'&&dentroDe(i,x,z))&&(abs(x-PLANTA.ox)<PLANTA.x/2&&abs(z-PLANTA.oz)<PLANTA.z/2||PLANTA.i.some(i=>i.t==='anexo'&&dentroDe(i,x,z)));
+function contorno(){const D=PLANTA.i.filter(i=>TIPOS[i.t].casco),X0=PLANTA.x/2,Z0=PLANTA.z/2;const ox=PLANTA.ox,oz=PLANTA.oz;A.x=abs(ox)+X0;A.z=abs(oz)+Z0;for(const i of D)if(i.t==='anexo'){A.x=max(A.x,abs(i.x)+i.l/2);A.z=max(A.z,abs(i.z)+i.p/2)}
+ const eix=(a,h,c,m,R,pc,pr)=>[...new Set([-a,a,R-h,R+h,...D.flatMap(i=>[i[c]-i[m]/2,i[c]+i[m]/2]),...(PI_.on?[pc-pr-.3,pc+pr+.3]:[])].filter(v=>abs(v)<=a+1e-6).map(v=>round(v*1e3)/1e3))].sort((x,y)=>x-y),xs=eix(A.x,X0,'x','l',ox,PI_.cx,PI_.x),zs=eix(A.z,Z0,'z','p',oz,PI_.cz,PI_.z),I=(a,b)=>a>=0&&b>=0&&a<xs.length-1&&b<zs.length-1&&dentro((xs[a]+xs[a+1])/2,(zs[b]+zs[b+1])/2);SEG.length=0;VAO=[];const piso=[],poe=(ax,k,a,b,nx,nz)=>{const u=SEG.find(s=>s.ax===ax&&s.k===k&&s.nx===nx&&s.nz===nz&&abs(s.b-a)<1e-6);if(u)u.b=b;else SEG.push({ax,k,a,b,nx,nz})};
  for(let a=0;a<xs.length-1;a++)for(let b=0;b<zs.length-1;b++){const[x0,x1,z0,z1]=[xs[a],xs[a+1],zs[b],zs[b+1]];if(I(a,b)){if(!naPi((x0+x1)/2,(z0+z1)/2))piso.push([x0,x1,z0,z1])}else{const u=VAO.find(v=>v.x0===x0&&v.z1===z0);if(u)u.z1=z1;else VAO.push({x0,x1,y0:0,y1:0,z0,z1,vz:1})}}
  for(let a=0;a<xs.length;a++)for(let b=0;b<zs.length-1;b++){const e=I(a-1,b),d=I(a,b);if(e!==d)poe('z',xs[a],zs[b],zs[b+1],d?1:-1,0)}
  for(let b=0;b<zs.length;b++)for(let a=0;a<xs.length-1;a++){const e=I(a,b-1),d=I(a,b);if(e!==d)poe('x',zs[b],xs[a],xs[a+1],0,d?1:-1)}
+ // de quem é cada parede (do salão ou de um dente), de que lado e qual pedaço: assim cada uma guarda a sua cor e altura
+ for(const s of SEG){const z=s.ax==='z',m=(s.a+s.b)/2,ach=o=>{const c=z?o.x:o.z,h=(z?o.l:o.p)/2,c2=z?o.z:o.x,h2=(z?o.p:o.l)/2;if(abs(m-c2)>h2+.01)return null;return abs(s.k-c-h)<.01?'p':abs(s.k-c+h)<.01?'n':null};s.o=PLANTA;s.l=(z?s.k>ox:s.k>oz)?'p':'n';for(const t of['anexo','dente'])for(const i of D)if(i.t===t){const v=ach(i);if(v){s.o=i;s.l=v}}s.l+=z?'x':'z'}
+ for(const s of SEG){const L=SEG.filter(o=>o.o===s.o&&o.l===s.l).sort((a,b)=>a.a-b.a);s.i=L.indexOf(s);s.q=L.length;const w=s.o.w||{},t={...w[s.l],...w[s.l+s.i]};s.c=t.c??PLANTA.c??0;s.h=min(H,t.h??H)}
  return piso}
+// guarda um ajuste só daquela parede
+export function ajusta(s,k,v){const w=s.o.w||(s.o.w={});if(s.q===1)for(const n in w)if(n.startsWith(s.l)&&n!==s.l)delete w[n];const n=s.q===1?s.l:s.l+s.i;w[n]={...w[n],[k]:v}}
+// empurra ou puxa a parede: só aquele lado sai do lugar
+export function empurra(s,v){const z=s.ax==='z',p=s.l[0]==='p',o=s.o,hall=o===PLANTA,[C,T]=hall?(z?['ox','x']:['oz','z']):z?['x','l']:['z','p'],op=o[C]+(p?-1:1)*o[T]/2,L=z?38:35.5;v=min(L,max(-L,v));const t=min(hall?60:30,max(hall?10:.5,(v-op)*(p?1:-1)));o[T]=round(t*1e3)/1e3;o[C]=round((op+(p?1:-1)*t/2)*1e3)/1e3;s.k=op+(p?1:-1)*t}
 // a janela de fora sempre mora na parede mais perto, e cabe nela
-function gruda(o){const i={...o};let m=1e9,q=null,c=0;for(const s of SEG){if(s.b-s.a<1.2)continue;const u=s.ax==='z'?i.z:i.x,k=s.ax==='z'?i.x:i.z,v=min(s.b,max(s.a,u)),d=Math.hypot(k-s.k,u-v)+(i.r===[2,3,0,1][(s.nx?s.nx+1:s.nz)+1]?0:.01);if(d<m){m=d;q=s;c=v}}if(!q)return null;const T=q.b-q.a;i.l=min(i.l,floor((T-.4)*4)/4);c=min(q.b-i.l/2-.2,max(q.a+i.l/2+.2,round(c*4)/4));if(q.ax==='z'){i.x=q.k;i.z=c}else{i.x=c;i.z=q.k}i.r=q.nx>0?1:q.nx<0?3:q.nz>0?0:2;i.h=min(i.h,H-.6);i.y=max(0,min(i.y,H-.35-i.h));i.s=q;i.c=c;i.m=m+abs((q.ax==='z'?o.z:o.x)-c);return i}
+function gruda(o){const i={...o};let m=1e9,q=null,c=0;for(const s of SEG){if(s.b-s.a<1.2)continue;const u=s.ax==='z'?i.z:i.x,k=s.ax==='z'?i.x:i.z,v=min(s.b,max(s.a,u)),d=Math.hypot(k-s.k,u-v)+(i.r===[2,3,0,1][(s.nx?s.nx+1:s.nz)+1]?0:.01);if(d<m){m=d;q=s;c=v}}if(!q)return null;const T=q.b-q.a;const Hs=q.h;i.l=min(i.l,floor((T-.4)*4)/4);c=min(q.b-i.l/2-.2,max(q.a+i.l/2+.2,round(c*4)/4));if(q.ax==='z'){i.x=q.k;i.z=c}else{i.x=c;i.z=q.k}i.r=q.nx>0?1:q.nx<0?3:q.nz>0?0:2;i.h=min(i.h,Hs-.6);i.y=max(0,min(i.y,Hs-.35-i.h));i.s=q;i.c=c;i.m=m+abs((q.ax==='z'?o.z:o.x)-c);return i}
 // lugar de verdade de cada janela: não monta uma na outra. O que a pessoa pediu fica guardado na peça, e volta quando couber
 function janela(L,pri){const M=new Map,P=[];for(const[o,g]of L.map(o=>[o,gruda(o)]).sort((a,b)=>(a[1]?.m??99)-(b[1]?.m??99))){if(!g)continue;const s=g.s,V=P.filter(p=>p.s===s&&p.y<g.y+g.h+.2&&p.y+p.h+.2>g.y).sort((a,b)=>a.c-b.c),F=[];let a=s.a+.2;for(const v of V){F.push([a,v.c-v.l/2-.3]);a=v.c+v.l/2+.3}F.push([a,s.b-.2]);let b=null;for(const[p,q]of F){const t=q-p;if(t<1.2)continue;const l=t>=g.l?g.l:floor(t*4)/4,c=min(q-l/2,max(p+l/2,g.c)),d=abs(c-g.c)+(g.l-l)*1.5;if(!b||d<b.d)b={l,c,d}}if(!b||b.d>6&&o!==pri){if(o!==pri)continue;b={l:g.l,c:g.c}}g.l=b.l;g.c=b.c;if(s.ax==='z')g.z=b.c;else g.x=b.c;P.push(g);M.set(o,g)}return M}
 // janelas do mapa que ainda não tinha janela solta
@@ -104,18 +112,18 @@ export function monta(cena,GIZ,GEO,poe){let pai=cena;
  // ---- casca: piso com o buraco da piscina, paredes de fora, telhado
  let CS=[],PS=[];const tA={value:0};const limpa=g=>{g.traverse(m=>m.geometry&&!m.userData.mo&&m.geometry.dispose());g.removeFromParent()};
  let teto=null;
- function casca(){for(const g of CS)limpa(g);const g=pai=new THREE.Group;cena.add(g);CS=[g];pinta(PLANTA.c);const X=PLANTA.x/2,Z=PLANTA.z/2;
+ function casca(){for(const g of CS)limpa(g);const g=pai=new THREE.Group;cena.add(g);CS=[g];const X=PLANTA.x/2,Z=PLANTA.z/2;
   for(const v of VAO){const i=SOL.indexOf(v);if(i>=0)SOL.splice(i,1)}for(const[a,b,c,d]of contorno())piso(a,b,c,d,0);for(const v of VAO){v.y1=H+.3;SOL.push(v)}fecha();LADO=[];
   const JA=PLANTA.i.filter(i=>i.t==='janelao'),pr=PLANTA.i.filter(i=>i.t==='proa');JL=janela(JA,API?.pri);
-  for(const s of SEG){const z=s.ax==='z',n=z?s.nx:s.nz,T=s.b-s.a,V3_=(u,y,f)=>z?V(s.k+f*n,y,u):V(u,y,s.k+f*n),cx_=(a,b,y0,y1,f0,f1,c)=>{const p=s.k+f0*n,q_=s.k+f1*n;z?cubo(min(p,q_),max(p,q_),y0,y1,a,b,c):cubo(a,b,y0,y1,min(p,q_),max(p,q_),c)};
+  for(const s of SEG){const H=s.h;pinta(s.c);const z=s.ax==='z',n=z?s.nx:s.nz,T=s.b-s.a,V3_=(u,y,f)=>z?V(s.k+f*n,y,u):V(u,y,s.k+f*n),cx_=(a,b,y0,y1,f0,f1,c)=>{const p=s.k+f0*n,q_=s.k+f1*n;z?cubo(min(p,q_),max(p,q_),y0,y1,a,b,c):cubo(a,b,y0,y1,min(p,q_),max(p,q_),c)};
    azul(V3_(s.a,0,0),z?[0,0,T]:[T,0,0],[0,1.5,0],max(1,round(T/.75)),2,[s.nx,0,s.nz]);const m=max(1,round(T/4));for(let i=0;i<m;i++)q(V3_(s.a+T*i/m,1.5,0),V3_(s.a+T*(i+1)/m,1.5,0),V3_(s.a+T*(i+1)/m,H,0),V3_(s.a+T*i/m,H,0),['#f0dfc0','#ead6b2','#f3e5ca'][(i+(z?0:1))%3]);
    cx_(s.a,s.b,1.5,1.66,0,.12,MAD[0]);cx_(s.a-.15,s.b+.15,H,H+.3,-.15,.3,MAD[1]);
    if(z&&T>=10){const n=round(T/7);for(let k=1;k<n;k++){const c=s.a+T*k/n;if(pr.some(p=>abs(p.x-s.k)<4&&abs(p.z-c)<4)||[...JL.values()].some(i=>i.s===s&&abs(i.z-c)<i.l/2+.4))continue;cx_(c-.2,c+.2,0,H,0,.34,MAD[1])}}
    const g=fecha();LADO.push([g,s])}
-  const jx=X*.453,jz=Z*.524,tab=(x0,x1,z0,z1)=>{for(let x=x0;x<x1-.01;x+=.75)q(V(x,H+.02,z0),V(min(x1,x+.75),H+.02,z0),V(min(x1,x+.75),H+.02,z1),V(x,H+.02,z1),MAD[h(x,z0)*3|0])};tab(-X,-jx,-Z,Z);tab(jx,X,-Z,Z);tab(-jx,jx,-Z,-jz);tab(-jx,jx,jz,Z);for(const i of PLANTA.i)if(i.t==='anexo')tab(i.x-i.l/2-.01,i.x+i.l/2,i.z-i.p/2,i.z+i.p/2);
+  const jx=X*.453,jz=Z*.524,tab=(x0,x1,z0,z1)=>{for(let x=x0;x<x1-.01;x+=.75)q(V(x,H+.02,z0),V(min(x1,x+.75),H+.02,z0),V(min(x1,x+.75),H+.02,z1),V(x,H+.02,z1),MAD[h(x,z0)*3|0])};tab(-X,-jx,-Z,Z);tab(jx,X,-Z,Z);tab(-jx,jx,-Z,-jz);tab(-jx,jx,jz,Z);for(const i of PLANTA.i)if(i.t==='anexo')tab(i.x-i.l/2-.01-PLANTA.ox,i.x+i.l/2-PLANTA.ox,i.z-i.p/2-PLANTA.oz,i.z+i.p/2-PLANTA.oz);
   for(const z of[-1,-.5,0,.5,1])cubo(-X,X,H-.32,H,z*jz-.15,z*jz+.15,MAD[2]);for(const x of[-jx,0,jx])cubo(x-.12,x+.12,H-.26,H+.04,-jz,jz,MAD[0]);
   if(X>8)for(const[z,x,l,c]of[[-jz,-4,2.2,'#c23a2e'],[-jz,3.6,1.7,'#e9dcc0'],[jz,4,2.2,'#c23a2e'],[jz,-3.6,1.7,'#e9dcc0']])for(let i=0;i<4;i++){const a=x-1.5+i*.75,y=H-.3-l*(.4+.3*h(x,i));q(V(a,H-.3,z),V(a+.75,H-.3,z),V(a+.75,y-.25*h(i,x),z+.12),V(a,y,z+.05),i%2?c:'#f6eeda')}
-  const v=teto?teto.visible:true;teto=fecha(false);teto.receiveShadow=false;teto.visible=v;for(const i of JA)if(RT.has(i))faz(i)}
+  const v=teto?teto.visible:true;teto=fecha(false);teto.position.set(PLANTA.ox,0,PLANTA.oz);teto.receiveShadow=false;teto.visible=v;for(const i of JA)if(RT.has(i))faz(i)}
  // ---- piscina
  function piscina(){for(const g of PS)limpa(g);PS=[];if(!PI_.on)return;pinta(PLANTA.i.find(i=>i.t==='piscina').c);const g=pai=new THREE.Group;cena.add(g);PS=[g];g.position.set(PI_.cx,0,PI_.cz);const px=PI_.x,pz=PI_.z,F=(x,z)=>fundo(PI_.cx+x,PI_.cz+z),n=max(2,round(px*2/.65)),m=max(2,round(pz*2/.75)),a=px*2/n,b=pz*2/m,ra=pz>7?[-4.5,0,4.5]:[0];
   for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=-px+i*a,z=-pz+j*b,X=x+a,Z=z+b,r=h(i,j),f=ra.some(c=>abs(z+b/2-c)<.38),y=[F(x,z),F(x,Z),F(X,Z),F(X,z)];q(V(x,y[0],z),V(x,y[1],Z),V(X,y[2],Z),V(X,y[3],z),f?AZU[1]:AZ[r*3|0]);if(!f&&r<.9){const k=(u,w)=>V(x+a*u,F(x+a*u,z+b*w)+.012,z+b*w);q(k(.5,.18),k(.15,.5),k(.5,.82),k(.85,.5),AZU[(i+j)%3])}}
@@ -149,11 +157,11 @@ export function monta(cena,GIZ,GEO,poe){let pai=cena;
   if(it.t==='proa'){g.position.y=0;const N=8,lar=t=>2.5*sqrt(max(0,1-t**1.7)),bx=t=>t*6.4,yb=t=>3.15+t*t*1.3,yt=t=>5.2+t*.5,pt=(t,k,s)=>[bx(t),yb(t)+(yt(t)-yb(t))*k,s*lar(t)*(.25+.75*sqrt(k))];for(let i=0;i<N;i++){const t=i/N,u=(i+1)/N;for(const s of[-1,1])for(let k=0;k<5;k++)q(pt(t,k/5,s),pt(u,k/5,s),pt(u,(k+1)/5,s),pt(t,(k+1)/5,s),k===4?'#c23a2e':k===3?'#e2b84f':MAD[(k+i%2)%3]);q(pt(t,1,-1),pt(u,1,-1),pt(u,1,1),pt(t,1,1),MAD[2]);q(pt(t,0,-1),pt(u,0,-1),pt(u,0,1),pt(t,0,1),MAD[1])}cubo(5.4,9.8,5.5,5.7,-.1,.1,MAD[0]);for(let i=0;i<9;i++){const a=i/9*6.28;cubo(0,.25,4.2+sin(a)*1.9-.25,4.2+sin(a)*1.9+.35,cos(a)*3-.4,cos(a)*3+.4,'#b7a27c')}cubo(9.4,9.43,4.4,5.5,-.015,.015,'#c9a66b');fecha();return}
   if(it.t==='azul'||it.t==='vermelha'){const K=it.t==='azul'?'#2f6fc0':'#d8432c';for(let i=0;i<12;i++){const a=i/12*2*PI,B=(i+1)/12*2*PI;q(V(0,.09,0),V(sin(a)*1.1,.09,cos(a)*1.1),V(sin(B)*1.1,.09,cos(B)*1.1),V(0,.09,0),K)}q(V(-.55,.12,1),V(.55,.12,1),V(0,.12,2),V(0,.12,2),K);cubo(-.03,.03,0,2.2,-.03,.03,'#5d3719');q(V(0,2.2,0),V(.9,1.95,0),V(0,1.65,0),V(0,2.2,0),K);fecha(false);g.visible=API.deus}}
  let TP=null,T0=null;const enverga=()=>{if(!TR.on||!TP)return;for(let i=0;i<TP.count;i++)TP.setY(i,T0[i*3+1]+tabua(T0[i*3]));TP.needsUpdate=true};
- const refazPi=()=>{lePi();casca();piscina()},tudo=()=>{H=PLANTA.h;for(const it of[...RT.keys()])tira(it);lePi();casca();piscina();for(const i of PLANTA.i)faz(i)};
+ const refazPi=()=>{lePi();casca();piscina()},tudo=()=>{H=PLANTA.h;const Lx=38-PLANTA.x/2,Lz=35.5-PLANTA.z/2;PLANTA.ox=min(Lx,max(-Lx,PLANTA.ox||0));PLANTA.oz=min(Lz,max(-Lz,PLANTA.oz||0));for(const it of[...RT.keys()])tira(it);lePi();casca();piscina();for(const i of PLANTA.i)faz(i)};
  const carrega=p=>{PLANTA=p;H=p.h||(p.h=H0);if(!p.j){p.j=1;janelas(p)}tudo()};
  // as portas abrem sozinhas para quem chega perto
  const portas=(G,dt)=>{for(const p of POR){const q=G.find(g=>!g.morto&&abs(g.x-p.x)<1.7&&abs(g.z-p.z)<1.7&&abs(g.y-p.y0)<2);if(q&&p.a<.05){const s=round(sin(p.it.r*PI/2)),c=round(cos(p.it.r*PI/2));p.la=(q.x-p.x)*s+(q.z-p.z)*c>0?1:-1}const a=min(1,max(0,p.a+(q?dt*4.5:-dt*2.2)));if(a===p.a)continue;p.a=a;for(const[f,e]of p.fo)f.rotation.y=e*p.la*1.6*a*a*(3-2*a);p.s.y0=a>.35?98:p.y0;p.s.y1=a>.35?99:p.y1}};
  // voando em volta, a parede de fora que ficaria na frente some
- const abreLado=p=>{for(const[m,s]of LADO)m.visible=!p||((s.ax==='z'?(p.x-s.k)*s.nx:(p.z-s.k)*s.nz)>0)};
+ const abreLado=p=>{for(const[m,s]of LADO)m.visible=!p||((s.ax==='z'?(p.x-s.k)*s.nx:(p.z-s.k)*s.nz)>0);for(const[o,g]of JL){const l=LADO.find(l=>l[1]===g.s),v=RT.get(o);if(l&&v)v.g.visible=l[0].visible}};
  const deus=v=>{API.deus=v;abreLado();for(const m of SALA)m.visible=!v;for(const[i,o]of RT)if(i.t==='azul'||i.t==='vermelha')o.g.visible=v;else if(i.t==='dente')o.g.children[0].visible=v};
- API={tA,pri:null,ondeJ:i=>JL.get(i),get teto(){return teto},enverga,carrega,faz,tira,refazPi,tudo,portas,deus_:deus,abreLado,deus:false,fecha,cubo,risca,cena,comPai:(g,f)=>{const a=pai;pai=g;f();pai=a}};carrega(padrao());return API}
+ API={tA,ladoDe:s=>LADO.find(l=>l[1]===s)?.[0],pri:null,ondeJ:i=>JL.get(i),get teto(){return teto},enverga,carrega,faz,tira,refazPi,tudo,portas,deus_:deus,abreLado,deus:false,fecha,cubo,risca,cena,comPai:(g,f)=>{const a=pai;pai=g;f();pai=a}};carrega(padrao());return API}
