@@ -57,8 +57,8 @@ const FUM=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side
 const semente=(i,k)=>hash(i*3.7+1,k*5.3+2);
 // põe um furo na lista: s = bordo, y e z no casco, e = tamanho
 const novoFuro=(L,s,y,z,e)=>{L.push([s,+y.toFixed(2),+z.toFixed(2),+e.toFixed(2),0]);if(L.length>NFU){const i=L.findIndex(f=>f[4]);L.splice(max(0,i),1)}};
-// a lista acompanha o casco: consertou, o furo ganha tábua nova; perdeu casco sem tiro, abre furo
-function acertaFuros(L,c,v){let ab=L.filter(f=>!f[4]);const mx=v>=100?0:ceil((100-v)/9),mn=floor((100-v)/17);for(let i=0;ab.length>mx&&i<L.length;i++)if(!L[i][4]){L[i][4]=1;ab=L.filter(f=>!f[4])}for(let i=ab.length;i<mn;i++){const s=semente(i,c.oz)<.5?-1:1,z=lerp(-.7,.8,semente(i,2.3))*c.oz;novoFuro(L,s,lerp(-.1,.45,semente(i,4.1))*c.fb,z,c.oz>5?.95:.42)}return L}
+// perdeu casco sem tiro, abre furo. Quem fecha é a mão de alguém (tripula.js), o kit ou o estaleiro
+function acertaFuros(L,c,v){const mn=floor((100-v)/17);for(let i=L.length;i<mn;i++){const s=semente(i,c.oz)<.5?-1:1,z=lerp(-.7,.8,semente(i,2.3))*c.oz;novoFuro(L,s,lerp(-.1,.45,semente(i,4.1))*c.fb,z,c.oz>5?.95:.42)}return L}
 // furo não nasce em cima de canhão: desliza para o vão ao lado. No botinho, menor e longe das pontas
 function vaoF(c,s,y,z){if(c.k==='bote')return cl(z,-c.oz*.6,c.oz*.6);for(let n=0;n<3;n++)for(const q of c.CANH)if(q.s===s&&abs(q.position.z-z)<.98&&abs(y-q.position.y-.5)<1.05)z=q.position.z+(z>=q.position.z?1:-1);return z}
 function mostraFuros(c,L){let h=c.k;for(const f of L)h+='|'+f;if(c.fh===h)return;c.fh=h;c.FU||=[];for(let i=0;i<NFU;i++){const f=L[i];let m=c.FU[i];if(!f){if(m)m.visible=false;continue}if(!m){m=c.FU[i]=new THREE.Mesh(furoG,FUM);m.rotation.order='YXZ';c.g.add(m)}const [s,y_,z_,e_,cons]=f,z=vaoF(c,s,y_,z_),e=c.k==='bote'?e_*.6:e_,b=bdN(c,z),y=max(y_,b[3]+(b[2]-b[3])*.34),a=y<b[2]?larg(c,z,y):b[1]*.93,d=(larg(c,z+.3,min(y,b[2]))-larg(c,z-.3,min(y,b[2])))/.6,t=(larg(c,z,min(b[2],y)+.0)-larg(c,z,min(b[2],y)-.3))/.3;m.geometry=cons?remG:furoG;m.visible=true;m.position.set(s*(a+.03),y,z);m.rotation.set(cl(Math.atan(t)*.8,-.5,.6),s*(PI/2+Math.atan(d)),0);m.scale.set(e,e,min(1,e*1.3));

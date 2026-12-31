@@ -47,7 +47,7 @@ async def main():
                     q=await b.evaluate("[__g.S.nav.x,__g.S.nav.z,__g.S.bordo&&__g.S.bordo.x,__g.S.bordo&&__g.S.bordo.z,__g.S.fr.l[0].c]");ok('navega junto',q[2] is not None and abs(q[0]-60)+abs(q[1]-330)>4 and abs(q[2]-.8)<.05,q)
                     await b.evaluate("__g.timaoOn&&__g.timaoOn()");ok('o timão é do capitão',await b.evaluate("!__g.S.bordo.l"))
                     await a.evaluate("()=>{const n=__g.S.fr.l[0];n.a=60;n.c=95}");await segue(14);z=await b.evaluate("__g.nauA().a");ok('tripulante vê a água entrando',abs(z-60)<8,z)
-                    await b.evaluate("()=>{for(let i=0;i<3;i++)__g.avT2('agua')}");await segue(12);z=await a.evaluate("__g.S.fr.l[0].a");ok('e ajuda a tirar',z<45,z);ok('o barco dele não muda',await b.evaluate("__g.S.fr.l[0].a===0&&__g.S.fr.l[0].k==='barco'"))
+                    await b.evaluate("()=>{for(let i=0;i<5;i++){__g.zeraBld();__g.avT2('agua')}}");await segue(12);z=await a.evaluate("__g.S.fr.l[0].a");ok('e ajuda a tirar',z<45,z);ok('o barco dele não muda',await b.evaluate("__g.S.fr.l[0].a===0&&__g.S.fr.l[0].k==='barco'"))
                     n=await a.evaluate("__g.S.fr.l[0].bp");await b.evaluate("()=>{const g=__g;g.CAM.yaw=g.S.nav.r+Math.PI/2;g.NAU.rc=0;g.bordadaJ();gira(4)}");await segue(12);ok('tiro do tripulante gasta a bala do navio',await a.evaluate("__g.S.fr.l[0].bp")<n)
                     s=await b.evaluate("(()=>{const o=JSON.parse(localStorage.mare_v1);__g.S.t;return 1})()")
                     # inimigo

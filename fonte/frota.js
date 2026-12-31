@@ -7,21 +7,21 @@ IC.acucar='M196 60c40 20 80 20 120 0l-22 74h-76z M212 150h88c74 50 122 130 122 2
 Object.assign(NOME,{corda:'Corda',lona:'Lona',bomba:'Bomba manual',acucar:'Açúcar',rum:'Rum',tecido:'Tecido',especiaria:'Especiaria'});Object.assign(VENDE,{acucar:3,rum:5,tecido:8,especiaria:14});
 const VTIPO=[{n:'Remendada',v:.9,d:3,$:20},{n:'Algodão',v:1,d:8,$:60},{n:'Linho grosso',v:1.05,d:15,$:140},{n:'Lona de corsário',v:1.1,d:10,$:260}];
 const PROF={carp:{n:'Carpinteiro naval',i:'serra',$:150,d:'conserta melhor em alto-mar'},canhao:{n:'Artilheiro',i:'canhao',$:120,d:'recarrega mais rápido'},velas:{n:'Mestre de velas',i:'vela',$:100,d:'manobra e poupa a vela'},vigia:{n:'Vigia',i:'luneta',$:80,d:'vê a carga no mapa'}};
-function novaNau(k,n=0){const c=CLS[k];return{k,c:100,v:100,vt:1,m:Array(c.mast).fill(100),a:0,p:{},b:{},n:n||(k==='medio'?6:0),bp:k==='bote'?0:20,bi:k==='bote'?0:10,mu:'p',sg:0,st:'doca'}}
+function novaNau(k,n=0){const c=CLS[k];return{k,c:100,v:100,vt:1,m:Array(c.mast).fill(100),a:0,p:{},b:{},n:n||({medio:6,explora:2,combate:6,corvo:6,carrasco:14}[k]||0),bp:k==='bote'?0:20,bi:k==='bote'?0:10,mu:'p',sg:0,st:'doca'}}
 if(!S.fr){S.fr={l:[Object.assign(novaNau('medio'),{st:'mar'})],at:0};S.meta+=2}S.prof||={};
 if(S.fr.at>=0&&S.fr.l[S.fr.at]?.st==='fundo')S.fr.at=-1;if(S.bordo&&!(S.fr.at>=0))S.bordo=null;
 function nauA(){return S.fr&&S.fr.at>=0?S.fr.l[S.fr.at]:undefined}
 const noPorto=()=>{const A=nauA();return A&&hypot(S.nav.x-6,S.nav.z-268)<48},soma=o=>Object.values(o).reduce((a,n)=>a+ceil(n/10),0),mastA=A=>A.m.length?min(...A.m):100;
 // ---------- quanto a embarcação rende com o que tem hoje
 function efN(A){const c=CLS[A.k];let s=1;if(!c.remos){const v=A.v;s=(v>60?1:v>30?lerp(.5,1,(v-30)/30):v>0?.5:0)*VTIPO[A.vt].v;s*=c.mw.reduce((q,w,i)=>q+(A.m[i]>0?w:0),0)}return s*(1-.45*A.a/100)*(1-.15*min(1,soma(A.p)/c.porao))}
-function danoN(p,tp,on){const A=nauA();if(!A||p<=0)return;const a=A.c;A.c=max(0,A.c-p);if(on)novoFuro(A.fu||=[],on[0],on[1],on[2],(C.oz>5?.95:.42)*(tp==='i'?.7:1));if(a>60&&A.c<=60)aviso('O casco furou. Está entrando água.',4);else if(a>30&&A.c<=30)aviso('Casco muito avariado! Conserte ou volte ao porto.',4.5);NAU.roll+=(random()-.5)*.06;hudT_=0}
+function danoN(p,tp,on){const A=nauA();if(!A||p<=0)return;const a=A.c;A.c=max(0,A.c-p);if(on)novoFuro(A.fu||=[],on[0],on[1],on[2],(C.oz>5?.95:.42)*(tp==='i'?.7:1));if(on&&(fgA||0)<performance.now()&&vazaA(A,NAU.F,C)>0){fgA=performance.now()+25000;aviso('O casco furou. Está entrando água.',4)}else if(a>0&&A.c<=0)aviso('O casco se foi. Abandone o navio!',5);else if(a>30&&A.c<=30)aviso('Casco muito avariado! Conserte ou volte ao porto.',4.5);NAU.roll+=(random()-.5)*.06;hudT_=0}
 let hudT_=0,avG=0;
 // com amigo na sala o mar não para por causa de uma tela aberta: é o mesmo mundo
 const mareP=()=>!painel||JJ.on&&JPS.size>0;
 function avariaN(dt,A,f){if(!S.bordo){return}const c=CLS[A.k];NAU.rc=max(0,NAU.rc-dt);
   if(rodando&&mareP()){if(!c.remos&&NAU.ve&&NAU.v>1){const a=A.v;A.v=max(0,A.v-dt/(VTIPO[A.vt].d*600)*100*(.6+.8*VTO.f*VTO.f)*(S.prof.velas?.7:1));if(a>30&&A.v<=30)aviso('As velas estão rasgando. Troque no estaleiro.',4)}
     for(let i=0;i<A.m.length;i++)if(A.m[i]>0&&A.m[i]<30&&VTO.f>.8&&NAU.v>5&&random()<dt*.015)quebraM(A,i);
-    if(A.c<60){A.a=min(100,A.a+dt*(A.c<=0?5:A.c<30?lerp(1.2,.35,A.c/30):lerp(.35,.1,(A.c-30)/30)));avG-=dt;if(A.a>45&&avG<0){avG=20;aviso(A.a>75?'Está quase afundando! Tire a água.':'Tem muita água a bordo.',3.5)}if(A.a>=100){afundaN(A);return}}}
+    const vz=vazaA(A,NAU.F,C);if(vz>0){A.a=min(100,A.a+dt*vz);avG-=dt;if(A.a>45&&avG<0){avG=20;aviso(A.a>75?'Está quase afundando! Tire a água.':'Tem muita água a bordo.',3.5)}if(A.a>=100){afundaN(A);return}}}
   hudT_-=dt;if(hudT_<0){hudT_=.2;hudN()}
   // onda que passa por cima da borda entra no barco: carregado e com mar forte, molha
   if(rodando&&mareP()&&NAU.F?.ok&&!NAU.nf){const F=NAU.F,T=aguaU.t.value;let e=0,X,Z;for(const [x,z] of [[-1,0],[1,0],[-.8,.6],[.8,.6],[-.9,-.7],[.9,-.7],[0,1.12]]){const b=z*C.oz,B_=bdN(C,b),a=x*B_[1],[u,v]=nvM(a,b),h=onda(u,v,T)-(F.y+a*F.q-b*F.p+B_[2]);if(h>e){e=h;X=u;Z=v}}if(e>.02&&A.a<96){A.a=min(98,A.a+dt*min(e,.5)*(C.oz>5?14:34));if(random()<dt*16)pof(X,AG+onda(X,Z,T)+.15,Z,(random()-.5)*2,1+random()*2,(random()-.5)*2,.9,.14+random()*.1,0xf4fffb);if((NAU.ag=(NAU.ag||0)-dt)<0&&A.a>6){NAU.ag=25;aviso('Está entrando água pela borda.',3)}}}}
@@ -61,12 +61,13 @@ const barraN=(i,n,v,c=corN(v))=>`<div class="nb">${ic(i)}<span>${n}</span><u sty
 const bt=(cmd,i,n,pr,des,q='',cst='')=>`<button class="t" data-fr="${cmd}" ${des?'disabled':''}>${q!==''?`<b>${q}</b>`:''}${i.startsWith('n_')?`<img class="ic" alt="" src="${THUMB[i]}">`:ic(i)}<span>${n}</span>${cst}${pr?`<span class="pr">${pr}</span>`:''}</button>`,cstN=c=>`<span class="cst">${Object.entries(c).map(([k,n])=>`<span class="${S.inv[k]+(nauA()?.p[k]||0)<n?'f':''}">${ic(k)}${n}</span>`).join('')}</span>`;
 const temN=c=>Object.entries(c).every(([k,n])=>S.inv[k]+(nauA()?.p[k]||0)>=n),gastaN=c=>{const P=nauA().p;for(const k in c){const a=min(P[k]||0,c[k]);if(a)P[k]-=a;S.inv[k]-=c[k]-a}};
 const REP={casco:{i:'casco',n:'Consertar casco',c:{madeira:2,ferro:1,corda:1},ate:60,q:12},velas:{i:'vela',n:'Remendar velas',c:{lona:2,corda:1},ate:60,q:15},mastro:{i:'mastro',n:'Amarrar mastro',c:{madeira:3,ferro:1,corda:2},ate:60,q:15},emer:{i:'casco',n:'Remendo no casco',c:{madeira:2},ate:60,q:6}};
-function podeRep(A){const L=[];if(S.prof.carp){if(A.c<60)L.push('casco');if(!CLS[A.k].remos&&A.v<60)L.push('velas');if(A.m.some(m=>m>0&&m<60))L.push('mastro')}else if(A.c<60)L.push('emer');return L}
+function podeRep(A){const L=[];if(S.prof.carp){if(!CLS[A.k].remos&&A.v<60)L.push('velas');if(A.m.some(m=>m>0&&m<60))L.push('mastro')}return L}
 function painelB(){const A=nauA();if(!A)return'';if(XF.a)return painelCa();const c=CLS[A.k],no=soma(A.p),L=podeRep(A);let h=barrasN(A),a='';
   if(A.a>0)a+=bt('balde','balde','Tirar água com balde','')+(S.inv.bomba&&S.prof.carp?bt('bomba','bomba','Bomba manual',''):'');
   for(const k of L){const r=REP[k];a+=bt('rep:'+k,r.i,r.n,'',!temN(r.c),'',cstN(r.c))}
   if(C.CANH.some(x=>x.visible))a+=bt('mu',TBALA[A.mu].i,'Bala '+TBALA[A.mu].n.toLowerCase(),'trocar',false,A['b'+A.mu]);
   if(!noPorto()&&(efN(A)<.2||A.c<30||A.a>40))a+=bt('reb','ancora','Pedir reboque','$'+reb(A));
+  if(!C.remos&&S.bordo)a+=bt('anc','ancora',A.an?'Recolher a âncora':'Lançar a âncora','');
   if(a)h+=`<div class="gr acn">${a}</div>`;
 h+=`<div class="sep">${ic('barril')}Porão ${no} de ${c.porao}${c.bau&&S.bordo?', baú '+soma(A.b)+' de '+c.bau:''}</div><div class="gr">${bt('xa:1','saco','Ver e trocar a carga','')}</div>`;return h}
 let BAUM=0;
@@ -80,7 +81,7 @@ function painelE(){const A=nauA(),aq=A&&noPorto(),nome=A?CLS[A.k].n:'',sep=(i,t)
   if(EP==='vel'){if(!aq)return h+(A?longe:nada);if(CLS[A.k].remos)return h+'<span>O botinho anda a remo.</span>';const at=floor(precoV(A,A.vt)*A.v/100*.5);h+=sep('vela','Hoje: '+VTIPO[A.vt].n.toLowerCase()+', '+Math.round(A.v)+'%')+`<div class="gr">${VTIPO.map((v,i)=>{const p=precoV(A,i)-at,eq=i===A.vt&&A.v>97;return bt('vela:'+i,'vela',v.n,eq?'em uso':p>0?'$'+p:'+$'+-p,eq||S.din<p,'',`<span class="nota">${v.v===1?'veloc. normal':(v.v>1?'+':'−')+Math.round(abs(v.v-1)*100)+'% veloc.'}<br>${v.d} dias no mar</span>`)}).join('')}</div><span>O preço já desconta a sua vela usada.</span>`}
   if(EP==='can'){if(aq&&CLS[A.k].CANH.length)h+=sep('canhao',`${nome}: ${A.n} de ${CLS[A.k].CANH.length} canhões`)+`<div class="gr">${A.n<CLS[A.k].CANH.length?bt('canh','canhao','Instalar canhão','$160',S.din<160):''}${bt('bala:p','balap','10 balas penetrantes','$30',S.din<30,A.bp)}${bt('bala:i','balai','10 balas de impacto','$40',S.din<40,A.bi)}</div>`;h+=sep('saco','Material')+`<div class="gr">${bt('item:corda','corda','Corda','$5',S.din<5,S.inv.corda)}${bt('item:lona','lona','Lona','$22',S.din<22,S.inv.lona)}${bt('item:madeira','madeira','Madeira','$5',S.din<5,S.inv.madeira)}${bt('item:bomba','bomba','Bomba manual',S.inv.bomba?'comprada':'$80',S.inv.bomba||S.din<80)}</div>`}
   if(EP==='doc'){h+=sep('ancora','Sua frota')+`<div class="gr">${S.fr.l.map((n,i)=>{const c=CLS[n.k],at=i===S.fr.at;return bt(n.st==='fundo'?'reboca:'+i:at?(aq?'guarda':'reb'):'usa:'+i,'n_'+n.k,c.n,n.st==='fundo'?'rebocar $'+reb(n):at?(aq?'guardar':'trazer $'+reb(n)):'levar ao cais',n.st==='fundo'?S.din<reb(n):at&&!aq?S.din<reb(n):false,'',`<span class="nota">${n.st==='fundo'?'afundou':at?'no mar':'na doca'}</span>`)}).join('')||'<span>Nenhuma ainda.</span>'}</div>`;const L=S.fr.l.map((n,i)=>[n,i]).filter(([n])=>n.st!=='fundo');if(L.length)h+=sep('seguro','Seguro: salva metade da carga se afundar')+`<div class="gr">${L.map(([n,i])=>bt('seg:'+i,'seguro',CLS[n.k].n,n.sg?'em dia':'$'+segu(n),n.sg||S.din<segu(n))).join('')}</div>`}
-  if(EP==='emb'){h+=sep('navio','Comprar')+`<div class="gr">${Object.values(CLS).map(c=>bt('compra:'+c.k,'n_'+c.k,c.n,'$'+c.$,S.din<c.$,'',`<span class="nota">${c.gente>1?c.gente+' pessoas':'só você'}<br>porão ${c.porao} · veloc. ${c.vel}</span>`)).join('')}</div>`;const L=S.fr.l.map((n,i)=>[n,i]).filter(([n,i])=>n.st==='doca'||i===S.fr.at&&aq);if(L.length)h+=sep('moeda','Vender')+`<div class="gr">${L.map(([n,i])=>bt('vende:'+i,'n_'+n.k,CLS[n.k].n,VC===i?'tocar de novo: +$'+vale(n):'+$'+vale(n))).join('')}</div>`}
+  if(EP==='emb'){h+=sep('navio','Comprar')+`<div class="gr">${Object.values(CLS).filter(c=>!c.pir).map(c=>bt('compra:'+c.k,'n_'+c.k,c.n,'$'+c.$,S.din<c.$,'',`<span class="nota">${c.gente>1?c.gente+' pessoas':'só você'}<br>porão ${c.porao} · veloc. ${c.vel}</span>`)).join('')}</div>`;const L=S.fr.l.map((n,i)=>[n,i]).filter(([n,i])=>n.st==='doca'||i===S.fr.at&&aq);if(L.length)h+=sep('moeda','Vender')+`<div class="gr">${L.map(([n,i])=>bt('vende:'+i,'n_'+n.k,CLS[n.k].n,VC===i?'tocar de novo: +$'+vale(n):'+$'+vale(n))).join('')}</div>`}
   if(EP==='qua')h+=sep('certo','Licenças')+`<div class="gr">${Object.entries(PROF).map(([k,p])=>bt('prof:'+k,p.i,p.n,S.prof[k]?'você tem':'$'+p.$,S.prof[k]||S.din<p.$,'',`<span class="nota">${p.d}</span>`)).join('')}</div>`;
   return h}
 let VC=-1;const vale=n=>floor(CLS[n.k].$*.5*(.3+.7*n.c/100));
@@ -89,7 +90,7 @@ function acFr(s){const [k,v]=s.split(':'),A=nauA(),paga=n=>{if(S.din<n)return fa
   if(k==='ep'){EP=v;SOM.toque();$('pn').querySelector('.cp')&&($('pn').querySelector('.cp').scrollTop=0)}
   if(k[0]==='x'&&k.length===2){clicaX(k,v);hN_='';return}
   if(k==='rend'){acRend(v);return true}
-  if(k==='balde'){A.a=max(0,A.a-6);som(300,.16,'triangle',.06,120)}if(k==='bomba'){A.a=max(0,A.a-25);som(200,.3,'triangle',.07,90)}
+  if(k==='balde'&&esgota(4))som(300,.16,'triangle',.06,120);if(k==='bomba'&&esgota(8))som(200,.3,'triangle',.07,90);if(k==='anc')ancora(A.an?0:1);
   if(k==='rep'){const r=REP[v];if(podeRep(A).includes(v)&&temN(r.c)){gastaN(r.c);[0,140,280].forEach(t=>setTimeout(SOM.bate,t));if(v==='velas')A.v=min(60,A.v+r.q);else if(v==='mastro')A.m=A.m.map(m=>m>0&&m<60?min(60,m+r.q):m);else A.c=min(r.ate,A.c+r.q)}}
   if(k==='mu')trocaB();
   if(k==='tira'){const n=min(10,A.p[v]||0);A.p[v]-=n;S.inv[v]+=n;SOM.toque()}if(k==='poe'){if(BAUM){const h=A.b[v]||0,n=cl(min(10,S.inv[v]),0,ceil(h/10)*10-h+(CLS[A.k].bau-soma(A.b))*10);A.b[v]=h+n;S.inv[v]-=n}else{const n=cabeP(A,v,min(10,S.inv[v]));A.p[v]=(A.p[v]||0)+n;S.inv[v]-=n}SOM.toque()}if(k==='btira'){const n=min(10,A.b[v]||0);A.b[v]-=n;S.inv[v]+=n;SOM.toque()}if(k==='bmodo')BAUM=1-BAUM;
@@ -101,7 +102,7 @@ function acFr(s){const [k,v]=s.split(':'),A=nauA(),paga=n=>{if(S.din<n)return fa
   if(k==='reboca'){const n=S.fr.l[+v];if(paga(reb(n))){n.st='doca';n.c=25;n.a=0;n.m=n.m.map(m=>max(m,35));if(!nauA())noCais(+v);SOM.ok()}}
   if(k==='reb'&&A){const p=reb(A);if(painel==='barco'){fecha();breu(()=>{S.din=max(0,S.din-p);S.bordo=null;noCais(S.fr.at);A.a=min(A.a,20);Object.assign(S.eu,{x:6,z:264,r:0});vel=0;camOk=false;CAM.d=15;TP.k=null;modoB();salvar();aviso('O estaleiro rebocou sua embarcação até o cais.',4)});return true}if(paga(p)){noCais(S.fr.at);SOM.ok()}}
   if(k==='seg'){const n=S.fr.l[+v];if(!n.sg&&paga(segu(n))){n.sg=1;SOM.ok()}}
-  if(k==='compra'&&paga(CLS[v].$)){S.fr.l.push(novaNau(v));if(!nauA())noCais(S.fr.l.length-1);SOM.meta();aviso(CLS[v].n+(S.fr.at===S.fr.l.length-1?': está no cais, esperando por você.':': está na doca.'),4)}
+  if(k==='compra'&&!CLS[v].pir&&paga(CLS[v].$)){S.fr.l.push(novaNau(v));if(!nauA())noCais(S.fr.l.length-1);SOM.meta();aviso(CLS[v].n+(S.fr.at===S.fr.l.length-1?': está no cais, esperando por você.':': está na doca.'),4)}
   if(k==='vende'){const i=+v,n=S.fr.l[i];if(VC!==i)VC=i;else{VC=-1;for(const o of [n.p,n.b])for(const q in o)S.inv[q]=(S.inv[q]||0)+o[q];S.din+=vale(n);S.fr.l.splice(i,1);if(S.fr.at===i)S.fr.at=-1;else if(S.fr.at>i)S.fr.at--;SOM.meta()}}
   if(k==='prof'&&!S.prof[v]&&paga(PROF[v].$)){S.prof[v]=1;SOM.meta()}
   if(k==='vporao'&&A&&noPorto()){let t=0;for(const q in A.p)if(VENDE[q]){t+=vendA(q,A.p[q]);A.p[q]=0}S.din+=t;S.fez.vendeu=1;SOM.meta()}

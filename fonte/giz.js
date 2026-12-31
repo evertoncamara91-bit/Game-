@@ -18,6 +18,7 @@ float lk=clamp(.5*dot(directionalLights[0].direction,normalize((viewMatrix*vec4(
 outgoingLight=a*tS*mix(1.,.17,nt)*mix(vec3(1.),vec3(.8,.9,1.5),nt);
 #else
 vec3 som=a*mix(vec3(.36,.42,.78),vec3(.17,.21,.46),nt)+mix(vec3(.010,.018,.065),vec3(.004,.008,.03),nt);
+float prt=1.-smoothstep(.0105,.0165,max(a.r,max(a.g,a.b)));som=mix(som,a*.42+vec3(.0022),prt);
 outgoingLight=mix(som,a*mix(tS*(1.+.14*smoothstep(.62,.68,K)),vec3(1.1,.74,.40),nt),smoothstep(lk,lk+.07,K));
 #endif
 #else
@@ -86,7 +87,7 @@ float bz=texture2D(nr,W.xz*.019).a*.78+texture2D(nr,W.xz*.060+.3).a*.22,lim=mix(
 vec3 cp_=mix(vec3(.50,.66,.80),vec3(.16,.22,.40),nt),rf=vec3(texture2D(nr,vec2(W.x*.05+t*.004,W.z*.30)).a);cp_=mix(cp_,mix(vec3(.84,.92,.96),vec3(.30,.36,.56),nt),smoothstep(.54,.60,rf.x)*.75);
 float an=0.;if(cr>.05&&z<34.)for(int i=0;i<2;i++){vec2 g2=W.xz/(i==0?.62:.44)+float(i)*.5,id=floor(g2);float h=hs1(id+float(i)*19.),ti=t*(1.25+h*.5)+h*9.,n2=floor(ti),f2=fract(ti),h4=hs1(id+n2*7.7);if(h4>.22+.6*cr)continue;vec2 cc=vec2(.28+.44*hs1(id+n2*3.1),.28+.44*hs1(id-n2*5.7));float dd=length(fract(g2)-cc)*(i==0?.62:.44),ra=mix(.02,.03+.12*max(pc_,.28),f2);an=max(an,smoothstep(.011+z*.0006,.003,abs(dd-ra))*(1.-f2)*mix(.45,1.,pc_));}
 k=mix(k,cp_,pc_*.88);k=mix(k,mix(vec3(.97,.99,1.),vec3(.55,.62,.85),nt),an*smoothstep(34.,22.,z)*max(pc_,te*.75));L=max(L*(1.-pc_),pl*te*smoothstep(.011,.002,abs(bz-lim))*.62*step(.05,po)*smoothstep(60.,30.,z)*smoothstep(.2,.5,gf));}
-float luz_=dot(k,vec3(.3,.59,.11));float cg=s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe*(1.-ca*.6);vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));tin=mix(tin,mix(vec3(.10,.12,.30),k*.35,.35),L*.86);
+float luz_=dot(k,vec3(.3,.59,.11));float cg=s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe*(1.-ca*.6);vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));float pt_=smoothstep(.17,.11,luz_)*(1.-smoothstep(.025,.06,max(k.r,max(k.g,k.b))-min(k.r,min(k.g,k.b))));tin=mix(tin,mix(mix(vec3(.10,.12,.30),k*.35,.35),vec3(.33,.325,.33),pt_),L*.86);
 // papel: só o lápis, com risquinho onde tem sombra
 float hs=smoothstep(.45,.62,abs(fract((r.y)*k0*30.)-.5)*2.)*smoothstep(.50,.30,luz_)*.28*smoothstep(.3,.5,g.a);vec3 lap=mix(pap,mix(vec3(.30,.31,.38),vec3(.62,.64,.74),nt),clamp(L*.8+(ceu?nuv*0.:hs),0.,1.));
 // pela luneta, onde ainda não se passou aparece um borrão colorido: dá para ver que há alguém, sem nitidez

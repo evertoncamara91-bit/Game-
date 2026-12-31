@@ -16,9 +16,9 @@ function inimigo(dt){const A=nauA(),B=S.bordo;for(let i=CXS.length-1;i>=0;i--){c
   const c=CLE[I.k],N=S.nav,dx=N.x-I.x,dz=N.z-I.z,D=hypot(dx,dz);nE.visible=D<260;if((!B||!A)&&I.st!=='afunda'){someI();return}if(painel!=='rend'&&!mareP())return;
   const T=aguaU.t.value;let alvoV=0,alvoR=I.r;
   if(I.st==='caca'){if(D>235||zonaP(N.x,N.z)&&(I.t+=dt)>12){if(D<235)aviso('O navio inimigo desistiu perto do porto.',3);someI();return}
-    const ef=(I.vl>60?1:I.vl>30?.75:I.vl>0?.5:.12)*max(.05,c.mw.reduce((q,w,i)=>q+(I.m[i]>0?w:0),0)),ang=atan2(dx,dz);alvoV=C.vm*.86*max(.1,ef);
+    const ef=(I.vl>60?1:I.vl>30?.75:I.vl>0?.5:.12)*max(.05,c.mw.reduce((q,w,i)=>q+(I.m[i]>0?w:0),0)),ang=atan2(dx,dz);alvoV=C.vm*.92*max(.1,ef);
     if(D>52)alvoR=ang+cl(NAU.v/60,0,.2)*Math.sign(sin(N.r-ang));else{const e=wr(N.r-I.r),p=abs(wr(ang+PI/2-I.r))<abs(wr(ang-PI/2-I.r))?ang+PI/2:ang-PI/2;alvoR=p+(D<24?.45:-.25)*Math.sign(wr(p-ang));alvoV*=.8}
-    I.rc-=dt;const l=sin(ang-I.r);if(I.rc<0&&D<72&&abs(l)>.93){I.rc=c.oz>5?11:9;const s=Math.sign(l),tp=random()<.35?'i':'p';c.CANH.filter(q=>q.s===s).forEach((q,i)=>setTimeout(()=>{if(INI.st!=='caca')return;const p=nE.localToWorld(new V3(s*(q.x0+1.15*q.e),q.position.y+.7*q.e,q.position.z));miraN(p,N,NAU.v,C,tp,D*.05,1)},i*170));for(const q of c.CANH)if(q.s===s)q.rec=1}
+    I.rc-=dt;const l=sin(ang-I.r);if(I.rc<0&&D<72&&abs(l)>.93){I.rc=c.oz>5?7.2:7;const s=Math.sign(l),tp=random()<.35?'i':'p';c.CANH.filter(q=>q.s===s).forEach((q,i)=>setTimeout(()=>{if(INI.st!=='caca')return;const p=nE.localToWorld(new V3(s*(q.x0+1.15*q.e),q.position.y+.7*q.e,q.position.z));miraN(p,N,NAU.v,C,tp,D<40?D*.026:1.04+(D-40)*.035,1)},i*170));for(const q of c.CANH)if(q.s===s)q.rec=1}
     if(D<c.oz*.55+C.oz*.55){const k=dt*3/(D||1);I.x-=dx*k;I.z-=dz*k;NAU.v*=1-dt}}
   if(I.st==='lado'){const s=I.ls,off=C.ox+c.ox+1.2,x=N.x+cos(N.r)*off*s,z=N.z-sin(N.r)*off*s,k=min(1,dt*1.4);NAU.v*=1-min(1,dt*2);I.x+=(x-I.x)*k;I.z+=(z-I.z)*k;I.r=wr(I.r+wr(N.r-I.r)*k);I.v=0;I.t+=dt;if(I.t>3.2&&!painel&&!TRO){I.t=2.4;abre('rend')}}
   else if(I.st==='caca'||I.st==='foge'){if(I.st==='foge'){alvoV=c.vm*.8;alvoR=atan2(-dx,-dz);if(D>170){someI();return}}
@@ -36,7 +36,9 @@ function inimigo(dt){const A=nauA(),B=S.bordo;for(let i=CXS.length-1;i>=0;i--){c
 // tiro certeiro com erro: calcula a subida para cair na distância do alvo
 function miraN(p,N,v,c,tp,erro,de){const V=tp==='p'?72:46,h=AG+(tp==='p'?c.oz>5?1.3:.6:c.oz>5?c.H+2.9:2.8);let x=N.x,z=N.z,t=.5;for(let i=0;i<3;i++){t=hypot(x-p.x,z-p.z)/V;x=N.x+sin(N.r)*v*t;z=N.z+cos(N.r)*v*t}x+=(random()-.5)*2*erro;z+=(random()-.5)*2*erro;const D=hypot(x-p.x,z-p.z)||1;t=D/V;tiroN(p,(x-p.x)/D,(z-p.z)/D,tp,{x:0,z:0,vy:(h-p.y)/t+4.9*t+(random()-.5)*erro*.9},de)}
 // ajuda do canhão: gira um pouco e acerta a altura se o inimigo estiver daquele lado
-function alvoC(p,dx,dz,tp){if(INI.st!=='caca')return false;const x=INI.x-p.x,z=INI.z-p.z,D=hypot(x,z),al=tp==='p'?140:95;if(D>al||(x*dx+z*dz)/D<.34)return false;miraN(p,INI,INI.v,CLE[INI.k],tp,D*.028,0);return true}
+// certeira até 40 m; dali em diante a bala se espalha
+const erroC=D=>D<40?D*.022:.9+(D-40)*.07;
+function alvoC(p,dx,dz,tp){if(INI.st!=='caca')return false;const x=INI.x-p.x,z=INI.z-p.z,D=hypot(x,z),al=tp==='p'?140:95;if(D>al||(x*dx+z*dz)/D<.34)return false;miraN(p,INI,INI.v,CLE[INI.k],tp,erroC(D),0);return true}
 // onde a bala pegou: casco, vela ou mastro
 const A_=()=>nauA();
 function acertoN(t,p){const I=INI;if(t.de===0?!(I.st==='caca'):!S.bordo||I.st!=='caca')return 0;const N=t.de?S.nav:I,c=t.de?C:CLE[I.k];for(const q of [0,.5]){const X=p.x-t.vx/30*q,Z=p.z-t.vz/30*q,a=X-N.x,b=Z-N.z,co=cos(N.r),si=sin(N.r),x=a*co-b*si,z=a*si+b*co,y=p.y-AG,H=c.H,TO=c.TO;if(abs(z)>c.oz+1.5||y>TO)continue;
@@ -45,8 +47,8 @@ function acertoN(t,p){const I=INI;if(t.de===0?!(I.st==='caca'):!S.bordo||I.st!==
     if(mz.some((m,i)=>ms_[i]>0&&abs(z-m-.3)<1.4)&&abs(x)<(c.oz>5?c.ox*1.25:2.2)&&!t.vl){t.vl=1;danoB(t,N,'vela',0,X,p.y,Z)}}return 0}
 function danoB(t,N,onde,i,X,Y,Z,base){const I=INI,A=nauA(),pn=t.tp==='p',hp=t.de?C.hp:CLS[I.k].hp,o=t.de?A:I;for(let k=0;k<9;k++)pof(X,Y,Z,(random()-.5)*6,1+random()*4,(random()-.5)*6,1,.08+random()*.13,onde==='vela'?0xf1e2c0:k%3?0x9a6234:0x5e3524);estouro(t.de?.4:.25,.25,1.3);
   if(onde==='casco'){const d=(pn?12:5)/hp*100,G=t.de?nv:nE,q=G.worldToLocal(new V3(X,Y,Z)),on=[q.x<0?-1:1,cl(q.y,-.3*(t.de?C:CLE[I.k]).cl,(t.de?C:CLE[I.k]).H*.8),q.z];if(!t.de)novoFuro(I.fu,...on,(CLE[I.k].oz>5?.95:.42)*(pn?1:.7));if(t.de){danoN(d,t.tp,on);NAU.roll+=(random()<.5?-1:1)*.05;navigator.vibrate&&navigator.vibrate(60)}else{I.c=max(0,I.c-d);flut(pn?'balap':'balai','−'+Math.round(d)+'%')}}
-  if(onde==='vela'||onde==='mastro'){furaVela(t.de?C:CLE[I.k],t.de?(A.fv||=[]):I.fv,X,Y,Z,(pn?.3:.75)*(hp<100?.55:1));const v=pn?3:12;if(t.de)A.v=max(0,A.v-v);else I.vl=max(0,I.vl-v)}
-  if(onde==='mastro'){const d=(pn?3:20)*(base?2:1);if(t.de){if(A.m[i]>0){A.m[i]=max(0,A.m[i]-d);if(!A.m[i])quebraM(A,i)}}else if(I.m[i]>0){I.m[i]=max(0,I.m[i]-d);if(!I.m[i]){aviso('O mastro dele caiu!',3);sfx('mastro')}}}
+  if(onde==='vela'||onde==='mastro'){furaVela(t.de?C:CLE[I.k],t.de?(A.fv||=[]):I.fv,X,Y,Z,(pn?.3:.75)*(hp<100?.55:1));const v=(pn?3:12)*fvmN(hp);if(t.de)A.v=max(0,A.v-v);else I.vl=max(0,I.vl-v)}
+  if(onde==='mastro'){const d=(pn?3:20)*(base?2:1)*fvmN(hp);if(t.de){if(A.m[i]>0){A.m[i]=max(0,A.m[i]-d);if(!A.m[i])quebraM(A,i)}}else if(I.m[i]>0){I.m[i]=max(0,I.m[i]-d);if(!I.m[i]){aviso('O mastro dele caiu!',3);sfx('mastro')}}}
   if(!t.de){if(I.c<=0)afundaI();else if(I.c<=10&&!I.dec){I.dec=1;if(random()<.8)rendeI()}else if(I.c<=10&&I.m.every(m=>m<=0))rendeI()}hudT_=0}
 function afundaI(){const I=INI;if(I.st==='afunda')return;I.st='afunda';I.t=0;S.ini=S.dia;aviso('Você afundou o navio inimigo! Recolha o que boiar.',5);SOM.meta();S.fez.afundou=(S.fez.afundou||0)+1;let i=0;for(const k in I.carga){const n=ceil(I.carga[k]*.6);if(!n)continue;const a=i++*1.6+random(),m=mod(i%2?'barril':'tralha');m.scale.setScalar(i%2?1.4:.8);CXS.push({x:I.x+cos(a)*(5+random()*5),z:I.z+sin(a)*(5+random()*5),k,n,m,t:0})}salvar()}
 function rendeI(){const I=INI;I.st='lado';I.t=0;bandE.visible=true;I.ls=sin(atan2(I.x-S.nav.x,I.z-S.nav.z)-S.nav.r)>0?1:-1;S.ini=S.dia;aviso('Bandeira branca! Ele se rendeu.',4);SOM.meta()}

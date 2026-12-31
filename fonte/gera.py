@@ -724,7 +724,6 @@ rep("  else{if(o.saia)o.saia.visible=true;if(o.foge){o.p+=0}","  else{o.ato=o.pa
 rep("eu.position.set(SBI.p[0],yIG+.02-.4*eu.scale.y,SBI.p[1])","eu.position.set(SBI.p[0],yIG+.02-(movOk?0:.4)*eu.scale.y,SBI.p[1])")
 # quem trabalha nas lojas, marujos e fogueira
 rep("if(tr){const b=sin(t*7);","o.ato=tr?{id:o.k==='carp'?'hammering':o.k==='mina'?'mining':'pickup-table',v:o.k==='carp'||o.k==='mina'?1:.55}:(ljS()[o.k]||{ok:1}).ok?null:{id:'idle-foldarms'};poeNaMao(o,tr?o.k==='carp'?'martelo':o.k==='mina'?'picareta':'':'');if(tr){const b=sin(t*7);")
-rep("if(sgT>0){o.c&&(o.c.rotation.x=.7);","o.ato=sgT>0?{id:'crouch-idle'}:NAU.v>1?{id:i===1?'idle-listening':'rope-pull'}:null;if(sgT>0){o.c&&(o.c.rotation.x=.7);")
 rep("o.g.b=o.b;scene.add(o.g);return o.g}","o.g.b=o.b;o.g.o=o;o.sent=1;o.ato={id:i?'sit-ground-idle':'guitar-playing'};if(!i){const m=mod('violao',o.b);m.scale.setScalar(.82);m.position.set(-.05,.1,.2);m.rotation.set(0,0,1.15)}scene.add(o.g);return o.g}")
 rep("g.position.set(x,alt(x,z)-.4,z);g.rotation.y=a+PI;","g.position.set(x,alt(x,z),z);g.rotation.y=a+PI;")
 # regador molha os canteiros vizinhos; coisas da loja
@@ -1174,5 +1173,8 @@ rep(_a,"{if(va&&!nd){if(andaC(n,n.tx,n.tz,n.v,.34,dt,{tol:1}))n.r=wr(n.r+wr(n.di
 rep("bate(b,.7);seco(b,x0,z0,o,dt,1)","bate(b,.7);if(o.al&&o.v>.3&&hypot(b.x-x0,b.z-z0)<o.v*dt*.45){o.al=null;o.t=.8}seco(b,x0,z0,o,dt,1)")
 rep("if(D<110)bate(b,.45)}if(ca)","if(D<110){bate(b,.45);if(o.al&&o.v>.3&&hypot(b.x-x0,b.z-z0)<o.v*dt*.45){o.al=null;o.t=.8}}}if(ca)")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,rumoC,andaC,livreC,linhaC,folgaC,aguaC,pedeC,filaC,zeraC,donoC,POVC,vezC,GUR,assobio,get chama_(){return chama_},get AGC(){return AGC},get CGR(){return CGR},get FILAC(){return FILAC},SDV,sdA,sdG,poeSd,sdS,")
+# ===== tripulação, furos e âncora (31/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'tripula.js').read()+"carregaMov();\nconst TAPA=")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,furosA,vazaA,furoP,comecaF,fimF,ancora,tarefas,C0MJ,erroC,fvmN,zeraBld:()=>{bldT=0},poeAv_:v=>{avT_=v;sgT=0},sgT_:()=>sgT,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
