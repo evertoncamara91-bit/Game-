@@ -69,14 +69,27 @@ for gn,S in G:
                 k=min(600,len(y)//3);y[:k//10]*=np.linspace(0,1,k//10);y[-k:]*=np.linspace(1,0,k)
             y=y/forca(y)*(.11 if laco else .24);y=np.tanh(y*1.05)/1.05 if abs(y).max()>.95 else y
             a=f'{sid}_{"abc"[i]}.mp3'
-            subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','1','-i','-','-b:a','64k' if laco else '72k',A+'/som/'+a],input=y.astype('f4').tobytes(),check=True)
+            subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','1','-i','-','-af','apad=pad_dur=0.12' if not laco else 'anull','-b:a','64k' if laco else '72k',A+'/som/'+a],input=y.astype('f4').tobytes(),check=True)
             sp=abs(np.fft.rfft(y[:R*2]));cen=(sp*np.fft.rfftfreq(len(y[:R*2]),1/R)).sum()/sp.sum()
             rel.append(f'{a[:-4]} {len(y)/R:.1f}s {cen:.0f}Hz pico{abs(y).max():.2f}');q.append(a[:-4])
         L.append(dict(id=sid,n=nome,q=qd,h=hoje,o=q,l=int(laco)))
     J.append(dict(g=gn,s=L))
+# o som de hoje também vira arquivo
+from playwright.sync_api import sync_playwright
+import base64
+with sync_playwright() as p:
+    b=p.chromium.launch();g=b.new_page();g.add_script_tag(path=A+'/hoje.js')
+    for x in J:
+        for s in x['s']:
+            if not s['h']:continue
+            y=np.frombuffer(base64.b64decode(g.evaluate('([h,n])=>grava(h,n)',[s['h'],6])),'f4')
+            assert abs(y).max()>.005,s['id']
+            subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','1','-i','-','-af','apad=pad_dur=0.12','-b:a','72k',f"{A}/som/{s['id']}_h.mp3"],input=np.clip(y,-1,1).tobytes(),check=True)
+            s['h']=1
+    b.close()
 json.dump(J,open(A+'/sons.json','w'),ensure_ascii=False,separators=(',',':'))
-import base64  # um pacote por assunto: a página carrega só o que está aberto
-for i,g in enumerate(J):json.dump({o:base64.b64encode(open(f'{A}/som/{o}.mp3','rb').read()).decode() for s in g['s'] for o in s['o']},open(f'{A}/som{i}.json','w'))
+# um pacote por assunto: a página carrega só o que está aberto
+for i,g in enumerate(J):json.dump({o:base64.b64encode(open(f'{A}/som/{o}.mp3','rb').read()).decode() for s in g['s'] for o in s['o']+([s['id']+'_h'] if s['h'] else [])},open(f'{A}/som{i}.json','w'))
 h=open(A+'/pagina.html',encoding='utf8').read().replace('/*SONS*/',json.dumps(J,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'));open(A+'/index.html','w',encoding='utf8').write(h)
 print(sum(len(g['s']) for g in J),'sons',len(rel),'opções',sum(os.path.getsize(f) for f in glob.glob(A+'/som/*'))//1024,'KB','sem som hoje:',sum(not s['h'] for g in J for s in g['s']))
 open('/tmp/sfx/rel.txt','w').write('\n'.join(rel))

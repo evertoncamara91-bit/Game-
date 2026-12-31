@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central de sons de Degola</title>
+<meta name="claude:search" content="Lista de todos os sons do jogo Degola, para ouvir o de hoje e as opções novas e marcar qual usar. Papel e giz, botões Hoje, A, B e C.">
 <style>
 @font-face{font-family:GizT;src:url(letra.woff2)}@font-face{font-family:GizB;src:url(titulo.woff2)}
 :root{color-scheme:light;--tinta:#23305e;--papel:#fbf5e6;--papel2:#f1e6cb;--laranja:#f08a2c;--azul:#2f7ed0;--verde:#2c7a4b;--risco:rgba(35,48,94,.28)}
@@ -38,37 +39,22 @@ textarea{width:100%;margin-top:10px;font:inherit;font-size:16px;color:inherit;ba
 .fim{padding:22px 0 calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .fim button{min-height:50px;padding:8px 20px;background:var(--tinta);color:var(--papel);border-radius:15px 19px 14px 20px}
 .fim p{margin:0;font-size:15.5px;max-width:58ch}
-.av{padding:9px 0;margin:0;font-size:15.5px;color:#a3341c}
+.av{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;background:var(--papel);border:2.5px solid #a3341c;border-radius:14px;padding:10px 14px;margin:0;font-size:15.5px;color:#a3341c}
 @media(max-height:480px){.topo{position:static}}
 @media(min-width:620px){.op{grid-template-columns:repeat(4,130px)}}
 </style></head><body>
-<div class="m"><h1>Central de sons</h1><p class="intro">Toque para ouvir o som de hoje e os novos. Quando gostar de um, toque em “Usar este”. Sem ouvir nada? Tire o iPhone do silencioso.</p></div>
+<div class="m"><h1>Central de sons</h1><p class="intro">Toque para ouvir o som de hoje e os novos. Quando gostar de um, toque em “Usar este”. Sem ouvir nada? Aumente o volume do iPhone com um som tocando.</p></div>
 <div class="topo"><div class="m"><div class="abas" id="abas" role="tablist"></div><div class="conta"><span id="ct"></span><button id="falta"></button></div></div></div>
 <main class="m"><p class="av" id="av" hidden></p><div id="l"></div><div class="fim"><button id="prox"></button><p>As músicas ficaram de fora, porque você vai mandar os arquivos. As gravações novas são livres para usar.</p></div></main>
 <script>
 const G=/*SONS*/;
 const $=i=>document.getElementById(i),N=G.reduce((a,g)=>a+g.s.length,0),L3=['A','B','C'];
 const PLAY='<svg viewBox="0 0 15 17" aria-hidden="true"><path d="M2 1.5v14L13.5 8.5z"/></svg>',VI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11l5 5 9-12"/></svg>';
-// ---------- sons de hoje: o mesmo código do jogo
-let AC=null,SD=null,RUI=null,RUV=[],RO=null,GR=null,vivos=[];
-const random=Math.random,floor=Math.floor,abs=Math.abs,max=Math.max;
-function liga(){if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}AC=new(window.AudioContext||window.webkitAudioContext)()}if(AC.state!=='running')AC.resume();cala();SD=AC.createGain();SD.connect(AC.destination);vivos.push(SD)}
-let tms=[];const setT=window.setTimeout.bind(window);
-function cala(){for(const g of vivos)try{g.disconnect()}catch(e){}vivos=[];for(const t of tms)clearTimeout(t);tms=[]}
-function som(f=400,d=.1,t='triangle',v=.12,f2){const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(SD);o.start();o.stop(n+d)}
-const depois=(f,t)=>{const i=setT(f,t);tms.push(i);return i};
-const SOM={madeira:()=>{som(150,.09,'triangle',.16,95);depois(()=>som(105,.12,'triangle',.12,70),55)},toque:()=>som(340,.05,'sine',.05),ok:()=>{som(520,.1);depois(()=>som(780,.16),90)},bate:()=>som(170,.09,'square',.08,70),casco:()=>som(95,.06,'sine',.16,50),meta:()=>[523,659,784].forEach((f,i)=>depois(()=>som(f,.22),i*120)),muu:()=>som(150,.7,'sawtooth',.045,95),assobio:()=>{som(1500,.18,'sine',.09,2300);depois(()=>som(2300,.25,'sine',.09,1400),190)}};
-const clique=(f=900,v=.05)=>som(f,.035,'square',v,f*.6);
-function ruido(){if(RUI)return;RUI=AC.createBuffer(1,floor(AC.sampleRate*.6),AC.sampleRate);const q=RUI.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=random()*2-1;for(let k=0;k<3;k++){const b=AC.createBuffer(1,RUI.length,AC.sampleRate),w=b.getChannelData(0);let e=1,p=1;for(let i=0;i<w.length;i++){if(i%(90+k*47)===0)p=.45+random()*.55;e+=(p-e)*.02;w[i]=(random()*2-1)*e}RUV.push(b)}}
-function estouro(v=.4,gr=1,l=.4){ruido();const pt_=.91+random()*.18,B_=RUV[floor(random()*3)],f=(tp,fr,vol,d,at=0)=>{const n=AC.currentTime+at,s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=B_;s.loop=true;s.playbackRate.value=pt_;b.type=tp;b.frequency.setValueAtTime(fr*pt_,n);b.frequency.exponentialRampToValueAtTime(fr*.25,n+d);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);s.connect(b).connect(g).connect(SD);s.start(n,random()*.3);s.stop(n+d+.02)};f('lowpass',3800*gr,v*1.25,l);f('lowpass',420*gr,v*1.15,l*1.8);if(v>.12)f('lowpass',650*gr,v*.2,l*2.6,.19+random()*.16);som(120*gr,.16,'square',v*.35,42)}
-function silvo(p){ruido();const n=AC.currentTime,s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=RUI;b.type='bandpass';b.Q.value=1.6;b.frequency.setValueAtTime(500*p,n);b.frequency.exponentialRampToValueAtTime(2100*p,n+.09);b.frequency.exponentialRampToValueAtTime(420*p,n+.22);g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(.24,n+.08);g.gain.exponentialRampToValueAtTime(.001,n+.24);s.connect(b).connect(g).connect(SD);s.start(n);s.stop(n+.26)}
-function badala(){for(const [f,d,g] of [[262,3.2,1],[524,2.4,.55],[628,1.9,.42],[790,1.3,.3],[1180,.7,.16]])som(f,d,'sine',.11*g)}
-function amb(k){const R_=AC.sampleRate,rui=(seg,tp)=>{const n=floor(seg*R_),b=AC.createBuffer(1,n,R_),q=b.getChannelData(0);let l=0,a=0,c=0,d=0,mx=0;for(let i=0;i<n;i++){const r=random()*2-1;if(tp==='r'){a=.99765*a+r*.099046;c=.963*c+r*.2965164;d=.57*d+r*1.0526913;l=a+c+d+r*.1848}else l=(l+.02*r)/1.02;q[i]=l;mx=max(mx,abs(l))}for(let i=0;i<n;i++)q[i]*=.62/mx;return b};RO=RO||rui(7,'r');GR=GR||rui(5,'m');
- const [t,fr,Q,v,b]={v:['lowpass',420,.4,.115],z:['bandpass',620,3.2,.058],a:['bandpass',950,.5,.2],m:['lowpass',260,.3,.34,1],q:['bandpass',1500,.35,.18],c:['highpass',2600,.2,.1]}[k],n=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b?GR:RO;s.loop=true;f.type=t;f.frequency.value=fr;f.Q.value=Q;if(k==='q'){f.frequency.setTargetAtTime(2400,n,.4);f.frequency.setTargetAtTime(900,n+1.2,.4)}g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.5);if(k==='q')g.gain.setTargetAtTime(.02,n+1.2,.6);else g.gain.setValueAtTime(v,n+4.5);g.gain.linearRampToValueAtTime(0,n+5.2);s.connect(f).connect(g).connect(SD);s.start();s.stop(n+5.3)}
 // ---------- gravações novas
-const PK={},BF={};
-const pega=i=>PK[i]||(PK[i]=fetch('som'+i+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete PK[i];throw e}));
-async function buf(gi,k){if(BF[k])return BF[k];const p=await pega(gi),t=atob(p[k]),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return BF[k]=await new Promise((a,b)=>AC.decodeAudioData(u.buffer,a,b))}
+// um tocador comum de áudio: no iPhone ele toca até com a chave do silencioso ligada
+const A=new Audio(),PK={},PR={};A.preload='auto';A.setAttribute('playsinline','');
+const MUDO='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const pega=i=>PR[i]||(PR[i]=fetch('som'+i+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>PK[i]=j).catch(e=>{delete PR[i];throw e}));
 // ---------- escolhas
 let E={},db=null,ab=0,so=false,ult={},ped=0,quem=null;const KL='sons_escolhas';
 try{E=JSON.parse(localStorage.getItem(KL)||'{}')}catch(e){}
@@ -100,11 +86,13 @@ function lista(){const l=$('l');l.textContent='';const g=G[ab];for(const s of g.
  $('prox').textContent=ab<G.length-1?'Próximo: '+G[ab+1].g:'Voltar ao começo';pega(ab).catch(()=>{})}
 function vai(i){ab=i;cala();quem=null;conta();lista();$('abas').children[i].scrollIntoView({inline:'center',block:'nearest'});const y=document.querySelector('.topo').offsetTop;if(scrollY>y)scrollTo(0,y)}
 let fimT=0;
-function marcaT(id,k,d){const a=quem;quem=k?id+':'+k:null;if(a)pinta(a.split(':')[0]);if(k)pinta(id);clearTimeout(fimT);if(k)fimT=setT(()=>{quem=null;pinta(id)},d*1000)}
-async function toca(id,k){const s=S[id],eu=++ped;ult[id]=k;if(quem===id+':'+k){cala();marcaT();return}liga();marcaT(id,k,8);
- try{if(k==='hoje'){SD.gain.value=1.6;new Function('som','SOM','estouro','silvo','clique','badala','amb','setTimeout',s.h)(som,SOM,estouro,silvo,clique,badala,amb,depois);marcaT(id,k,/amb/.test(s.h)?5.2:/badala|trov/.test(s.h+id)?2.6:1.3);return}
-  const b=await buf(s.gi,id+'_'+k);if(eu!==ped)return;const x=AC.createBufferSource(),g=AC.createGain();x.buffer=b;g.gain.value=.7;x.connect(g).connect(SD);const d=s.l?max(8,b.duration):b.duration;if(s.l){x.loop=true;const n=AC.currentTime;g.gain.setValueAtTime(.7,n+d-.6);g.gain.linearRampToValueAtTime(0,n+d);x.stop(n+d)}x.start();window.__tocou=(window.__tocou||0)+1;marcaT(id,k,d);avisoS('')}
- catch(e){window.__erro=(window.__erro||'')+id+k+' '+e;marcaT();avisoS('Este som não carregou. Confira a internet e toque de novo.')}}
+function marcaT(id,k,d){const a=quem;quem=k?id+':'+k:null;if(a)pinta(a.split(':')[0]);if(k)pinta(id);clearTimeout(fimT);if(k)fimT=setTimeout(()=>{quem=null;pinta(id);A.pause()},d*1000)}
+const cala=()=>{A.pause()};
+async function toca(id,k){const s=S[id],eu=++ped,ch=id+'_'+(k==='hoje'?'h':k);ult[id]=k;if(quem===id+':'+k){cala();marcaT();return}marcaT(id,k,9);
+ try{if(!PK[s.gi]){A.src=MUDO;A.play().catch(()=>{});await pega(s.gi);if(eu!==ped)return}
+  A.loop=!!s.l&&k!=='hoje';A.src='data:audio/mpeg;base64,'+PK[s.gi][ch];await A.play();if(eu!==ped)return;marcaT(id,k,9);avisoS('')}
+ catch(e){if(eu!==ped||e&&e.name==='AbortError')return;marcaT();avisoS(e&&e.name==='NotAllowedError'?'Toque de novo para ouvir.':'Este som não abriu ('+(e&&e.name||'sem internet')+'). Toque de novo.')}}
+A.addEventListener('ended',()=>marcaT());
 $('l').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('[data-s]'),id=c.dataset.s;if(b.dataset.k)return toca(id,b.dataset.k);const a=b.dataset.a;if(a==='rec'){const t=c.querySelector('textarea');t.hidden=false;t.focus();pinta(id)}else poe(id,{e:a==='usa'?ult[id]:a})});
 G.forEach((g,i)=>{const b=el('button','',g.g);b.setAttribute('role','tab');b.append(el('small'));b.onclick=()=>vai(i);$('abas').append(b)});
 $('falta').onclick=()=>{so=!so;conta();lista()};$('prox').onclick=()=>vai((ab+1)%G.length);
