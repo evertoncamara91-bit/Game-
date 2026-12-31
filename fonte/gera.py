@@ -1107,5 +1107,17 @@ rep("carregaMov();\nconst TAPA=",open(P+'botoes.js').read()+"carregaMov();\ncons
 rep("giro((e.clientX-r.left-r.width/2)/42,(e.clientY-r.top-r.height/2)/42)","giro((e.clientX-r.left-r.width/2)/(r.width/128*42),(e.clientY-r.top-r.height/2)/(r.width/128*42))")
 rep("['J','amigos']","['J','amigos'],['O','menu e ajustes']")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,btMn,get BTO(){return BTO},get EDT(){return EDT},medeB,poeBtn,")
+# ===== caminho (31/12/2026): cavalo, moradores, guarda e bandidos contornam tudo e desviam uns dos outros =====
+rep("carregaMov();\nconst TAPA=",open(P+'caminho.js').read()+"carregaMov();\nconst TAPA=")
+rep("povoP(dt);povoI(dt);","caminhoT(dt);povoP(dt);povoI(dt);")
+_a=s.index("  else{vCav=0;const c=S.cav,d=hypot(");_b=s.index("S.vig=min(100,S.vig+dt*4)}",_a);assert _b-_a<600
+s=s[:_a]+"  else{cavaloC(dt);"+s[_b:]
+rep("function refazSeg(){SEG=","function refazSeg(){zeraC();SEG=")
+_a="{const a=va?atan2(n.tx-n.x,n.tz-n.z):n.r;n.x+=sin(a)*n.v*dt;n.z+=cos(a)*n.v*dt;bate(n,.36);"
+rep(_a,"{if(va&&!nd){if(andaC(n,n.tx,n.tz,n.v,.34,dt,{tol:1}))n.r=wr(n.r+wr(n.dirC-n.r)*min(1,dt*6));else n.v*=.8;if(n.cam_&&(n.cam_.tr>2||n.cam_.sem&&!n.cam_.P.length)){fimC(n);n.t=0}}else{const a=va?atan2(n.tx-n.x,n.tz-n.z):n.r;n.x+=sin(a)*n.v*dt;n.z+=cos(a)*n.v*dt;bate(n,.36)}")
+# boi e bicho: deu de cara com alguma coisa, muda de ideia em vez de ficar empurrando
+rep("bate(b,.7);seco(b,x0,z0,o,dt,1)","bate(b,.7);if(o.al&&o.v>.3&&hypot(b.x-x0,b.z-z0)<o.v*dt*.45){o.al=null;o.t=.8}seco(b,x0,z0,o,dt,1)")
+rep("if(D<110)bate(b,.45)}if(ca)","if(D<110){bate(b,.45);if(o.al&&o.v>.3&&hypot(b.x-x0,b.z-z0)<o.v*dt*.45){o.al=null;o.t=.8}}}if(ca)")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,rumoC,andaC,livreC,linhaC,folgaC,aguaC,pedeC,filaC,zeraC,donoC,POVC,vezC,GUR,assobio,get chama_(){return chama_},get AGC(){return AGC},get CGR(){return CGR},get FILAC(){return FILAC},SDV,sdA,sdG,poeSd,sdS,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

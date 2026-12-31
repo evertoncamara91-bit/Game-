@@ -45,7 +45,7 @@ async def main():
             pa,pb=await a.evaluate(x),await b.evaluate(o);ok('parou no mesmo lugar',max(abs(i-j) for i,j in zip(pa,pb))<.1,[pa,pb])
             # cavalo
             await a.evaluate("()=>{const S=__g.S;S.cav.x=S.eu.x;S.cav.z=S.eu.z;S.cav.r=S.eu.r;S.mont=true;gira(6)}");await segue();ok('a cavalo',await b.evaluate("(()=>{const p=[...__g.JPS.values()][0];return p.cv&&p.cv.g.visible&&p.o.mm===1})()"));F.append(await foto(1))
-            await a.evaluate("()=>{__g.S.mont=false;gira(4)}");await segue();ok('apeou',await b.evaluate("(()=>{const p=[...__g.JPS.values()][0];return !p.cv.g.visible&&!p.o.mm})()"))
+            await a.evaluate("()=>{__g.S.mont=false;gira(4)}");await segue();ok('apeou',await b.evaluate("(()=>{const p=[...__g.JPS.values()][0];return p.cv.g.visible&&!p.o.mm&&p.o.g.position.y<p.cv.g.position.y+.5})()"))
             # cada embarcação
             for k in('bote','barco','caravela','medio','nau','explora','combate'):
                 await a.evaluate("k=>{const g=__g,S=g.S;S.bordo=null;S.fr.l=[Object.assign(g.novaNau(k),{st:'mar'})];S.fr.at=0;Object.assign(S.nav,{x:40,z:330,r:1});S.bordo={x:0,z:g.CLS[k].lz+.7,r:0};g.vesteN&&g.vesteN(k);gira(6)}",k)
