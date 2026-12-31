@@ -164,6 +164,9 @@ body.binoc #rot,body.binoc #aviso,body.binoc #avn{display:none!important}#avn .i
 .mts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 6px}.mt{display:inline-flex;flex-direction:column;align-items:center;min-width:52px;line-height:1.05}.mt>span{display:flex;align-items:center;gap:4px}.mt b{font:400 17px/1.1 GizB,cursive}.mt small{font-size:13px}.mt .ic{width:28px;height:28px;margin:0;fill:#23305e}
 .qt{display:grid;grid-template-columns:44px 1fr 44px 56px;align-items:center;text-align:center;font:400 23px/1 GizB,cursive}#pn .qt button{height:44px;border-image:var(--placa) 34 fill/12px stretch;font:400 24px/1 GizB,cursive;padding:0}#pn .qt button:last-child{font-size:16px}
 #pn .mnf .ac{min-height:50px;width:100%;border-image:var(--placav) 34 fill/15px stretch;color:#fffaf0;font:400 21px/1 GizB,cursive;padding:0 8px}#pn .mnf .a2{border-image-source:var(--placa);color:#23305e;min-height:44px;font-size:17px}#pn .mnf .ac:disabled{filter:grayscale(1);opacity:.6}
+/* sem cavalo não há apito, e os outros botões se espalham em volta da mão (31/12/2026) */
+body.semcav #cav{display:none!important}#alf,#arma,#pulo{transition:right .3s,bottom .3s}
+body.semcav:not(.armado):not(.bordo):not(.dentro) #alf{right:84px;bottom:88px}body.semcav:not(.armado):not(.bordo):not(.dentro) #arma{right:132px;bottom:49px}body.semcav:not(.armado):not(.bordo):not(.dentro) #pulo{right:calc(133px + var(--sr,0px));bottom:12px}
 
 /* som: botão no menu e aba no caderno */
 #cadr #sob{display:none}#cadr.kmen #sob{display:grid;place-items:center;position:absolute;right:calc(max(20px,env(safe-area-inset-right)) + 58px);top:14px;width:44px;height:44px;border:3px solid #23305e;border-radius:47% 51% 49% 53%;background:#fbf5e6}#sob svg{width:26px;height:26px}#sob:active{transform:scale(.93)}
