@@ -113,7 +113,7 @@ function povoI(dt){const h=S.h,P=S.eu,C0=hypot(P.x-IGR.x,P.z-IGR.z),dentro=naIg(
   else{if(o.saia)o.saia.visible=true;if(o.foge){o.p+=0}const y=posa(o,o.v,dt,0,0,0);o.g.position.set(o.x,y0+y+(o.padre&&j==='pulpito'&&parado?.28:0),o.z);const t=performance.now()/1000;if(o.padre&&j==='pulpito'&&parado&&emCulto(h)){const a=.5+.5*sin(t*.8);P1(o.bE,-.9-a*.5,0,.35+a*.35,-.75+a*.3);P1(o.bD,-.9-a*.5,0,-.35-a*.35,-.75+a*.3);o.c.rotation.y=sin(t*.6)*.45;o.c.rotation.x=.05}else if(o.freira&&j==='sopa'&&parado){P1(o.bD,-.95+sin(t*2.2)*.12,0,.15+cos(t*2.2)*.16,-.8);P1(o.bE,-.7,0,-.1,-.9);o.c.rotation.x=.18}else if(o.foge){P1(o.bE,-2.7+sin(t*17)*.3,0,.3,-.3);P1(o.bD,-2.7-sin(t*17)*.3,0,-.3,-.3)}}
   o.g.rotation.y=parado&&!o.sent&&!o.pobre&&D<3&&!emCulto(h)?(o.r=wr(o.r+wr(atan2(P.x-o.x,P.z-o.z)-o.r)*min(1,dt*6))):o.r}
  // canto baixinho durante o culto
- if(emCulto(h)&&rodando&&!painel&&C0<34&&(hinoT-=dt)<0){const N=[[262,330],[294,349],[330,392],[294,349],[262,330],[247,294],[262,330],[196,262]],q=N[(rezaT=(rezaT+1)%N.length)],v=.035*cl(1.2-C0/34);for(const f of q)som(f,1.5,'triangle',v);hinoT=1.25}
+ if(emCulto(h)&&rodando&&!painel&&C0<34&&(hinoT-=dt)<0){const N=[[262,330],[294,349],[330,392],[294,349],[262,330],[247,294],[262,330],[196,262]],q=N[(rezaT=(rezaT+1)%N.length)],v=.035*cl(1.2-C0/34);emMus(()=>{for(const f of q)som(f,1.5,'triangle',v)});hinoT=1.25}
  roubaT(dt,dentro)}
 // dois conhecidos do porto também vão ao culto
 const AJUD=['Amaro','Dona Iara'].map((n,i)=>{const o=GP2.find(o=>o.n===n);return Object.assign(o,{fi:1,nome:n,casa:[o.x,o.z],lar:[o.x,o.z,o.r0],r:o.r0,v:0,R:[],obj:'',ajud:1,via:i?[[6,203.4],[10.9,204.4]]:[],as:assento(2,i?2.1:2.9)})});
