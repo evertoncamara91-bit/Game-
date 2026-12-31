@@ -15,8 +15,10 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/igreja.py`: 52 da igreja, do roubo e das pessoas. `testes/tranca.py`: 45 da fechadura e dos baús, com dois dedos de verdade. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
 - `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Encher o alforje" (antigo "Material de teste", `kitT` em nasce.js, primeiro item do alforje: completa tudo, dá $30.000, conserta e abastece o navio e libera a igreja de novo).
 - `testes/lojas.py` 45, `casas.py` 35, `obra.py` 54, `fazenda.py` 22, `bordo.py` 33, `duelo.py` 23, `ilha.py` 33. `testes/revisa.py` 23: todo balcão e porta se alcança andando, ninguém dentro de parede, peso do quadro na cidade.
+- `testes/arromba.py`: 28, quem está perto vê a pessoa abrindo porta, baú e cofre.
 - `testes/atos.py`: 51 da gente nova, dos movimentos, pulo, escada, corda, soco e náufrago.
 - `testes/relacao.py`: 75 da relação de 29/12.
+- `testes/amigos.py`: 40 do caderno de amigos, com dois jogadores (aceita a pasta das fotos).
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
 - `testes/menus.py`: 12, nenhum menu abre espremido. Em 30/12/2026 uma classe `.cp` criada no criador espremeu todos (`.cp` é o miolo do `#pn`): antes de criar classe nova no `papel.css`, conferir se o nome já existe.

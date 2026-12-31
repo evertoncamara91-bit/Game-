@@ -39,7 +39,7 @@ Antes de fazer:
 Ideia do dono: algumas roupas bonitas da galeria ficariam à venda por dinheiro real. Hoje a regra ainda é "pessoal, não será vendido", então nada foi feito. Antes de começar: decidir se o jogo vira produto, ter conta de jogador (a compra não pode sumir com o navegador), e vender só aparência, nunca vantagem.
 
 ## Caderno de amigos (31/12/2026)
-Ideia do dono. NÃO está no jogo: só existe o teste isolado em `fonte/prototipos/amigos/` (artifact "Caderno de amigos"). Esperar o sim dele antes de colocar no jogo.
+NO JOGO desde 31/12/2026 (`fonte/amigos.js`, ver `notas/online.md`). O teste isolado continua em `fonte/prototipos/amigos/`. Abaixo, o combinado.
 
 O que ele pediu:
 - Botão pequeno na tela do jogo com a sombra de uma cabeça. Abre um caderno igual ao de criar o personagem, menor.
@@ -61,9 +61,9 @@ Como organizar os três lugares (proposta minha, falta ele aprovar): é um cader
 - Pedido de amizade e de voz são UMA coisa só (dono, 31/12): deu check, vira amigo, a voz libera e a pessoa entra em Recentes se ainda não estava. No X, nada muda.
 - Mandar mensagem só para amigo. Pedido recusado não avisa quem pediu.
 
-O que precisa existir antes: servidor nosso e uma identidade por jogador que não suma com o navegador (conta com login). Sem isso não há mensagem para quem está offline, nem saber quem está online, nem lista que siga a pessoa em outro aparelho. Os correios públicos de hoje (`JJB`) não guardam nada com segurança.
+O que ainda falta para ser firme: servidor nosso e uma identidade por jogador que não suma com o navegador (conta com login). Sem isso não há mensagem para quem está offline, nem saber quem está online, nem lista que siga a pessoa em outro aparelho. Os correios públicos de hoje (`JJB`) não guardam nada com segurança.
 
-Ainda sem definir: quantos cabem no grupo; se o grupo viaja junto quando um muda de sala; quantos cabem na sala; o que acontece com quem está no navio de outro ou lutando na hora de trocar de sala; bloquear e denunciar.
+Feito assim até ele decidir: quando alguém do grupo muda de sala, os outros recebem o convite e cada um escolhe; sala cheia com 8; lutando, no navio, dentro de casa ou correndo não se troca de sala. Ainda sem definir: quantos cabem no grupo; bloquear e denunciar.
 
 ## Mochila com tamanho e desgaste (ideia do dono, 31/12/2026, para mais à frente)
 - Loja de roupas e acessórios vende mochilas de tamanhos e capacidades diferentes. Hoje o alforje cabe tudo, e isso acaba.
