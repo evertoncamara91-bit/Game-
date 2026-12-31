@@ -3,8 +3,8 @@
 `nucleo.mjs` tem todas as regras e não conhece empresa nenhuma. Só o encaixe muda: `cloudflare.mjs` ou `node.mjs`. Empresa nova = encaixe novo, o núcleo e o jogo ficam iguais.
 
 ## Cloudflare (jogo e servidor no mesmo endereço)
-1. Painel > Workers & Pages > Create > ligar o repositório `Game-`, ramo `main`.
-2. Nome do projeto: `degola` (tem que ser igual ao do `wrangler.jsonc`). Pasta raiz: `servidor`. Comando de envio: `npx wrangler deploy`.
+1. Painel > Workers & Pages > Create application > GitHub > repositório `Game-` > Deploy. A configuração está em `wrangler.jsonc`, na raiz do repositório: não precisa preencher nada.
+2. Cada envio ao ramo `main` atualiza o jogo sozinho: só enviar o que passou nos testes.
 3. Depois do primeiro envio: Settings > Variables and Secrets > segredo `CODIGO_DONO` (uma frase longa, só do dono). Sem ele ninguém vira dono.
 4. O jogo aberto em `*.workers.dev` já acha o servidor sozinho. Em outro endereço, pôr a url em `fonte/servidor.json`, rodar `gera.py`, e pôr o endereço do jogo em `ORIGENS`.
 5. O dono entra na conta e abre o jogo com `#dono` no fim do endereço: aparece o campo do código em Ajustes > Conta.
