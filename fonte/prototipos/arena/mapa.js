@@ -80,7 +80,6 @@ export function monta(cena,GIZ,GEO,poe){let pai=cena;
  for(const[x,z,r]of[[-3.2,53.35,0],[0,53.35,0],[3.2,53.35,0]]){const m=poe('alvomad',x,0,z,0);m.userData.alvo=1;blocoF(x-.55,x+.55,0,1.7,z-.12,z+.1)}
  for(const[x,z]of[[-6.2,54],[6.2,54],[-6.3,66.2]]){poe('barril',x,0,z,x);blocoF(x-.4,x+.4,0,1,z-.4,z+.4)}poe('bancoj',-6.4,0,60,Math.PI/2);blocoF(-6.8,-6,0,.6,59,61);poe('bandeiras',0,3.6,53.2,0,1.5);poe('lampiao',6.4,0,66.3);
  {const porta=['#7a4c28','#8a5a32'];for(let i=0;i<6;i++)cubo(-1.2+i*.4,-.82+i*.4,0,2.7,66.85,66.95,porta[i%2]);cubo(-1.45,1.45,2.7,3,66.8,67,'#5d3719');cubo(-1.45,-1.2,0,2.7,66.8,67,'#5d3719');cubo(1.2,1.45,0,2.7,66.8,67,'#5d3719');cubo(.7,.85,1.2,1.35,66.78,66.85,'#e2b84f');fecha()}
- for(let i=0;i<8;i++){const a=i/8*6.28;poe('pedrao',Math.sin(a)*30,-1,60+Math.cos(a)*30,a*2,2+h(i,1))}
 
  const SALA=cena.children.slice(n0);let LADO={};
  // ---- casca: piso com o buraco da piscina, paredes de fora, telhado
