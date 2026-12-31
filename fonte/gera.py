@@ -1176,5 +1176,9 @@ rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return M
 # ===== tripulação, furos e âncora (31/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'tripula.js').read()+"carregaMov();\nconst TAPA=")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,furosA,vazaA,furoP,comecaF,fimF,ancora,tarefas,C0MJ,erroC,fvmN,zeraBld:()=>{bldT=0},poeAv_:v=>{avT_=v;sgT=0},sgT_:()=>sgT,")
+# ===== pirata (31/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'pirata.js').read()+"carregaMov();\nconst TAPA=")
+rep("acoesJ(A,ad);if(P.z>205","acoesJ(A,ad);acoesPr(A,ad);piraC(A);if(P.z>205")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,piraC_:piraC,limR_:limR,ILM_:v=>{ILM=v},assinaP,deixaP,trocaRp,visPir,prancha,custoPd,telaBd,minBn,clicaPr,TRNP,HAST,get ILP(){return ILP},set ILP(v){ILP=v},get VOTO(){return VOTO},get VOTA(){return VOTA},")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

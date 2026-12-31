@@ -37,3 +37,4 @@ O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 - `testes/sfx.py`: 12 das gravações (abrem, altura, passos, dois jogadores).
 - `testes/mergulho.py`: 15 do mergulho de cabeça e da queda da beira. Rodar ao mexer em pulo, queda, nado ou mastro.
 - `testes/servidor.py [foto.jpg]`: 25 do servidor próprio (conta, mar aberto, rascunho, publicar, física da peça para os dois, queda e volta). Sobe o servidor sozinho; antes, `npm install` em `servidor/`. As linhas de WebSocket recusado são da queda de propósito.
+- `tripula.py` (26): furos, água, mastro no mar, âncora, marujos; dois jogadores. `pirata.py` (17): vida de pirata; dois jogadores.
