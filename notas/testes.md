@@ -1,0 +1,26 @@
+# Testes: o que cada um confere
+
+Os números dos itens são os antigos do `CLAUDE.md`. Regra do dono escrita aqui vale igual.
+
+## Testes
+Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor na raiz: `python3 -m http.server 8771`.
+- `testes/tudo.py`: 112 conferências, tem que dar todas.
+- `testes/macaco.py 3`: toques ao acaso (o número muda a sequência); a lista "ruim" tem que sair vazia.
+- `testes/frota.py`: 41 conferências da frota, do estaleiro e do navio inimigo ("dano recebido" é sorte: erra às vezes, repetir). `testes/macaco.py 1 mar`: toques ao acaso no mar.
+- `testes/roleta.py`, `arsenal.py`, `pontaria.py`, `arm.py`: armas. `nav.py`, `mar.py`: navio. `vento.py`: velas, vento, maré.
+- `testes/fisica.py`: 108 conferências de sólidos, flutuação, danos e das sete embarcações.
+- `testes/nado.py`: 29 conferências do nado, do chapéu e dos bichos na água. `testes/pesca.py`: 27 da vara e da aba Criar de pesca.
+- `testes/oficio.py`: 25 conferências de árvore, pedra, mina e ferramentas.
+- `testes/fogo.py`: 42 conferências de fogueira, fogão, panela e pratos.
+- `testes/igreja.py`: 52 da igreja, do roubo e das pessoas. `testes/tranca.py`: 45 da fechadura e dos baús, com dois dedos de verdade. `testes/clima.py`: 16. `testes/joquei.py`: 22 (o robô corre de verdade, demora uns 5 minutos).
+- `testes/praia.py`: 21 de nascer na praia, mapa como item, foz dos riachos e "Encher o alforje" (antigo "Material de teste", `kitT` em nasce.js, primeiro item do alforje: completa tudo, dá $30.000, conserta e abastece o navio e libera a igreja de novo).
+- `testes/lojas.py` 45, `casas.py` 35, `obra.py` 54, `fazenda.py` 22, `bordo.py` 33, `duelo.py` 23, `ilha.py` 33. `testes/revisa.py` 23: todo balcão e porta se alcança andando, ninguém dentro de parede, peso do quadro na cidade.
+- `testes/atos.py`: 51 da gente nova, dos movimentos, pulo, escada, corda, soco e náufrago.
+- `testes/relacao.py`: 75 da relação de 29/12. `testes/roteiro.py [folha.jpg]`: 100, todo "Ir" do roteiro.
+- `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
+- `testes/mapa.py`: 9 conferências do mapa.
+- `testes/menus.py`: 12, nenhum menu abre espremido. Em 30/12/2026 uma classe `.cp` criada no criador espremeu todos (`.cp` é o miolo do `#pn`): antes de criar classe nova no `papel.css`, conferir se o nome já existe.
+- `testes/imagem.py`: 21 conferências dos níveis da imagem.
+- `testes/some.py 80 3 /tmp`: compara fotos com e sem o corte do que não se vê, em lugares ao acaso; tem que dar "com diferença 0".
+- `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
+O robô acha alvo com mira perfeita, então não prova sensação de jogo.
