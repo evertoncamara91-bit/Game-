@@ -36,3 +36,4 @@ O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 - `testes/caminho.py`: 17 do cavalo ao apito, moradores desviando e iguais para dois jogadores. Rodar ao mexer em barreira, casa, ponte ou gente que anda.
 - `testes/sfx.py`: 12 das gravações (abrem, altura, passos, dois jogadores).
 - `testes/mergulho.py`: 15 do mergulho de cabeça e da queda da beira. Rodar ao mexer em pulo, queda, nado ou mastro.
+- `testes/servidor.py [foto.jpg]`: 25 do servidor próprio (conta, mar aberto, rascunho, publicar, física da peça para os dois, queda e volta). Sobe o servidor sozinho; antes, `npm install` em `servidor/`. As linhas de WebSocket recusado são da queda de propósito.
