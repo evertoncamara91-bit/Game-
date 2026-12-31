@@ -1,6 +1,6 @@
 // ===================== ROTEIRO DE TESTE: uma coisa de cada vez, "Ir" leva até o lugar, e depois Sim ou Não. Só na versão do dono; a dos amigos sai sem ele (ROTON) =====================
 // guardado fora do jogo salvo ('mare_rot'), para não sumir em jogo novo. Passo novo: entra em ROTP com nome curto e único. ok(b) diz que foi feito (b = como estava antes); sem ok, a pessoa toca em Já fiz
-const ROTON=true,RTK='mare_rot';let ROT={r:{},n:{},on:1,fim:[]};try{ROT=Object.assign(ROT,JSON.parse(localStorage.getItem(RTK)||'{}'))}catch(e){}
+const ROTON=false,RTK='mare_rot';let ROT={r:{},n:{},on:1,fim:[]};try{ROT=Object.assign(ROT,JSON.parse(localStorage.getItem(RTK)||'{}'))}catch(e){}
 const gRT=()=>{try{localStorage.setItem(RTK,JSON.stringify(ROT))}catch(e){}},temRT=o=>{for(const k in o)S.inv[k]=max(S.inv[k]||0,o[k])},horaRT=h=>{if(S.h>h+.2)S.dia++;S.h=h},solRT=()=>{S.cli={k:'sol',h:14};S.chuva=0};
 // leva a pessoa: em terra, ou para o mar em cima do navio
 const irRT=(x,z,r=0,f)=>()=>breu(()=>{RTlimpa();S.eu.x=x;S.eu.z=z;S.eu.r=r;CAM.yaw=r;CAM.d=min(CAM.d,13);camOk=false;TP.k=null;f&&f();salvar()});

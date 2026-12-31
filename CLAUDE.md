@@ -41,7 +41,6 @@ Jogo pirata 3D de mundo aberto no navegador, SEMPRE multiplayer. O dono joga pel
 - Botão novo: dar tecla e escrever em `AJP` (`pc.js`). Lista comprida: `barraR`. Peça de tela: usar as variáveis de papel (`visual.md`).
 - Coisa que se mexe sem toque: entra em `vivoB` (`bateria.js`). Modelo que barra o personagem: `SOLK`. Coisa repetida: mudar por `poeI`.
 - Lugar fixo novo: `FIX`; lote novo: `RET` (senão o relevo passa por cima). Casa nova que abrir: `achaMp`.
-- Toda novidade entra no roteiro de teste (`ROTP`).
 - Sem brilho na tela. Sem cachorro. Roupa de pirata só com a profissão. Nenhum texto do jogo fala de trancar a embarcação.
 
 ## Notas por assunto (abrir só a que precisar)
@@ -72,7 +71,7 @@ Jogo pirata 3D de mundo aberto no navegador, SEMPRE multiplayer. O dono joga pel
 6. `fonte/frota.js`: embarcações do jogador (`S.fr`), porão, avaria, água, reparo, balas, estaleiro, licenças.
 7. `fonte/inimigo.js`: navio inimigo, dano por bala, rendição dos dois lados.
 18. Projeto só no papel, ler antes de fazer cada parte (o dono edita): Black Flag e equipamentos https://claude.ai/artifact/1L3qzphoKHzMgZv5kJRJ1X ; lojas, casas e fazenda https://claude.ai/artifact/1omtaNuKwd7UW4XWMWLyUg ; economia com preços testados https://claude.ai/artifact/CxEdnVguJkeFKpgwFzuhQq .
-45. Roteiro de teste (`fonte/roteiro.js`, pedido do dono em 29/12/2026): cartão em cima com UMA coisa por vez, "Ir" leva até o lugar, depois Sim ou Não; resultado se copia no alforje. É ferramenta de teste, não quadro de tarefa. Toda novidade entra em `ROTP`. Guardado em `mare_rot`.
+45. Roteiro de teste: SAIU do jogo em 31/12/2026 a pedido do dono (`ROTON=false` em `fonte/roteiro.js`). Não trazer de volta.
 Antes de criar nome novo em um arquivo destes, conferir se já existe no `index.html`: tudo é um módulo só.
 
 Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo` (só se mudou modelo; precisa de `pip install bpy`), depois `node fonte/arte/dieta.mjs`, depois `python3 -W ignore fonte/gera.py`, depois `node --check /tmp/chkp.mjs`.
