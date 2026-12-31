@@ -7,7 +7,7 @@ const rendP=p=>p.k==='pedra'?p.q?{n:'Quebrar pedrão',k:{pedra:8},h:14,d:4}:{n:'
 const NFE={machado:'machado',picareta:'picareta',enxada:'enxada'};
 const fdF=()=>{S.fd||={};S.fm||={};S.tos||={};for(const k in NFE)if(S.fer[k]&&S.fd[k]==null)S.fd[k]=S.fm[k]=FERRO;return S.fd};
 const qualF=k=>S.fer[k]&&fdF()[k]>0?'ferro':(S.tos||={})[k]>0?'tosco':null,golpes=(k,h)=>qualF(k)==='ferro'?h/2:h;
-function usaF(k,h){const q=qualF(k);if(!q)return;const o=q==='ferro'?S.fd:S.tos,a=o[k],g=golpes(k,h);o[k]=max(0,a-g);if(o[k]<=0){for(const [f,l] of [[300,.16],[170,.2]])som(f,l,'square',.1,f*.4);aviso(q==='ferro'?`Sem fio: ${NFE[k]} de ferro. Conserte na forja.`:`Quebrou: ${NFE[k]} ${k==='machado'?'tosco':'tosca'}.`,3.5)}else{const m=q==='ferro'?S.fm[k]:TOSCO;if(o[k]<m*.15&&a>=m*.15)aviso(`Quase no fim: ${NFE[k]}.`,3)}}
+function usaF(k,h){const q=qualF(k);if(!q)return;const o=q==='ferro'?S.fd:S.tos,a=o[k],g=golpes(k,h);o[k]=max(0,a-g);if(o[k]<=0){sfx('quebra');aviso(q==='ferro'?`Sem fio: ${NFE[k]} de ferro. Conserte na forja.`:`Quebrou: ${NFE[k]} ${k==='machado'?'tosco':'tosca'}.`,3.5)}else{const m=q==='ferro'?S.fm[k]:TOSCO;if(o[k]<m*.15&&a>=m*.15)aviso(`Quase no fim: ${NFE[k]}.`,3)}}
 const semF=k=>()=>{SOM.toque();aviso(k==='machado'?'Falta um machado. Dá para fazer um tosco no alforje, em Criar.':'Falta uma picareta. Dá para fazer uma tosca no alforje, em Criar.',4.5)};
 // o que está solto no campo: arbusto dá graveto, pedra do campo quebra conforme o tamanho
 const colB={a:[],p:[]};let colP=false;
@@ -23,7 +23,7 @@ function acoesO(A,ad){const P=S.eu;if(!colP)prepC();
  let m1=null,d1=2.7;for(const a of ARV)if(!S.cort[a.i]){const d=hypot(a.x-P.x,a.z-P.z)-(a.R||.45)+.45;if(d<d1){d1=d;m1=a}}
  if(m1){const r=rendA(m1),q=qualF('machado'),mao=r.h<4,x=m1.c==='x'&&q!=='ferro';if(x&&q)A.push({d:d1-.8,t:'Só com machado de ferro',s:.2,pode:true,f:()=>{SOM.toque();aviso('Essa é grossa demais. Precisa de um machado de ferro.',3.5)}});
   else if(!q&&!mao)A.push({d:d1-.3,t:'Sem machado',s:.2,pode:true,f:semF('machado')});
-  else A.push({d:d1-.8,t:'Cortar '+r.n,s:(q?golpes('machado',r.h):r.h*1.6)*GOLPE,fer:q?'machado':null,pode:true,f:()=>{S.cort[m1.i]=r.d;S.ene=max(5,S.ene-2);if(q)usaF('machado',r.h);let q1=1;const t=setInterval(()=>{q1-=m1.c==='x'?.03:.07;if(q1<=0){clearInterval(t);porArv(m1,0)}else porArv(m1,q1)},30);daQ({madeira:r.m,galho:r.g,fibra:r.f})}})}
+  else A.push({d:d1-.8,t:'Cortar '+r.n,s:(q?golpes('machado',r.h):r.h*1.6)*GOLPE,fer:q?'machado':null,pode:true,f:()=>{sfxJ('arvore',1,m1.x,m1.z);S.cort[m1.i]=r.d;S.ene=max(5,S.ene-2);if(q)usaF('machado',r.h);let q1=1;const t=setInterval(()=>{q1-=m1.c==='x'?.03:.07;if(q1<=0){clearInterval(t);porArv(m1,0)}else porArv(m1,q1)},30);daQ({madeira:r.m,galho:r.g,fibra:r.f})}})}
  for(const o of colB.a)if(abs(o.x-P.x)<2&&abs(o.z-P.z)<2&&!S.col[o.t+o.i])ad(o.x,o.z,1.9,'Juntar gravetos',.9,()=>{leva(o,1);daQ({galho:3,fibra:1})},true,null,.7);
  for(const o of colB.p)if(abs(o.x-P.x)<3&&abs(o.z-P.z)<3&&!S.col[o.t+o.i]){if(o.s<.6)ad(o.x,o.z,1.8,'Pegar pedra',.5,()=>{leva(o,1);ganha('pedra',1)},true,null,.3);else{const r=rendP({k:'pedra',q:o.s>.95}),q=qualF('picareta');ad(o.x,o.z,1.5+o.s,q?r.n:'Sem picareta',q?golpes('picareta',r.h)*GOLPE:.2,q?()=>{leva(o,r.d*2);S.ene=max(5,S.ene-2);usaF('picareta',r.h);daQ(r.k)}:semF('picareta'),true,q?'picareta':null,.3)}}}
 // alforje, criar e forja

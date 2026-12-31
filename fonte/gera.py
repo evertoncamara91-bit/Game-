@@ -1098,6 +1098,50 @@ rep("if(!m){const c=S.cav,D=","if(!m&&S.cvo){const c=S.cav,D=")
 rep("...(S.mont?[]:[{x:S.cav.x","...(S.mont||!S.cvo?[]:[{x:S.cav.x")
 rep("juntoT(dt);pegadaT(dt);","juntoT(dt);semCvT();pegadaT(dt);")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,temCv,ganhaCv,tiraCv,cv,")
+# ===== gravações escolhidas pelo dono (sfx.js e sons.json) no lugar dos apitos, 31/12/2026 =====
+rep("carregaMov();\nconst TAPA=",open(P+'sfx.js').read()+"carregaMov();\nconst TAPA=")
+rep("juntoT(dt);semCvT();","juntoT(dt);sfxT(dt);semCvT();")
+for a_,b_,n_ in [
+ ("som(1250,.09,'sine',.07,1900)","sfx('moeda')",1),
+ ("som(90,.14,'square',.16,45)","sfxJ('dor')",1),
+ ('COM_=1;SOM.ok()',"COM_=1;sfx('come')",1),
+ ("clique(1700);som(1900,.16,'triangle',.09,800)","sfxJ('bloqueio')",1),
+ ("som(900,.08,'sine',.05,1500)","sfx('passou')",1),
+ ("som(130,.22,'sawtooth',.06,70)","sfx('caiu',1,n.x,n.z)",1),
+ ("estouro(k==='revolver'?.3:.42,k==='espingarda'?.65:k==='carabina'?1.15:1,k==='revolver'?.28:.42);","if(k==='espingarda')estouro(.42,.65,.42);else sfx(k==='revolver'?'revolver':'carabina');",1),
+ ('estouro(.5,.8,.6);setTimeout(()=>estouro(.09,.35,.9),330);setTimeout(()=>clique(520,.06),620);setTimeout(()=>clique(840,.06),900)',"sfx('sniper')",1),
+ ("estouro(cl(.26-D*.004,.05,.26),n.arma==='revolver'?.9:.6)",'tiroL(n.arma,b.x,b.z)',1),
+ ('estouro(.24,.7,.5)',"tiroL('precisao',b.x,b.z)",1),
+ ("som(2400+random()*900,.14,'sine',.035,900)","sfx('passou')",1),
+ ("som(2500,.16,'sine',.04,900)","sfx('passou')",1),
+ ('for(let i=0;i<4;i++)setTimeout(()=>clique(600+i*120,.04),180+i*A.rec*190)',"setTimeout(()=>sfxJ('recarga'),A.rec*300)",1),
+ ('clique(1200);MI.rec=0','MI.rec=0',1),
+ ('clique(300);MI.cd=.4',"sfx('vazia');MI.cd=.4",1),
+ ('clique(700);setTimeout(()=>clique(1100),70)',"sfx('saca')",1),
+ ('clique(800)',"sfx('saca')",1),
+ ('clique(500)',"sfx('guarda')",1),
+ ('clique(1300,.03)',"sfx('luneta')",1),
+ ("som(260,.1,'triangle',.14,120)","sfx('alvo')",1),
+ ("for(const f of [2600,3400,4300])setTimeout(()=>som(f,.09,'triangle',.06),random()*60)","sfx('garrafa')",1),
+ ("for(const [f,l,v] of [[523,1.5,.09],[1318,.9,.05],[2093,.6,.03]])som(f,l,'sine',v*(.5+D*.5),f*.985)","sfx('sineta',.5+D*.5)",1),
+ ("som(420,.16,'sawtooth',.05,300)",'0',1),
+ ("som(420,.16,'sawtooth',.04,300)",'0',1),
+ ("som(520,.3,'sawtooth',.06,320)",'0',1),
+ ("som(260,.12,'triangle',.1,150)","sfxJ('porta')",1),
+ ("som(200,.12,'triangle',.1,130)","sfxJ('portaf')",1),
+ ('refazSeg();SOM.bate()',"refazSeg();sfxJ('porteira')",2),
+ ("pasT=1.6+random()*4.5;if(S.chuva>0)return;const b=2100+random()*1700,k=1+floor(random()*4),v=.012+random()*.018;for(let i=0;i<k;i++)setTimeout(()=>som(b*(1+random()*.12),.09+random()*.08,'sine',v,b*(random()<.5?1.35:.8)),i*(110+random()*50))",'pasT=1.6',1),
+ ('AMB.v.gain.setTargetAtTime(pa*(.03+.085*raj+vel*.004),n,.5);',"const sxv=sxC('vento',pa*(.07+.2*raj+vel*.006)),sxu=sxC('uivo',pa*.2*raj*raj*(S.bordo?1.6:1)),sxh=sxC('chuva',pa*(S.chuva>0?.12+.3*CLV.r:0),.8);AMB.v.gain.setTargetAtTime(sxv?0:pa*(.03+.085*raj+vel*.004),n,.5);",1),
+ ('AMB.z.gain.setTargetAtTime(pa*.032*raj','AMB.z.gain.setTargetAtTime((sxTx?0:pa)*.032*raj',1),
+ ('AMB.c.gain.setTargetAtTime(pa*(','AMB.c.gain.setTargetAtTime((sxh?0:pa)*(',1),
+ ('pa*mar*(.02+.16*on_*on_)','pa*mar*(sxTx&&!S.bordo?.02:.02+.16*on_*on_)',1),
+ ('ok:()=>{som(520,.1);setTimeout(()=>som(780,.16),90)}','ok:()=>{}',1),
+ ('meta:()=>[523,659,784].forEach((f,i)=>setTimeout(()=>som(f,.22),i*120))','meta:()=>{}',1),
+ ("muu:()=>som(150,.7,'sawtooth',.045,95)","muu:()=>sfx('boi')",1),
+ ('function aviso(t,s=3.2){',"function aviso(t,s=3.2){if(/^Faltam? /.test(t))sfx('naopode');",1),
+ ("flut('vara','escapou');SOM.toque()","flut('vara','escapou');sfx('escapou')",2),
+]:rep(a_,b_,n_)
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,sfx,sfxJ,SXV,SXD,SXC,pisoS,silvo,tiroL,get sxTx(){return sxTx},sxPega,")
 # som: tudo sai por três volumes (som.js)
 rep("let AC=null;function som(",open(P+'som.js').read()+"let AC=null;function som(")
 s=s.replace('g.connect(AC.destination)}}return','g.connect(@SAI@)}}return').replace('.connect(AC.destination)','.connect(sdS())').replace('@SAI@','AC.destination')

@@ -56,7 +56,7 @@ Jogo pirata 3D de mundo aberto no navegador, SEMPRE multiplayer. O dono joga pel
 
 ## Onde está o quê
 - Este repositório: `evertoncamara91-bit/Game-`, ramo `main`. É a fonte oficial: ao terminar um lote testado, enviar para cá e atualizar o artifact.
-- Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html`, `modelos.json`, `movimentos.json`, `arte.json`, `mapa.webp` e a pasta `abre/`).
+- Artifact do jogo: slug `eab356e4-ef73-4933-bbfb-947c500e0d6b` (arquivos `index.html`, `modelos.json`, `movimentos.json`, `arte.json`, `sons.json`, `mapa.webp` e a pasta `abre/`).
 - Lista do que fazer: https://claude.ai/artifact/PzYVc9Xpy8hMCPLXFjJPDg (única lista; marcar lá o que terminar e passar para "Já pronto").
 
 - Ideias só guardadas, fora do jogo: `IDEIAS.md`.

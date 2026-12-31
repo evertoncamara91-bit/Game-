@@ -75,7 +75,7 @@ function mastros(c,M,F,dt,lado){if(!c.MT)return;c.MT.forEach((G,i)=>{const v=M[i
   const n=v>=95?0:v>66?1:v>33?2:3;G.LA.forEach((m,j)=>m.visible=j<n);
   if(v>0){if(G.q){G.q=0;G.visible=true;G.position.y=G.yb}G.visible=true;const k=v<30?.075*(1-v/30)+.03:0;G.rotation.set(k*.4*sin(T*1.1+i),0,k*(i%2?-1:1)+k*.35*sin(T*1.7+i))}
   else if(!G.q){if(G.v0===undefined||G.v0<=0){G.q=9;G.visible=false}else{G.q=.001;G.ld=lado||(random()<.5?-1:1)}}
-  else if(G.q<4){G.q+=dt;const a=min(1.95,.12+G.q*G.q*.95);G.rotation.set(.1*G.q,0,-G.ld*a);const y=max(0,G.q-1.4);G.position.y=G.yb-y*y*3.2;if(!G.sp&&a>1.5){G.sp=1;som(260,.5,'triangle',.07,70);const p=gV_;for(let k=0;k<14;k++){p.set(0,(G.h-G.yb)*(.15+.85*k/14),0);G.localToWorld(p);pof(p.x,AG+.2,p.z,(random()-.5)*2,2+random()*3,(random()-.5)*2,1.1,.2+random()*.2,0xf4fffb)}}if(G.q>3.2){G.q=9;G.visible=false;G.sp=0}}
+  else if(G.q<4){G.q+=dt;const a=min(1.95,.12+G.q*G.q*.95);G.rotation.set(.1*G.q,0,-G.ld*a);const y=max(0,G.q-1.4);G.position.y=G.yb-y*y*3.2;if(!G.sp&&a>1.5){G.sp=1;sfx('mergulho',1,G.getWorldPosition(gV_).x,gV_.z,90);const p=gV_;for(let k=0;k<14;k++){p.set(0,(G.h-G.yb)*(.15+.85*k/14),0);G.localToWorld(p);pof(p.x,AG+.2,p.z,(random()-.5)*2,2+random()*3,(random()-.5)*2,1.1,.2+random()*.2,0xf4fffb)}}if(G.q>3.2){G.q=9;G.visible=false;G.sp=0}}
   G.v0=v})}
 // ---------- junta tudo, para o seu barco e para o inimigo
 function aparencia(c,o,G,F,dt,casco,vela,ms,agua,perto,lado){o.fu||=[];o.fv||=[];c.fb??=bdN(c,0)[2];if(casco>=100&&o.fu.some(f=>!f[4]))o.fu.forEach(f=>f[4]=1);acertaFuros(o.fu,c,casco);mostraFuros(c,o.fu);if(!c.remos)mostraVelas(c,o.fv,vela);mastros(c,ms,F,dt,lado);nivelP(c,F,agua,dt);if(perto&&agua<96)jatos(dt,c,o.fu,G)}

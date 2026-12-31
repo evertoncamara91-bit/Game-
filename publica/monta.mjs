@@ -18,6 +18,6 @@ let o='',i=0;for(const m of h.matchAll(/<style>([\s\S]*?)<\/style>/g)){o+=h.slic
 {const i=h.indexOf('<script>\n// ABERTURA')+8,j=h.indexOf('</script>',i);if(i<8)throw Error('abertura');h=h.slice(0,i)+(await transform(h.slice(i,j),{...O,loader:'js'})).code+h.slice(j)}
 await mkdir('public',{recursive:true});await writeFile('public/index.html',h);
 await mkdir('public/abre',{recursive:true});
-for(const f of ['modelos.json','movimentos.json','mapa.webp','arte.json','creditos.txt',...['pintor.webp','logo.webp','pintor.mp4','entra.mp4',...[1,2,3,4,5,6,7,8].map(n=>`f${n}.mp4`)].map(n=>'abre/'+n)])await writeFile('public/'+f,await pega(f));
+for(const f of ['modelos.json','movimentos.json','mapa.webp','arte.json','sons.json','creditos.txt',...['pintor.webp','logo.webp','pintor.mp4','entra.mp4',...[1,2,3,4,5,6,7,8].map(n=>`f${n}.mp4`)].map(n=>'abre/'+n)])await writeFile('public/'+f,await pega(f));
 await writeFile('public/versao.json',JSON.stringify({v:VJ}));await writeFile('public/conexao.html',await readFile(new URL('conexao.html',import.meta.url)));
 console.log('pronto',h.length);

@@ -43,12 +43,12 @@ textarea{width:100%;margin-top:10px;font:inherit;font-size:16px;color:inherit;ba
 @media(max-height:480px){.topo{position:static}}
 @media(min-width:620px){.op{grid-template-columns:repeat(4,130px)}}
 </style></head><body>
-<div class="m"><h1>Central de sons</h1><p class="intro">Toque para ouvir o som de hoje e os novos. Quando gostar de um, toque em “Usar este”. Sem ouvir nada? Aumente o volume do iPhone com um som tocando.</p></div>
+<div class="m"><h1>Central de sons</h1><p class="intro">Segunda volta: opções novas só para os sons em que nenhum serviu. Toque para ouvir e, quando gostar, toque em “Usar este”. Sem ouvir nada? Aumente o volume do iPhone com um som tocando.</p></div>
 <div class="topo"><div class="m"><div class="abas" id="abas" role="tablist"></div><div class="conta"><span id="ct"></span><button id="falta"></button></div></div></div>
 <main class="m"><p class="av" id="av" hidden></p><div id="l"></div><div class="fim"><button id="prox"></button><p>As músicas ficaram de fora, porque você vai mandar os arquivos. As gravações novas são livres para usar.</p></div></main>
 <script>
 const G=/*SONS*/;
-const $=i=>document.getElementById(i),N=G.reduce((a,g)=>a+g.s.length,0),L3=['A','B','C'];
+const $=i=>document.getElementById(i),N=G.reduce((a,g)=>a+g.s.length,0);
 const PLAY='<svg viewBox="0 0 15 17" aria-hidden="true"><path d="M2 1.5v14L13.5 8.5z"/></svg>',VI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11l5 5 9-12"/></svg>';
 // ---------- gravações novas
 // um tocador comum de áudio: no iPhone ele toca até com a chave do silencioso ligada
@@ -56,7 +56,7 @@ const A=new Audio(),PK={},PR={};A.preload='auto';A.setAttribute('playsinline',''
 const MUDO='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 const pega=i=>PR[i]||(PR[i]=fetch('som'+i+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>PK[i]=j).catch(e=>{delete PR[i];throw e}));
 // ---------- escolhas
-let E={},db=null,ab=0,so=false,ult={},ped=0,quem=null;const KL='sons_escolhas';
+let E={},db=null,ab=0,so=true,ult={},ped=0,quem=null;const KL='sons_escolhas';
 try{E=JSON.parse(localStorage.getItem(KL)||'{}')}catch(e){}
 const guardaL=()=>{try{localStorage.setItem(KL,JSON.stringify(E))}catch(e){}};
 const fila={};
@@ -66,10 +66,11 @@ function avisoS(t){$('av').textContent=t;$('av').hidden=!t}
 // ---------- tela
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const S={};G.forEach((g,gi)=>g.s.forEach(s=>{s.gi=gi;S[s.id]=s}));
-const feito=id=>!!E[id]?.e;
-function conta(){const n=Object.keys(S).filter(feito).length;$('ct').textContent=n+' de '+N+' escolhidos';$('falta').textContent=so?'Mostrar todos':'Só os que faltam';[...$('abas').children].forEach((b,i)=>{b.querySelector('small').textContent=G[i].s.filter(s=>feito(s.id)).length+'/'+G[i].s.length;b.setAttribute('aria-selected',i===ab)})}
+// segunda rodada: o que foi marcado "nenhum serve" na primeira volta com opções novas
+const ROD=1798726000000,velho=id=>S[id].r&&E[id]?.e&&(E[id].e==='nenhum')&&(E[id].t||0)<ROD,esc=id=>velho(id)?{n:E[id].n}:E[id]||{},feito=id=>!!esc(id).e;
+function conta(){const M=Object.keys(S).filter(k=>!so||S[k].r),n=M.filter(feito).length;$('ct').textContent=n+' de '+M.length+' escolhidos';$('falta').textContent=so?'Ver todos os sons':'Só os novos';[...$('abas').children].forEach((b,i)=>{const q=G[i].s.filter(s=>!so||s.r);b.hidden=!q.length;b.querySelector('small').textContent=q.filter(s=>feito(s.id)).length+'/'+q.length;b.setAttribute('aria-selected',i===ab)})}
 const nomeE=(s,e)=>e==='hoje'?'Fica o de hoje':e==='nenhum'?'Procurar outros':e==='mudo'?'Sem som nenhum':'Escolhido: '+e.toUpperCase();
-function pinta(id){const c=document.querySelector(`[data-s="${id}"]`);if(!c)return;const s=S[id],e=E[id]||{},u=ult[id];
+function pinta(id){const c=document.querySelector(`[data-s="${id}"]`);if(!c)return;const s=S[id],e=esc(id),u=ult[id];
  c.querySelectorAll('.op button').forEach(b=>{b.classList.toggle('fica',b.dataset.k===e.e);b.classList.toggle('toca',quem===id+':'+b.dataset.k)});
  const d=c.querySelector('.dec');d.textContent='';
  if(e.e){const r=el('span','res');r.innerHTML=VI;r.append(nomeE(s,e.e));d.append(r)}
@@ -77,13 +78,14 @@ function pinta(id){const c=document.querySelector(`[data-s="${id}"]`);if(!c)retu
  if(u&&u!==e.e)bt('Usar este','usa','usa');
  if(!e.e){bt('Nenhum serve','nenhum');bt('Sem som','mudo')}
  if(e.e)bt('Desfazer','');if(c.querySelector('textarea').hidden)bt(e.n?'Ver recado':'Recado','rec')}
-function lista(){const l=$('l');l.textContent='';const g=G[ab];for(const s of g.s){if(so&&feito(s.id))continue;const c=el('section','s');c.dataset.s=s.id;c.append(el('h2','',s.n),el('p','',s.q));const o=el('div','op');
+function lista(){const l=$('l');l.textContent='';const g=G[ab];for(const s of g.s){if(so&&!s.r)continue;const c=el('section','s');c.dataset.s=s.id;c.append(el('h2','',s.n),el('p','',s.q));const o=el('div','op');
   if(s.h){const b=el('button','h');b.innerHTML=PLAY;b.append('Hoje');b.dataset.k='hoje';o.append(b)}else o.append(el('div','nada','Hoje não tem'));
-  s.o.forEach((_,i)=>{const b=el('button');b.innerHTML=PLAY;b.append(L3[i]);b.dataset.k='abc'[i];b.setAttribute('aria-label','Ouvir '+L3[i]);o.append(b)});
+  s.o.filter(k=>s.r?k>'c':1).forEach(k=>{const b=el('button'),N=k.toUpperCase();b.innerHTML=PLAY;b.append(N);b.dataset.k=k;b.setAttribute('aria-label','Ouvir '+N);o.append(b)});
   const t=el('textarea');t.placeholder='Ex.: mais grave, mais curto, parece plástico';t.setAttribute('aria-label','Recado sobre '+s.n);t.value=E[s.id]?.n||'';t.hidden=!t.value;t.maxLength=300;t.onchange=()=>poe(s.id,{n:t.value.trim()});
   c.append(o,el('div','dec'),t);l.append(c);pinta(s.id)}
- if(!l.children.length)l.append(el('p','s','Tudo escolhido aqui.'));
- $('prox').textContent=ab<G.length-1?'Próximo: '+G[ab+1].g:'Voltar ao começo';pega(ab).catch(()=>{})}
+ if(!l.children.length)l.append(el('p','s','Nada novo aqui.'));
+ {const i=segue();$('prox').textContent=i>ab?'Próximo: '+G[i].g:'Voltar ao começo'}pega(ab).catch(()=>{})}
+function segue(){for(let k=1;k<=G.length;k++){const i=(ab+k)%G.length;if(!so||G[i].s.some(s=>s.r))return i}return 0}
 function vai(i){ab=i;cala();quem=null;conta();lista();$('abas').children[i].scrollIntoView({inline:'center',block:'nearest'});const y=document.querySelector('.topo').offsetTop;if(scrollY>y)scrollTo(0,y)}
 let fimT=0;
 function marcaT(id,k,d){const a=quem;quem=k?id+':'+k:null;if(a)pinta(a.split(':')[0]);if(k)pinta(id);clearTimeout(fimT);if(k)fimT=setTimeout(()=>{quem=null;pinta(id);A.pause()},d*1000)}
@@ -95,7 +97,7 @@ async function toca(id,k){const s=S[id],eu=++ped,ch=id+'_'+(k==='hoje'?'h':k);ul
 A.addEventListener('ended',()=>marcaT());
 $('l').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('[data-s]'),id=c.dataset.s;if(b.dataset.k)return toca(id,b.dataset.k);const a=b.dataset.a;if(a==='rec'){const t=c.querySelector('textarea');t.hidden=false;t.focus();pinta(id)}else poe(id,{e:a==='usa'?ult[id]:a})});
 G.forEach((g,i)=>{const b=el('button','',g.g);b.setAttribute('role','tab');b.append(el('small'));b.onclick=()=>vai(i);$('abas').append(b)});
-$('falta').onclick=()=>{so=!so;conta();lista()};$('prox').onclick=()=>vai((ab+1)%G.length);
+$('falta').onclick=()=>{so=!so;conta();lista()};$('prox').onclick=()=>vai(segue());
 conta();lista();
 (async()=>{try{db=window.claude?.use?await claude.use('db'):null}catch(e){}if(!db)return;
  db.collection('escolhas').onSnapshot(q=>{const viu={};for(const d of q.docs){const v=d.data();viu[d.id]=1;if(S[d.id]&&(v.t||0)>(E[d.id]?.t||0)){E[d.id]={e:v.e,n:v.n,t:v.t};pinta(d.id);const c=document.querySelector(`[data-s="${d.id}"] textarea`);if(c&&v.n&&c!==document.activeElement){c.value=v.n;c.hidden=false}}else if(E[d.id]&&E[d.id].t>(v.t||0))envia(d.id)}

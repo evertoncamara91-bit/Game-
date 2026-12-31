@@ -20,28 +20,28 @@ function acoesPU(A){const P=S.eu;if(PU){if(PU.k==='alto')return[{d:0,t:PU.m?'Des
  const ec=deck(P.x,P.z)!=null&&!MI.on?escCais(1.5):null;if(ec)A.push({d:.6,t:'Descer a escada para a água',s:.25,pode:true,f:()=>desceC(ec)});const e=escPerto();if(e&&!BN.some(n=>n.fixo&&!n.morto&&hypot(n.x-e.cx,n.z-e.cz)<3))A.push({d:-.6,t:'Subir a escada',s:.15,pode:true,f:()=>sobeE(e)});for(const q of CORDAS)if(hypot(P.x-q.x+sin(q.r)*.9,P.z-q.z+cos(q.r)*.9)<1.7)A.push({d:-.5,t:'Balançar na corda',s:.15,pode:true,f:()=>pegaCorda(q)});return A.sort((a,b)=>a.d-b.d)}
 function sobeE(e){if(MI.on)guarda();paradoP();if(e){Object.assign(S.eu,{x:e.x,z:e.z,r:e.r});PU={k:'escada',e,d:1,ya:e.y0,t:0}}else{const g=C.gav;Object.assign(S.bordo,{x:0,z:g.z-.62,r:0});PU={k:'escada',m:1,d:1,ya:hN(0,g.z-.62),y0:hN(0,g.z-.62),y1:g.y,t:0}}SOM.madeira()}
 function desceE(){const u=PU;if(MI.on)guarda();paradoP();if(u.m){Object.assign(S.bordo,{x:0,z:C.gav.z-.62,r:0});PU={...u,k:'escada',d:-1,ya:u.y1,t:0}}else{const e=u.e;Object.assign(S.eu,{x:e.x,z:e.z,r:e.r});PU={k:'escada',e,d:-1,ya:e.y1,t:0}}}
-function pegaCorda(q){if(MI.on)guarda();paradoP();PU={k:'corda',q,t:0,a:0};som(240,.2,'triangle',.08,130)}
+function pegaCorda(q){if(MI.on)guarda();paradoP();PU={k:'corda',q,t:0,a:0};sfx('corda')}
 // ---------- botão: pula; armado e andando, esquiva; armado e parado, defende
 function podePu(){return rodando&&!painel&&!constr&&!TRO&&!DEN&&!S.mont&&!nadando&&!SBI&&!(S.bordo&&S.bordo.l)}
 function botaoP(){if(PU&&PU.k==='corda'){PU.solta=1;return}if(CHAO_){CHAO_=null;return}if(!podePu()||RO.on)return;if(PU&&PU.k==='cima')return pulaCima();if(PU&&PU.k!=='alto')return;
  const ix=J.x||((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)),iy=J.y||((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)),l=hypot(ix,iy);
  if(PU){if(PU.m){const u=PU,b=lugarP();if(!b)return;paradoP();const y=eu.position.y;pula();const dx=b[0]-S.nav.x,dz=b[1]-S.nav.z,D=hypot(dx,dz)||1;nadando=false;ndQ=0;const p=nvM(0,u.m?C.gav.z:0);S.eu.x=p[0];S.eu.z=p[1];PU={k:'queda',ya:y,vy:3.2,vx:dx/D*(C.ox+3.4)/1.7,vz:dz/D*(C.ox+3.4)/1.7,t:0};return}
   PU={k:'queda',ya:eu.position.y,vy:3.6,vx:sin(S.eu.r)*2.6,vz:cos(S.eu.r)*2.6,t:0};return}
- if(MI.on&&!MI.L){if(l<.3&&Arm().br){PU={k:'defende',t:0,d:.95};som(520,.1,'triangle',.06,700);return}
-  const fx=sin(CAM.yaw),fz=cos(CAM.yaw),y=l<.3?-1:iy,x=l<.3?0:ix,id=abs(x)>abs(y)*1.15?x>0?'dodge-right':'dodge-left':y<0?'dodge-back':'roll',L=hypot(x,y)||1;S.ene=max(2,S.ene-.6);PU={k:'esquiva',id,t:0,d:id==='roll'?.86:.52,vx:(fx*y-fz*x)/L*(id==='roll'?4.6:5),vz:(fz*y+fx*x)/L*(id==='roll'?4.6:5)};MI.gs=0;som(300,.16,'sine',.07,150);return}
- if(MI.L)return;if(!S.bordo&&tentaSubir())return;PU={k:'pulo',t:0,y:0,d:.62};S.ene=max(2,S.ene-.25);som(260,.1,'sine',.05,420)}
+ if(MI.on&&!MI.L){if(l<.3&&Arm().br){PU={k:'defende',t:0,d:.95};sfx('saca');return}
+  const fx=sin(CAM.yaw),fz=cos(CAM.yaw),y=l<.3?-1:iy,x=l<.3?0:ix,id=abs(x)>abs(y)*1.15?x>0?'dodge-right':'dodge-left':y<0?'dodge-back':'roll',L=hypot(x,y)||1;S.ene=max(2,S.ene-.6);PU={k:'esquiva',id,t:0,d:id==='roll'?.86:.52,vx:(fx*y-fz*x)/L*(id==='roll'?4.6:5),vz:(fz*y+fx*x)/L*(id==='roll'?4.6:5)};MI.gs=0;sfxJ('rola');return}
+ if(MI.L)return;if(!S.bordo&&tentaSubir())return;PU={k:'pulo',t:0,y:0,d:.62};S.ene=max(2,S.ene-.25);sfx('pulo')}
 const protegeP=()=>!PU?1:PU.k==='esquiva'&&PU.t<PU.d*.8?0:PU.k==='defende'&&PU.t<PU.d?.2:1;
 // ---------- a cada quadro. Devolve true quando o andar comum não deve rodar
 function mexeP(dt){const u=PU,P=S.eu;if(!u)return false;u.t+=dt;if(S.mont||painel==='x'){PU=null;return false}
- if(u.k==='pulo'){const p=cl(u.t/u.d);u.y=u.t<.07?0:3.4*(p*(1-p));if(u.t>=u.d){if(!S.bordo&&chE(P.x,P.z)<P.y0-.5&&funda(P.x,P.z)<.3)som(110,.14,'square',.08,60);PU=null;som(150,.08,'triangle',.06,90)}return false}
+ if(u.k==='pulo'){const p=cl(u.t/u.d);u.y=u.t<.07?0:3.4*(p*(1-p));if(u.t>=u.d){if(!S.bordo&&chE(P.x,P.z)<P.y0-.5&&funda(P.x,P.z)<.3)som(110,.14,'square',.08,60);PU=null;sfx('pouso')}return false}
  if(u.k==='esquiva'){const f=1-cl(u.t/u.d)**2;if(S.bordo){const B=S.bordo,r=S.nav.r,lx=u.vx*cos(r)-u.vz*sin(r),lz=u.vx*sin(r)+u.vz*cos(r);const k=hN(B.x+lx*f*dt,B.z+lz*f*dt);if(k!=null&&abs(B.x+lx*f*dt)<C.ox-.6){B.x+=lx*f*dt;B.z+=lz*f*dt}}else{P.x+=u.vx*f*dt;P.z+=u.vz*f*dt;bate(P,.35)}vel=0;mvx=mvz=0;if(u.t>=u.d+.1)PU=null;return true}
  if(u.k==='defende'){vel=0;mvx=mvz=0;P.r=wr(CAM.yaw);if(u.t>u.d)PU=null;return true}
- if(u.k==='escada'){vel=0;const y0=u.m?u.y0:u.e.y0,y1=u.m?u.y1:u.e.y1;u.ya+=u.d*dt*1.25;if(floor(u.t*2.1)!==u.n){u.n=floor(u.t*2.1);som(210+random()*50,.06,'triangle',.05,120)}
+ if(u.k==='escada'){vel=0;const y0=u.m?u.y0:u.e.y0,y1=u.m?u.y1:u.e.y1;u.ya+=u.d*dt*1.25;if(floor(u.t*2.1)!==u.n){u.n=floor(u.t*2.1);sfx('escada')}
   if(u.d>0&&u.ya>=y1){if(u.e&&u.e.fim){PU=null;u.e.fim()}else if(u.m){S.bordo.x=0;S.bordo.z=C.gav.z+.36;PU={...u,k:'alto',ya:y1};if(!S.fez.gav){S.fez.gav=1;aviso('Da gávea se vê longe. O botão de pular leva direto para o mar.',5)}CAM.d=max(CAM.d,13);olheiro()}else{P.x=u.e.cx;P.z=u.e.cz;PU={k:'alto',e:u.e,ya:y1}}}
   if(u.d<0&&u.ya<=y0)PU=null;return true}
  if(u.k==='alto'){if(u.m){vel=0;const B=S.bordo;if(!B){PU=null;return false}B.r=wr(CAM.yaw-S.nav.r);return true}return false}
  if(u.k==='corda'){vel=0;const q=u.q,w=2.0,A=.82;u.a=u.t<.7?-A*sm(0,.7,u.t):-A*cos((u.t-.7)*w)*(1+min(.12,u.t*.02));const va=u.t<.7?0:A*w*sin((u.t-.7)*w)*q.L,ok=u.t>.9&&va>3&&u.a>.28;
-  if(ok&&(u.solta||u.t>4.2)){const p=cordaPt(q),r=cordaR(q),y=p.y-cos(u.a)*q.L-1.9*cos(u.a),h=sin(u.a)*q.L;if(q.s){S.bordo=null;modoB();perdeCh();camOk=true;TP.k=null}P.x=p.x+sin(r)*h;P.z=p.z+cos(r)*h;P.r=r;PU={k:'queda',ya:y,vx:sin(r)*va*cos(u.a)*.85,vz:cos(r)*va*cos(u.a)*.85,vy:va*sin(u.a)+1.6,t:0,co:1};q.sv=1;som(420,.25,'sine',.06,200)}
+  if(ok&&(u.solta||u.t>4.2)){const p=cordaPt(q),r=cordaR(q),y=p.y-cos(u.a)*q.L-1.9*cos(u.a),h=sin(u.a)*q.L;if(q.s){S.bordo=null;modoB();perdeCh();camOk=true;TP.k=null}P.x=p.x+sin(r)*h;P.z=p.z+cos(r)*h;P.r=r;PU={k:'queda',ya:y,vx:sin(r)*va*cos(u.a)*.85,vz:cos(r)*va*cos(u.a)*.85,vy:va*sin(u.a)+1.6,t:0,co:1};q.sv=1;sfx('solta')}
   return true}
  if(u.k==='queda'){u.vy-=10.5*dt;u.ya+=u.vy*dt;P.x=cl(P.x+u.vx*dt,-190,190);P.z=cl(P.z+u.vz*dt,-168,432);P.r=wr(P.r);bate(P,.35);if(pousaX(u,dt))return true;const cy=chE(P.x,P.z),ag=fundaE(P.x,P.z)>PEITO&&deck(P.x,P.z)==null&&!naPt(P.x,P.z);if(u.vy<0&&u.ya<=(ag?supA(P.x,P.z)-.9:cy)){PU=null;vel=0;if(ag){esguicho(P.x,P.z,18,1.4);nadando=true;ndQ=.6;document.body.classList.add('nada');perdeCh();ndY=null}else{som(110,.16,'square',.1,55);for(let i=0;i<6;i++)pof(P.x+(random()-.5),cy+.1,P.z+(random()-.5),(random()-.5)*1.5,.7,(random()-.5)*1.5,.6,.18,0xd6b083);bate(P,.35);if(u.vy<-11){S.vida=max(5,S.vida-(-u.vy-11)*5);gesto('hit-knockback',1.1)}else gesto('jump-2',1.3,.62,1)}salvar()}return true}
  if(u.k==='sobe'){vel=0;if(u.t>=u.d){PU=null;u.f()}return true}

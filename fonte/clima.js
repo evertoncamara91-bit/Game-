@@ -23,7 +23,7 @@ function raioC(X,Z){const P=S.eu,a=CAM.yaw+(random()-.5)*1.5,D=X==null?70+random
  let p=[x+(random()-.5)*22,y0+74,z+(random()-.5)*22];const n=9,w=.5+D*.0095;for(let i=1;i<=n;i++){const t=i/n,q=[lerp(p[0],x,t*t)+(i<n?(random()-.5)*9:0),lerp(y0+74,y0,t),lerp(p[2],z,t*t)+(i<n?(random()-.5)*9:0)];liga(p,q,w*(1.15-t*.5));if(i>2&&i<8&&random()<.45){const b=[q[0]+(random()-.5)*20,q[1]-8-random()*7,q[2]+(random()-.5)*20];liga(q,b,w*.5)}p=q}
  if(CLV.bolt){scene.remove(CLV.bolt);CLV.bolt.geometry.dispose()}if(!DEN){CLV.bolt=new THREE.Mesh(geo(L),MRAI);CLV.bolt.frustumCulled=false;scene.add(CLV.bolt);CLV.bt=.34}
  const v=cl(1.25-D/210,.25,1);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)luzR.animate([{opacity:0},{opacity:.34*v,offset:.12},{opacity:.12*v,offset:.4},{opacity:0}],{duration:520});
- setTimeout(()=>{estouro(.5*v,.9,1.5);som(62,2.2,'sawtooth',.075*v,28);som(96,1.1,'triangle',.11*v,38)},min(2200,D*11));
+ setTimeout(()=>{sfx('trovao',v)},min(2200,D*11));
  // no alto da serra o raio pega quem está em pé
  if(X==null&&!DEN&&!S.bordo&&alt(P.x,P.z)>9&&random()<.14){raioC(P.x+1.6,P.z+1.2);const d=min(28,S.vida-6);if(d>0)levaTiro(d,{x:P.x+1,z:P.z});aviso('Um raio caiu do seu lado! Desça do alto.',4)}}
 // ---------- o pingo que bate no chão: três risquinhos que saltam e somem, em volta de quem olha

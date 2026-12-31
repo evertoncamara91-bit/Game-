@@ -34,3 +34,4 @@ O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 - `testes/cais.py`: 22 de sair do cais. `testes/prosa.py`: 12 das conversas e do passeio do padre com a freira.
 - `testes/firme.py`: 13 do chão firme (forçar parede pulando, telhado, gente, pedras, árvores, farol, PC igual ao celular). Rodar sempre que mexer em andar, pular, casa ou pedra. `solido.py` tem 12 falhas antigas de arma longa contra o corpo, de antes disso, e `relacao.py` uma (batendo e andando).
 - `testes/caminho.py`: 17 do cavalo ao apito, moradores desviando e iguais para dois jogadores. Rodar ao mexer em barreira, casa, ponte ou gente que anda.
+- `testes/sfx.py`: 12 das gravações (abrem, altura, passos, dois jogadores).

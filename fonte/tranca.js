@@ -18,7 +18,7 @@ const painelZ=()=>GZN?`<canvas id="gzc" aria-label="Fechadura: segure a chave de
 const pontaZ=(p)=>TZ.ba+p.b-(p.ok?0:p.h);
 // menor e maior h que cabem com a ponta em x
 function cabeZ(g,x){if(x<TZ.ch[0]-7)return[-34,84];let hi=TZ.rep-TZ.te-4;const lo=x<TZ.x0-20?-3:0;for(const p of g.P){const d=abs(x-p.x);if(d<=8)return[lo,p.ok?TZ.rep-TZ.ba-p.b:TZ.rep-TZ.ba-p.b+p.r+13];if(d<20)hi=min(hi,TZ.rep-TZ.ba-p.b-1)}return[lo,hi]}
-function andaZ(g,dx){const pa=Math.sign(dx)*2;let q=abs(dx);while(q>0){const nx=cl(g.px+pa*min(1,q/2),84,TZ.x1+24);q-=2;const [lo,hi]=cabeZ(g,nx);if(g.h>hi+5||g.h<lo-5){if(!(g.bt>0)){g.bt=.25;som(g.px<TZ.ch[0]?190:260,.05,'triangle',.05,130)}break}
+function andaZ(g,dx){const pa=Math.sign(dx)*2;let q=abs(dx);while(q>0){const nx=cl(g.px+pa*min(1,q/2),84,TZ.x1+24);q-=2;const [lo,hi]=cabeZ(g,nx);if(g.h>hi+5||g.h<lo-5){if(!(g.bt>0)){g.bt=.25;sfx('trincar')}break}
   // encosta de leve na ponta de um pino: a gazua abaixa e passa raspando
   if(g.h>hi){g.h=hi;if(!(g.rs>0)){g.rs=.09;som(520,.02,'triangle',.025)}}if(g.h<lo)g.h=lo;g.px=nx}}
 function moveZ(dx,dy){const g=GZN;if(!g||g.cai||g.abre)return;if(giraN(g)){giraZ(0,dy);return}
@@ -37,7 +37,7 @@ function largouZ(g){g.te=0;g.lg=0;const n=okZ(),p=g.P[g.at],em=p&&!p.ok&&p.h>1.5
 // ---- fim (31/12/2026, pedido do dono): duas bolinhas, uma para cada dedo; chegou dentro do círculo, prende. As duas dentro, abre. Aqui nada quebra e pode soltar o dedo
 const BOL={x:[165,525],y0:72,y1:246,r:31,R:43};
 function giraZ(l,r){const g=GZN;if(!g||g.cai||g.abre||g.jg>0||!giraN(g))return;const L=(BOL.y1-BOL.y0)*(g.esc||1),f=(k,d)=>{if(g[k]>=1||!d)return;g[k]=cl(g[k]+d/L);if(g[k]>.9){g[k]=1;clique(900,.08);navigator.vibrate&&navigator.vibrate(15)}};f('gl',l);f('gr',r)}
-function quebraZ(g){S.inv.gazua--;const q=cadZ();q.k[g.id]=gastaZ(g.id)+1;g.cai={t:0,x:g.px,h:g.h};g.ten=0;g.seg=0;g.fo=0;g.treme=1;bateM();for(const p of g.P)if(!p.ok)p.tr=1;
+function quebraZ(g){S.inv.gazua--;const q=cadZ();q.k[g.id]=gastaZ(g.id)+1;g.cai={t:0,x:g.px,h:g.h};g.ten=0;g.seg=0;g.fo=0;g.treme=1;sfxJ('trincou');for(const p of g.P)if(!p.ok)p.tr=1;
  // o tranco solta o último pino
  {const u=g.P.filter(p=>p.ok).pop();if(u){u.ok=0;u.h=u.r;u.tr=1}}g.gl=g.gr=0;barulho()}
 {const pn=$('pn'),D=new Map();
@@ -54,13 +54,13 @@ function gazT(dt){if(painel!=='gaz'){GZN=null;return}const g=GZN;if(!g)return;g.
  if(g.cai){g.cai.t+=dt;if(g.cai.t>.85){g.cai=null;Object.assign(g,{px:118,h:44,at:-1,fo:0});const a=podeZ(g.id)<1;if(a||S.inv.gazua<1){GZN=null;fecha();aviso(a?'Três gazuas quebradas nesta tranca. Só amanhã.':'A última gazua quebrou.',3.5);return}}desenhaZ(g);return}
  // último pino preso: as duas bolinhas
  if(giraN(g)){g.ten=0;g.te=1;if(g.jg>0){g.jg-=dt;g.gl=g.gr=0}g.bo=min(1,(g.bo||0)+dt*4);
-  if(g.gl>=1&&g.gr>=1){g.abre=.01;S.fez.gz2=(S.fez.gz2||0)+1;SOM.madeira();[523,659,784].forEach((f,i)=>setTimeout(()=>som(f,.18,'triangle',.08),160+i*90))}desenhaZ(g);return}g.bo=0;
+  if(g.gl>=1&&g.gr>=1){g.abre=.01;S.fez.gz2=(S.fez.gz2||0)+1;sfxJ('destranca')}desenhaZ(g);return}g.bo=0;
  const p=g.P[g.at],c=p?TZ.rep-TZ.ba-p.b:0;
  if(g.px>TZ.ch[0]-7){if(!g.dedo){g.h=max(0,g.h-dt*190);g.fo=0}else if(p&&!p.ok&&g.h>c)g.h=max(c,g.h-dt*p.mo*(p.vo||1.9))}
  const sobe=(g.vy||0)/max(dt,.008);g.vy=0;
  if(p&&!p.ok){const h0=p.h;p.h=cl(g.h-c,0,p.r+13);const e=p.h-p.r;
   if(p.h>1.5&&abs(p.h-g.ult)>(e>-6?1.3:3.2)){g.ult=p.h;som((e>-6?760+e*24:330)+p.mo*40,.03,'triangle',.035)}
-  if(abs(e)<=p.fo&&g.te){if(!g.seg)som(1050,.05,'sine',.05);g.seg+=dt;p.tr=max(p.tr,.45);if(g.seg>.65){p.ok=1;g.seg=0;g.fo=0;g.ult=0;g.ten*=.5;g.h=min(g.h,c);clique(900,.07);setTimeout(()=>clique(1300,.05),60);if(giraN(g)){g.gl=g.gr=0;g.ten=0;g.jg=.35;som(620,.12,'triangle',.07,880)}}}else g.seg=0;
+  if(abs(e)<=p.fo&&g.te){if(!g.seg)som(1050,.05,'sine',.05);g.seg+=dt;p.tr=max(p.tr,.45);if(g.seg>.65){p.ok=1;g.seg=0;g.fo=0;g.ult=0;g.ten*=.5;g.h=min(g.h,c);sfx('pino');if(giraN(g)){g.gl=g.gr=0;g.ten=0;g.jg=.35;sfx('pino')}}}else g.seg=0;
   // passou da linha, empurrou com pressa ou apertou mola dura demais: entorta
   if(e>p.fo)g.ten+=dt*(1.15+(e-p.fo)*.3)*g.vel*(.7+p.mo*.35);g.su=(g.su||0)+(abs(sobe)-(g.su||0))*min(1,dt*14);const lim=86-p.mo*14;if(g.su>lim&&p.h>2)g.ten+=(g.su-lim)*.012*g.vel*dt;if(e>p.fo&&h0-p.r<=p.fo){p.tr=1;som(210,.06,'square',.05,150)}}else g.seg=0;
  if(!p||p.ok||p.h<1)g.ten=max(0,g.ten-dt*.5);else if(p.h-p.r<=p.fo)g.ten=max(0,g.ten-dt*.08);

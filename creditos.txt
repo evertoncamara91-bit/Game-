@@ -4,3 +4,4 @@ DEGOLA: créditos do material de fora
 Letras: Kalam (Indian Type Foundry) e Caveat Brush (Impallari Type), licença SIL Open Font License 1.1.
 Movimentos: Quaternius e Mesh2Motion, domínio público.
 Motor 3D: three.js, licença MIT.
+Sons gravados: Kenney (kenney.nl), OpenGameArt, Freesound e Lavender/BB, reunidos nos pacotes game-sound-effects e free-sfx-library, licença CC0 (domínio público).

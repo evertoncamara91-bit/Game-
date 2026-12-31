@@ -36,7 +36,7 @@ function clicaG(b){const o=FGA,q=b[0],k=b.slice(1);
  if(b==='panela'){if(S.din<FOGO.panela||temPn())return;S.din-=FOGO.panela;novaPn();SOM.ok();return}
  if(b==='cpan'){if(!S.pan||!tem(CPAN))return;gasta(CPAN);S.pan.m=max(FOGO.refs*.5,S.pan.m-FOGO.refs*.1);S.pan.d=S.pan.m;[0,130,260].forEach(t=>setTimeout(SOM.bate,t));aviso('Panela consertada');return}
  if(b==='desm'){const i=fgs().indexOf(o);if(i<0)return;fgs().splice(i,1);refazFg();SOM.madeira();fecha();for(const it of noFg(o)){const n=it.h>0?it.k:it.o;S.inv[n]=(S.inv[n]||0)+it.q}ganha('pedra',FOGO.pedra);return}
- const h=horaF(o);if(q==='l'){if(!S.inv[k]||h>FOGO.max-.1||o.h!=null&&S.chuva>0)return;const v=(o==='fogao'?FOGO.fogao:FOGO.fogueira)[k];S.inv[k]--;if(o==='fogao')S.fgo=min(FOGO.max,h+v);else o.h=min(FOGO.max,h+v);SOM.madeira();som(700,.25,'sawtooth',.03,200);return}
+ const h=horaF(o);if(q==='l'){if(!S.inv[k]||h>FOGO.max-.1||o.h!=null&&S.chuva>0)return;const v=(o==='fogao'?FOGO.fogao:FOGO.fogueira)[k];S.inv[k]--;if(o==='fogao')S.fgo=min(FOGO.max,h+v);else o.h=min(FOGO.max,h+v);sfxJ('acende');return}
  if(q==='c'){pegaFg(o,+k);return}if(h<=0)return;
  if(q==='e'){poeFg(o,k);return}
  if(q==='p'&&o==='fogao'&&PRATO[k]&&S.pan&&S.pan.d>0){const c=PRATO[k]();if(!tem(c)||noFg(o).length>=VAGA(o))return;gasta(c);S.fgo=max(HPR+.1,h-FOGO.prato+HPR);noFg(o).push({k,o:k,q:1,h:HPR,t:HPR});SOM.ok();S.fez.cozinhou=1;CM.fogao.tr=.4;if(--S.pan.d<=0)aviso('A panela furou. O ferreiro conserta.',4);else if(S.pan.d===20)aviso('A panela está quase furando.',3)}}

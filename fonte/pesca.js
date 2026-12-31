@@ -6,8 +6,8 @@ const varas=()=>S.varas||=[],vAt=()=>varas()[0];
 function aguaPerto(){const P=S.eu;if(nadando||S.mont)return false;if(S.bordo){const B=S.bordo;if(!nauA()||NAU.v>1)return false;return B.l?!!C.remos:abs(B.x)>1&&B.z<0}
  if(naPt(P.x,P.z))return alt(P.x,P.z)<AG-.4;const d=deck(P.x,P.z);if(d!=null)return P.z>240||P.z<200;
  if(riaD(P.x,P.z)<4.6)return true;if(P.z<205)return abs(P.x-rioX(P.z))<15&&alt(P.x,P.z)<.5;for(let i=0;i<8;i++)if(funda(P.x+cos(i*PI/4)*3,P.z+sin(i*PI/4)*3)>.35)return true;return false}
-function usaVara(){const v=vAt();if(!v)return;v.d=max(0,v.d-100/VARA[v.l].us);if(v.d<=0){varas().shift();vrM=false;for(const [f,l] of [[300,.16],[170,.2]])som(f,l,'square',.1,f*.4);aviso('A vara quebrou.',3)}else if(v.d<22&&v.d+100/VARA[v.l].us>=22)aviso('A vara está rachando.',3);salvar()}
-function pesca_(){const v=vAt();if(!v)return;if(random()<VARA[v.l].ch)ganha('peixe',1);else{flut('vara','escapou');SOM.toque()}usaVara()}
+function usaVara(){const v=vAt();if(!v)return;v.d=max(0,v.d-100/VARA[v.l].us);if(v.d<=0){varas().shift();vrM=false;sfx('vara');aviso('A vara quebrou.',3)}else if(v.d<22&&v.d+100/VARA[v.l].us>=22)aviso('A vara está rachando.',3);salvar()}
+function pesca_(){const v=vAt();if(!v)return;if(random()<VARA[v.l].ch)ganha('peixe',1);else{flut('vara','escapou');sfx('escapou')}usaVara()}
 function acaoV(A){A=A.filter(a=>a.t!=='Pescar');const v=vAt();if(!v||!aguaPerto()||MI.on)return A;vrT=6;
  const im=A.some(a=>/bordo|Mercado|terra$|cais$/.test(a.t));if(S.bordo&&A.some(a=>a.t==='Descer em terra'))return A;
  // em cima de outra ação importante, a pesca espera a pessoa parar um pouco
