@@ -82,6 +82,3 @@ Feito assim até ele decidir: quando alguém do grupo muda de sala, os outros re
 ## Bar e o campana (31/12/2026)
 - O bar ainda vai ser modelado. Atrás dele, na sombra, fica o campana, que nunca aparece na luz para não ser pego.
 - Compra o que foi roubado dos túmulos e vende passagem para o submundo.
-
-## Chuva nova e volumes (31/12/2026): prontos no ramo `chuva`, esperando o sim do dono
-Pingo que escorre pela parede, leva a cor e seca; poças e rodinhas de pingo no chão (`giz.js`, `clima.js`: `CLV.po`, `pingosC`). Botão de som no menu e aba Som no caderno, com sons, música e vozes (`som.js`). Aprovou: juntar o ramo no `main`, montar, testar e atualizar o artifact.
