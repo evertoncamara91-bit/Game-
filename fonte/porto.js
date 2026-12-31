@@ -72,14 +72,17 @@ const CLS={
    ob:[...r,[0,q.za+(k==='nau'?3.3:2.95)-.1,.42]],sobe:[q.sx,q.zq+q.run+.7],sai:[1,q.za+2.6],
    faz(g){const p=q.za+(k==='nau'?3.54:3.19);mod(k,g);this.MT=mastN(this,g,k);mod('timaope',g).position.set(0,q.yq,p);this.leme=mod('timao',g);this.leme.position.set(0,q.yq+1.15,p-.34);this.VELA=q.velas.map(([n,y,z,i])=>velaM(this,n,i,y,z));
     if(k==='caravela')this.VELA=[latM(this,'l_caravela',0,q.mt[0][1]*.82,1.65,'verga5'),latM(this,'l_caravela',1,q.mt[1][1]*.82,1.1,'verga5')];else{this.VELA.push(latM(this,'l_'+k,2,q.mt[2][1]*.8,1.2,'verga5'));this.buja=mod('b_'+k,g,panoM('b_'+k,2));this.buja.k='b_'+k}
-    this.flam=mod('flamula',this.MT[0],MAT2);this.flam.position.set(0,q.mt[0][1]*.995-q.mt[0][2],0);const e=k==='caravela'?.8:k==='combate'?.92:1;this.CANH=canhN(g,[-1,1].flatMap(s=>q.can.map(z=>[s,bw(z)-.95*e,q.y1,z])),e)}}};
+    this.flam=mod('flamula',this.MT[0],MAT2);this.flam.position.set(0,q.mt[0][1]*.995-q.mt[0][2],0);if(k==='corvo'||k==='carrasco'){this.pir=1;this.flam.removeFromParent();this.flam=mod('_bandp',this.MT[0],MAT2);this.flam.position.set(0,q.mt[0][1]*.985-q.mt[0][2]-.5,-.1)}const e=k==='caravela'||k==='corvo'?.8:k==='combate'||k==='carrasco'?.92:1;this.CANH=canhN(g,[-1,1].flatMap(s=>q.can.map(z=>[s,bw(z)-.95*e,q.y1,z])),e)}}};
  V('caravela',{n:'Caravela',$:1200,gente:6,porao:24,vel:14,hp:160,bau:6,gi:.72,cam:28,vp:.7});
  V('nau',{n:'Nau',$:5000,gente:14,porao:80,vel:11,hp:400,bau:16,gi:.34,cam:42,cam2:16,vp:1.5,cais:[6,271.4]});
  V('explora',{n:'De exploração',$:6000,gente:8,porao:60,vel:17,hp:220,bau:20,gi:.48,cam:38,vp:1.3,cais:[6,270.4]});
- V('combate',{n:'De combate',$:8000,gente:16,porao:30,vel:14,hp:450,bau:8,gi:.5,cam:40,vp:1.4,cais:[6,270.6]})}
+ V('combate',{n:'De combate',$:8000,gente:16,porao:30,vel:14,hp:450,bau:8,gi:.5,cam:40,vp:1.4,cais:[6,270.6]});
+ // os dois piratas
+ V('corvo',{n:'Corvo',$:0,gente:8,porao:45,vel:18.5,hp:240,bau:14,gi:.54,cam:38,vp:1.2,cais:[6,270.2]});
+ V('carrasco',{n:'Carrasco',$:0,gente:18,porao:35,vel:14.5,hp:480,bau:10,gi:.47,cam:42,vp:1.4,cais:[6,270.9]})}
 // pesos: calado (cl) = quanto do casco fica embaixo d'água; pe = quanto afunda com o porão cheio; vm = quanto cada mastro empurra; H = altura do costado; TO = alto do mastro
-{const X={bote:[.34,.1,[],.75,1.4],barco:[.62,.16,[1],1.3,6.6],caravela:[1.25,.26,[.62,.38],2.7,11],medio:[1.7,.32,[.55,.45],3.6,16],nau:[2.15,.5,[.45,.35,.2],4.6,19.5],explora:[1.85,.42,[.45,.35,.2],3.7,17.5],combate:[1.95,.3,[.45,.35,.2],3.5,18.5]};for(const k in X){const [cl_,pe,mw,H,TO]=X[k];Object.assign(CLS[k],{cl:cl_,pe,mw,H,TO,mz:CSC[k].mt.map(m=>m[0])})}
- const o={};for(const k of ['bote','barco','caravela','medio','nau','explora','combate'])o[k]=CLS[k];for(const k in CLS)delete CLS[k];Object.assign(CLS,o)}
+{const X={bote:[.34,.1,[],.75,1.4],barco:[.62,.16,[1],1.3,6.6],caravela:[1.25,.26,[.62,.38],2.7,11],medio:[1.7,.32,[.55,.45],3.6,16],nau:[2.15,.5,[.45,.35,.2],4.6,19.5],explora:[1.85,.42,[.45,.35,.2],3.7,17.5],combate:[1.95,.3,[.45,.35,.2],3.5,18.5],corvo:[1.55,.36,[.45,.35,.2],3.4,17.6],carrasco:[2.05,.32,[.45,.35,.2],3.8,19.4]};for(const k in X){const [cl_,pe,mw,H,TO]=X[k];Object.assign(CLS[k],{cl:cl_,pe,mw,H,TO,mz:CSC[k].mt.map(m=>m[0])})}
+ const o={};for(const k of ['bote','barco','caravela','medio','nau','explora','combate','corvo','carrasco'])o[k]=CLS[k];for(const k in CLS)delete CLS[k];Object.assign(CLS,o)}
 for(const k in CLS){const c=CLS[k];c.k=k;c.vm=12.5*c.vel/15;c.VELA=[];c.CANH=[];c.g=new THREE.Group();nv.add(c.g);c.faz(c.g);porao(c);c.g.visible=false}
 let C=CLS.medio,leme,VELA,buja,flam,CANH,PC,hN,OBN,nauV=0,ultK=0;const hwN=z=>faixaN(C.hw,z);
 function vesteN(k){C=CLS[k];for(const q in CLS)CLS[q].g.visible=q===k;({leme,VELA,buja,flam,CANH,PC,hN}=C);const A_=nauA();if(A_&&A_.n>CANH.length)A_.n=CANH.length;const n=A_?.n??CANH.length;CANH.forEach((c,i)=>c.visible=i<n);OBN=[...C.ob,...CANH.filter(c=>c.visible).map(c=>[c.position.x,c.position.z,.55*c.e])]}
