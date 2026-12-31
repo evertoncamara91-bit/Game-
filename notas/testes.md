@@ -25,3 +25,4 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
 O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 - Pegadas: `testes/pegadas.py` (três jogadores).
+- Bolsa, sacos e menu novo: `testes/bolsa.py` (25, dois jogadores). Nos outros testes `ACHA` (em `pt.py`) tira o limite da bolsa e acha o botão pelo nome antigo na ficha.

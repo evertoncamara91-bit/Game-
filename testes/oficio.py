@@ -9,7 +9,7 @@ const limpo=a=>!S.cort[a.i]&&a.z<150&&g.ARV.every(b=>b===a||Math.hypot(a.x-b.x,a
 S.fer={};S.fd={};S.tos={};ao(g.ARV[0]);
 const chega=k=>{for(const a of g.ARV)if((a.c||a.t)===k&&limpo(a))for(let j=0;j<6;j++){const d=(a.R||.45)+.9;vai(a.x+Math.cos(j)*d,a.z+Math.sin(j)*d);if(/achado|^Cortar/.test(t()||''))return a}return null};
 let a=chega('m');ok('sem ferramenta não corta',t()==='Sem machado',t());
-Object.assign(S.inv,{galho:4,fibra:2,pedra:3,madeira:0});g.abre('alf');const bt=s=>{const b=document.querySelector('#pn '+s);if(!b||b.disabled)return false;b.click();return true};bt('[data-aba="1"]');if(document.querySelector('[data-cat=fer]').getAttribute('aria-expanded')!=='true')bt('[data-cat=fer]');
+Object.assign(S.inv,{galho:4,fibra:2,pedra:3,madeira:0});g.abre('alf');const bt=s=>{const b=document.querySelector('#pn '+s);if(!b||b.disabled)return false;b.click();return true};
 ok('faz machado tosco',bt('[data-vp=f_mtosco]')&&S.tos.machado===80&&S.inv.pedra===2);ok('faz picareta tosca',bt('[data-vp=f_ptosco]')&&S.tos.picareta===80&&S.inv.pedra===0&&S.inv.galho===0);g.fecha();
 const corta=async k=>{const a=chega(k);if(!a)return null;for(const i of['madeira','galho','fibra'])S.inv[i]=0;const tx=t(),s=g.atual&&g.atual.s;if(!/^Cortar/.test(tx||''))return[tx];g.atual.f();await esp(1700);return[tx,s,S.inv.madeira,S.inv.galho,S.inv.fibra,S.cort[a.i]]};
 let m=await corta('m');ok('média: 4 madeira, 2 graveto, 2 fibra',m&&m.slice(2,5).join()==='4,2,2',m);ok('gastou 8 golpes',S.tos.machado===72,S.tos.machado);

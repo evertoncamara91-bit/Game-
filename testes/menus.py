@@ -3,7 +3,7 @@ import sys,asyncio,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pt import *
 F=sys.argv[1] if len(sys.argv)>1 else None
-C=[('alforje',"g.abre('alf')"),('criar',"g.abre('alf');document.querySelector('#pn [data-aba=\"1\"]').click()"),('armazem',"g.abre('arm')"),('carpintaria',"g.abre('banca')"),('forja',"g.abre('forja')"),('armeiro',"g.abre('armeiro')"),('pesca',"g.abre('merc')"),('estaleiro',"g.abre('est')"),('loja',"g.abreLj(Object.keys(g.LJ)[0])"),('fogueira',"g.abreFg('rancho')"),('navio',"g.abre('barco')"),('carga',"document.querySelectorAll('#pn header button')[1].click()")]
+C=[('alforje',"g.abre('alf')"),('criar',"g.abre('alf');document.querySelector('#pn [data-mna=\"4\"]').click()"),('armazem',"g.abre('arm')"),('carpintaria',"g.abre('banca')"),('forja',"g.abre('forja')"),('armeiro',"g.abre('armeiro')"),('pesca',"g.abre('merc')"),('estaleiro',"g.abre('est')"),('loja',"g.abreLj(Object.keys(g.LJ)[0])"),('fogueira',"g.abreFg('rancho')"),('navio',"g.abre('barco')"),('carga',"document.querySelectorAll('#pn header button')[1].click()")]
 async def main():
     async with async_playwright() as p:
         b,pg,er=await abre(p);n=0
