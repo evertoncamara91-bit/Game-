@@ -29,3 +29,4 @@ O robô acha alvo com mira perfeita, então não prova sensação de jogo.
 - Pegadas: `testes/pegadas.py` (três jogadores).
 - Bolsa, sacos e menu novo: `testes/bolsa.py` (25, dois jogadores). Nos outros testes `ACHA` (em `pt.py`) tira o limite da bolsa e acha o botão pelo nome antigo na ficha.
 - `testes/empunho.py [foto.jpg]`: 22 do corpo armado, com dois jogadores. Não rodar `junto`, `mesmo` e `empunho` ao mesmo tempo: usam o mesmo correio e a mesma sala, e um atrapalha o outro.
+- `testes/vejo.py`: 13 do que o OUTRO jogador vê de quem está armado (andar, lado, trás, correr, coice, recarga, golpes, guardar).
