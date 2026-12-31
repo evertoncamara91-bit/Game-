@@ -82,7 +82,7 @@ const CLS={
  const o={};for(const k of ['bote','barco','caravela','medio','nau','explora','combate'])o[k]=CLS[k];for(const k in CLS)delete CLS[k];Object.assign(CLS,o)}
 for(const k in CLS){const c=CLS[k];c.k=k;c.vm=12.5*c.vel/15;c.VELA=[];c.CANH=[];c.g=new THREE.Group();nv.add(c.g);c.faz(c.g);porao(c);c.g.visible=false}
 let C=CLS.medio,leme,VELA,buja,flam,CANH,PC,hN,OBN,nauV=0,ultK=0;const hwN=z=>faixaN(C.hw,z);
-function vesteN(k){C=CLS[k];for(const q in CLS)CLS[q].g.visible=q===k;({leme,VELA,buja,flam,CANH,PC,hN}=C);const n=nauA()?.n??CANH.length;CANH.forEach((c,i)=>c.visible=i<n);OBN=[...C.ob,...CANH.filter(c=>c.visible).map(c=>[c.position.x,c.position.z,.55*c.e])]}
+function vesteN(k){C=CLS[k];for(const q in CLS)CLS[q].g.visible=q===k;({leme,VELA,buja,flam,CANH,PC,hN}=C);const A_=nauA();if(A_&&A_.n>CANH.length)A_.n=CANH.length;const n=A_?.n??CANH.length;CANH.forEach((c,i)=>c.visible=i<n);OBN=[...C.ob,...CANH.filter(c=>c.visible).map(c=>[c.position.x,c.position.z,.55*c.e])]}
 const nvM=(x,z,p=S.nav)=>[p.x+cos(p.r)*x+sin(p.r)*z,p.z-sin(p.r)*x+cos(p.r)*z],nvL=(x,z)=>{const a=x-S.nav.x,b=z-S.nav.z,c=cos(S.nav.r),s=sin(S.nav.r);return[a*c-b*s,a*s+b*c]};
 function preN(x,z,r,c_=C){let qx=0,qz=0,n=0,cais=false,ds=null;for(const [a,b] of c_.PC){const u=x+cos(r)*a+sin(r)*b,v=z-sin(r)*a+cos(r)*b;let ruim=abs(u)>194||v>434||v<16||alt(u,v)<c_.cal-(c_===C?NAU.cx||0:0)?abs(u)>194||v>434||v<16:true;if(!ruim)for(const D of CAIS.R)if(u>D[0]-.35&&u<D[1]+.35&&v>D[2]-.35&&v<D[3]+.35){ruim=cais=true;(ds||=new Set).add(D);break}if(!ruim&&rochaN(u,v))ruim=true;if(ruim){const l=hypot(x-u,z-v)||1;qx+=(x-u)/l;qz+=(z-v)/l;n++}}
   // pedra pequena entre dois pontos do casco também conta
