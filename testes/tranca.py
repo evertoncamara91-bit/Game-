@@ -22,9 +22,8 @@ g.apertaZ(false);q(20);ok('soltou a chave: tudo cai e recomeça',g.okZ()===0&&S.
 // três por tranca
 nova('cadeado',1.3,'tres');for(let k=0;k<3;k++){if(!g.GZN)break;g.GZN.ten=0;entra();g.apertaZ(true);ir(2);for(let i=0;i<500&&g.GZN&&!g.GZN.cai;i++){g.moveZ(0,-30);q(1)}q(80)}ok('três quebradas encerram a tranca',!g.GZN&&S.inv.gazua===6,S.inv.gazua);g.abreGz('cadeado',1,()=>0,'tres');ok('com mais gazuas guardadas, só amanhã',!g.GZN);S.dia++;g.abreGz('cadeado',1,()=>0,'tres');ok('no dia seguinte deixa de novo',!!g.GZN);g.fecha();q(1);
 // giro
-const cheia=()=>{const r=cheia0();q(40);return r},cheia0=()=>{nova('porta',1.1);entra();g.apertaZ(true);for(let i=0;i<5;i++){ir(i);sobe(i);prende(i)}return g.okZ()===5};ok('prende os cinco',cheia());q(60);ok('não abre sozinha: falta girar',!ab&&g.GZN);for(let i=0;i<120&&!ab;i++){g.giraZ(.9,.9);q(1)}q(70);ok('os dois dedos devagar abrem',ab===1);
-cheia();for(let i=0;i<90&&g.GZN&&!g.GZN.cai;i++){g.giraZ(.9,0);q(2)}ok('um dedo só torce e quebra',S.inv.gazua===8,S.inv.gazua);g.fecha();q(1);cheia();g.giraZ(7,7);q(1);g.giraZ(6,6);q(1);ok('um susto pequeno não quebra',S.inv.gazua===9);g.fecha();q(1);let qb=0;for(let k=0;k<4;k++){cheia();for(let i=0;i<30&&g.GZN&&!g.GZN.cai&&!g.GZN.abre;i++){g.giraZ(5,5);q(1)}qb+=9-S.inv.gazua;if(g.GZN)g.fecha();q(1)}ok('girar com pressa quebra',qb>=3,qb);
-cheia();g.giraZ(30,30);q(2);g.apertaZ(false);q(20);ok('soltar no meio do giro quebra',S.inv.gazua===8);g.fecha();q(1);
+const cheia=()=>{const r=cheia0();q(40);return r},cheia0=()=>{nova('porta',1.1);entra();g.apertaZ(true);for(let i=0;i<5;i++){ir(i);sobe(i);prende(i)}return g.okZ()===5};ok('prende os cinco',cheia());q(60);ok('não abre sozinha: faltam as bolinhas',!ab&&g.GZN);for(let i=0;i<400&&g.GZN&&g.GZN.gl<1;i++){g.giraZ(2,0);q(1)}q(30);ok('uma bolinha só não abre, e nada quebra',!ab&&g.GZN&&!g.GZN.cai&&S.inv.gazua===9);g.apertaZ(false);q(40);ok('soltar o dedo não perde nada',g.okZ()===5&&g.GZN.gl===1);for(let i=0;i<400&&g.GZN&&g.GZN.gr<1;i++){g.moveZ(0,2);q(1)}q(70);ok('as duas dentro dos círculos abrem',ab===1);
+cheia();for(let i=0;i<30&&g.GZN&&!g.GZN.abre;i++){g.giraZ(40,40);q(1)}q(70);ok('com pressa também abre, sem quebrar',ab===1&&S.inv.gazua===9);
 // mãos
 const mao=(passo,tr,gi,at)=>{let fr=0,ganhou=0,gas=0,N=14;for(let k=0;k<N;k++){nova(['cadeado','porta','cofre'][k%3],[1.1,1,1.35][k%3]);let n=0,V=[],tm=0;while(g.GZN&&!ab&&n++<9000){const H=g.GZN;if(H.cai||H.abre){q(1);continue}g.apertaZ(true);H.dedo=true;if(H.px<190){if(H.h>8)g.moveZ(0,2);else g.moveZ(3,0);q(1);continue}const i=H.P.findIndex(p=>!p.ok);if(i<0){const v=gi*(.6+Math.random()*.8);g.giraZ(v,v*(.8+Math.random()*.4));q(1);continue}const p=H.P[i];if(Math.abs(H.px-p.x)>3&&p.h<.5){if(H.h>3)g.moveZ(0,2);g.moveZ(Math.max(-5,Math.min(5,(p.x-H.px)/1.05)),0)}else{V.push(p.h);if(V.length>at)V.shift();const e=p.r-V[0];if(H.ten>.55&&passo<3)H.des=1;if(H.des){H.dedo=false;if(H.ten<.1)H.des=0;q(1);continue}g.moveZ(0,(e>.5?-passo:e<-.5?passo*.7:0)*(Math.abs(e)<6?.4:1)+(tm=tm*.86+(Math.random()-.5)*tr*.5))}q(1)}ganhou+=ab;gas+=9-S.inv.gazua;fr+=n;if(g.GZN)g.fecha();q(1)}return[ganhou/N,gas/N,Math.round(fr/N/60)]};
 const c=mao(.7,.4,.8,5),m=mao(1.6,1.7,1,10),b=mao(7,8,7,12);ok('mão calma abre',c[0]>.85,c);ok('mão média abre, mas demora',m[0]>=.35&&m[2]>c[2]*1.5,m);ok('mão bruta quase não abre',b[0]<.3,b);R.push([`calma ${c[0].toFixed(2)} (${c[1].toFixed(1)} gazuas), média ${m[0].toFixed(2)} (${m[1].toFixed(1)}), bruta ${b[0].toFixed(2)} (${b[1].toFixed(1)}); segundos: ${c[2]} e ${m[2]}`,1,'']);
@@ -62,10 +61,13 @@ async def toque(p,w,h,nome):
             await mexe(0,5)
     await ev('__q(40)')
     ok(nome+': os cinco pinos presos com dois dedos',await ev("__g.okZ()")==5,await ev("__g.okZ()"))
-    for _ in range(150):
+    await T('touchEnd',[]);await ev('__q(30)');ok(nome+': soltou os dedos e os pinos ficam',await ev("__g.okZ()")==5)
+    te=P(.25,.3);o=P(.75,.3);await T('touchStart',[(0,te)]);await T('touchStart',[(0,te),(1,o)])
+    if len(sys.argv)>1:await ev('__q(9)');m=M(0,60);te=[te[0]+m[0],te[1]+m[1]];await T('touchMove',[(0,te),(1,o)]);await ev('__q(3)');await pg.screenshot(path=sys.argv[1]+('1' if deita else '0')+'.png')
+    for _ in range(110):
         if await ev("!__g.GZN||!!__g.GZN.abre"):break
-        m=M(0,.9);te=[te[0]+m[0],te[1]+m[1]];o=[o[0]+m[0],o[1]+m[1]];await T('touchMove',[(0,te),(1,o)]);await ev('__q(1)')
-    await T('touchEnd',[]);await ev('__q(90)');ok(nome+': girou e abriu',await ev("__ab")==1,await ev("()=>JSON.stringify(__g.GZN&&{ok:__g.okZ(),t:__g.GZN.ten,l:__g.GZN.gl,r:__g.GZN.gr})"));ok(nome+': sem erro',not e,e);await b.close()
+        m=M(0,2);te=[te[0]+m[0],te[1]+m[1]];o=[o[0]+m[0],o[1]+m[1]];await T('touchMove',[(0,te),(1,o)]);await ev('__q(1)')
+    await T('touchEnd',[]);await ev('__q(90)');ok(nome+': arrastou as bolinhas e abriu',await ev("__ab")==1,await ev("()=>JSON.stringify(__g.GZN&&{ok:__g.okZ(),t:__g.GZN.ten,l:__g.GZN.gl,r:__g.GZN.gr})"));ok(nome+': sem erro',not e,e);await b.close()
 async def main():
     async with async_playwright() as p:
         b,pg,e=await abre(p);await pg.evaluate(AJ)
