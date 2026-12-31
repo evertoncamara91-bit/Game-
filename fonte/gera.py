@@ -1151,6 +1151,12 @@ rep("carregaMov();\nconst TAPA=",open(P+'botoes.js').read()+"carregaMov();\ncons
 rep("giro((e.clientX-r.left-r.width/2)/42,(e.clientY-r.top-r.height/2)/42)","giro((e.clientX-r.left-r.width/2)/(r.width/128*42),(e.clientY-r.top-r.height/2)/(r.width/128*42))")
 rep("['J','amigos']","['J','amigos'],['O','menu e ajustes']")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,btMn,get BTO(){return BTO},get EDT(){return EDT},medeB,poeBtn,")
+# ===== servidor próprio: conta, sala e mundo do dono (31/12/2026) =====
+rep("carregaMov();\nconst TAPA=",open(P+'servidor.js').read()+"carregaMov();\nconst TAPA=")
+rep("'@SRV@'",__import__('json').dumps(__import__('json').load(open(P+'servidor.json'))['url']))
+rep("const salvar=()=>{S.t=Date.now();","const salvar=()=>{if(window.TRS)return;S.t=Date.now();")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,abreCad:k=>abreF(k),fechaF,JJ,JPS,MUND,CTU,CTV,SRV,svP,marSv,mandaSv,raioT,")
+rep("  for(let u=max>60?1.5:.8,s=u;s<t;s+=u){const x=o.x+d.x*s","  {const T=tiroMu(o,d,t,min0);if(T)p(T,{ob:{x:o.x+d.x*T,z:o.z+d.z*T,r:0}})}\n  for(let u=max>60?1.5:.8,s=u;s<t;s+=u){const x=o.x+d.x*s")
 # ===== mergulho de cabeça (31/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'mergulho.js').read()+"carregaMov();\nconst TAPA=")
 rep("mexeP(dt)?0:SBI?","(cabT(),mexeP(dt))?0:SBI?")
