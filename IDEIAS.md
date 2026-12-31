@@ -95,3 +95,8 @@ Feito assim até ele decidir: quando alguém do grupo muda de sala, os outros re
 - Só no perfil dele, admin geral: criar e editar terreno, pôr, mover e tirar coisas em qualquer lugar do mapa, sem depender do Claude para cada mudança.
 - Base pronta no esboço da arena: `fonte/prototipos/arena/editor.js` (câmera, puxadores, medidas, desfazer, salvar) e a ideia de tudo nascer de uma PLANTA.
 - Para resolver antes: como o jogo sabe que é ele (hoje não há conta com login); onde a mudança fica guardada para todos os jogadores verem igual; o que acontece com quem está no lugar na hora; no jogo, chão novo passa por `alt`, `FIX`, `RET` e `SOLK`.
+
+## Ser pirata e a vida no mar (31/12/2026)
+- Plano, pesquisa e números de dano e água para o dono aprovar: https://claude.ai/artifact/2wduSxNYtxRCJNsFPRaUQM . Nada disso está no jogo. Ler antes de mexer em pirata, dano ou água.
+- Navios piratas Corvo (exploração) e Carrasco (combate): prontos no ramo `piratas`, esperando o sim do dono pelas fotos. Já passaram em `fisica.py` e `cais.py`; faltam `navios`, `junto` e `tudo`, preço e como conseguir.
+- Sem pacto de sangue.
