@@ -687,7 +687,7 @@ rep("veste(bonM,p,{},false);passada(bonM,0,0);","veste(bonM,p,{},false);passada(
 rep("R.clear();R.render(cenM,camM);","R.clear();R.render(cenM,camM);soltaA(av_);")
 rep("const g=gp([CHAP[p.ch]],palF(p));g.computeBoundingBox()","const g=p.ch===6?chap6(p):gp([CHAP[p.ch]],palF(p));g.computeBoundingBox()")
 rep("const rosto=foto((s,c)=>{s.add(corpo(EUF()).g);","const rosto=foto((s,c)=>{const o=corpo(EUF());avJa(o);AVS.delete(o);s.add(o.g);")
-rep("const TAPA=ART._tapa||{};",open(P+'atos.js').read()+"carregaMov();\nconst TAPA=ART._tapa||{};")
+rep("const TAPA=ART._tapa||{};",open(P+'empunho.js').read()+open(P+'atos.js').read()+"carregaMov();\nconst TAPA=ART._tapa||{};")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,AVS,MOVI,gesto,corpoTeste(){const L=corpoT(.03,scene);depoisA(.03);for(const a of L)soltaA(a)},levaTiro,get movOk(){return movOk},")
 rep("carregaMov();\nconst TAPA=",open(P+'mexe.js').read()+open(P+'vida.js').read()+"carregaMov();\nconst TAPA=")
 # teclado e movimento
@@ -1003,5 +1003,17 @@ rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return M
 # ===== arrombar à vista: a pose na fechadura (31/12/2026) =====
 rep("alinha(dt);gazT(dt);","alinha(dt);gazT(dt);chegaZ(dt);")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,get CHZ(){return CHZ},gazC,CB,todosI,")
+# ===== empunho: corpo armado, arma baixa ao correr, sobe para atirar (31/12/2026) =====
+rep("function posa(o,v,dt,m,pit,ag,k,co=0){","function posa(o,v,dt,m,pit,ag,k,co=0){if(o.w)o.arE={m,pit};")
+rep("if(!MI.on)return gunHud();MI.k=min(1,MI.k+dt*4.5);","if(!MI.on)return gunHud();MI.k=min(1,MI.k+dt*4.5);sobeMi(dt);")
+rep("else if(MI.fogo&&!painel&&rodando&&MI.k>.7)atira();const e=$('mira');","else if(MI.fogo&&!painel&&rodando&&MI.k>.7&&(A.br||MI.mi>.9))atira();const e=$('mira');e.style.opacity=A.br?'':cl((MI.mi-.5)*2.4);")
+rep("MI.on=true;MI.k=0;","MI.on=true;MI.k=0;MI.mi=0;MI.sb=0;MI.cor=false;")
+rep("v=4*f*(MI.gs>0&&Arm().br?.6:1)*(iy<-.3?.75:1)","v=(MI.cf=ix||iy?f:0,velMi())*f*(MI.gs>0&&Arm().br?.6:1)*(iy<-.3&&MI.mi>.5?.75:1)")
+rep("bate(P,.35);P.r=wr(CAM.yaw);mexeu=f>0;","bate(P,.35);viraMi(dt);mexeu=f>0;")
+rep("d=m?4.6:2.75,l=m?.95:.68,","mi_=m?1:MI.mi??1,d=m?4.6:lerp(3.7,A.br?3.3:2.55,mi_),l=m?.95:lerp(.42,A.br?.55:.68,mi_),")
+rep("if(EU.av&&EU.av.of)bo.y+=EU.av.of[1];","const bc_=canoEmp(EU,A.cano);if(bc_)bo.copy(bc_);else if(EU.av&&EU.av.of)bo.y+=EU.av.of[1];")
+rep("b=n.w.localToWorld(new V3(0,.07,L2.cano))","b=canoEmp(n,L2.cano)||n.w.localToWorld(new V3(0,.07,L2.cano))")
+rep("b=n.w.localToWorld(new V3(0,.07,1.24))","b=canoEmp(n,1.24)||n.w.localToWorld(new V3(0,.07,1.24))")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,ARN,canoEmp,IXA,sobeMi,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

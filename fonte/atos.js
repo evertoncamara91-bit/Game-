@@ -18,6 +18,7 @@ function quemA(o,a,dt,D){a.at=(a.at||0)+dt;if(CRI||o===bonM)return{id:'idle-a',t
  if(o.ato){const t=o.ato;return{id:t.id,t:a.at*(t.v||1)+o.p,solto:t.solto,dz:t.dz,topo:t.topo,mao:t.mao,fim:t.fim}}
  if(o.gs){if(umaVez(o.gs,dt)&&!(o.mv>.3))return{id:o.gs.id,t:o.gs.t,k:8};o.gs=null}
  const v=o.mv||0,noite=S.h>20||S.h<5,arma=o.w&&o.luta>0;
+ if(o.w&&ARN.FG[o.arma]&&D<60)return armaN(o,a,v,dt);
  if(arma){const L=v>.1?andaM(o,a,v,dt,{re:0}):{id:o.mag>.4?'crouch-idle':o.arma==='revolver'?'pistol-idle-aim':'rifle-idle',t:a.at};return{...L,topo:1,mao:1,arma:o.w}}
  if(v>.08)return{...andaM(o,a,v,dt,{id:o.modo}),topo:o.w&&o.arma!=='revolver'?1:0,mao:1,arma:o.w&&o.arma!=='revolver'?o.w:null,fim:o.w&&o.arma==='revolver'?poeArma:null};
  a.fs=0;if(D<6&&!o.oi&&!o.luta&&!o.sent&&D>1&&MOVI.greeting&&!o.w){o.oi=1;if(o.p%1<.6)o.gs={id:'greeting',t:.3,v:1.5,f:3.6}}if(D>25)o.oi=0;
@@ -40,15 +41,11 @@ function quemEu(a,dt){const P=S.eu,pu=PU,v=S.mont?0:EU.mv||0;ferV=null;soZ(EU);i
  if(SBI)return prog>0&&atual&&atual.t==='Rezar'?{id:'pray',t:a.at,k:4}:{id:a.at%26>15?'sitting-talking':'sitting-idle',t:a.at,k:4,dz:.27};
  if(CHAO_)return{id:CHAO_,t:a.at,k:4};
  // luta
- if(MI.on){const A=Arm(),k=S.arm.sel,W=AW[k];
+ if(MI.on){const k=S.arm.sel;
   if(FAV&&k==='faca')return{id:'knife-throw',t:FAV.t*1.05,k:14,fim:poeBranca};
-  const anL=!(MI.gs>0||k==='punho')?null:MI.lu>0&&v<2.4?andaM(EU,a,2.5,dt):v>.1?ladoM(a,v,dt):null;
-  if(k==='punho'){const per=anL&&anL.id?anL:null;if(MI.gs>0){const q=SOCO[MI.gn%3],D=MOVI[q[0]].d,g=MI.gs;return{id:q[0],t:D*(g<.46?lerp(.04,q[3],g/.46):lerp(q[3],.9,(g-.46)/.54)),k:18,per:q[0]==='kick-front'?null:per}}return{id:'punch-jab',t:.03+.025*sin(a.at*3.2),k:9,per}}
-  if(A.br){if(MI.gs>0){const [id,d0,ap]=A.duas?['chop-wood',.955,1]:MI.gn%5===0&&(MI.gt||0)<2?['sword-regular-combo',.42,.72]:GOLPM[MI.gt||0],D=MOVI[id].d;return{id,t:A.duas?((d0+MI.gs*.75)%1)*D:D*lerp(d0,ap,MI.gs),k:14,fim:poeBranca,per:anL&&anL.id?anL:null,pos:A.duas?maoCabo(-.2):null}}
-   if(v<.1)return MI.k<.95&&!A.duas?{id:'weapon-draw',t:MOVI['weapon-draw'].d*lerp(.35,.95,MI.k),k:14,fim:poeBranca}:{id:'idle-sword',t:a.at,fim:poeBranca,pos:A.duas?maoCabo(-.2):null,k:8};
-   return{...ladoM(a,v,dt),topo:1,mao:1,arma:W,k:8}}
-  if(MI.rec>0&&k==='revolver'&&v<.1)return{id:'pistol-reload',t:MOVI['pistol-reload'].d*(1-MI.rec/A.rec),fim:poeArma,k:10};
-  return{...(v>.1?ladoM(a,v,dt):{id:k==='revolver'?MI.co>.12?'pistol-shoot':'pistol-idle-aim':MI.co>.12?'rifle-fire':'rifle-idle',t:MI.co>.12?.2:a.at}),topo:1,mao:1,arma:W,k:8}}
+  if(k==='punho'){const ar=v>.1||MI.lu>0?{so:1,k,mira:1,yaw:wr(CAM.yaw-eu.rotation.y),pit:0,v:MI.lu>0?2.5:v,dir:MI.lu>0?0:wr(atan2(mvx,mvz)-eu.rotation.y)}:null;a.sk='';if(MI.gs>0){const q=SOCO[MI.gn%3],D=MOVI[q[0]].d,g=MI.gs;return{id:q[0],t:D*(g<.46?lerp(.04,q[3],g/.46):lerp(q[3],.9,(g-.46)/.54)),k:18,ar:q[0]==='kick-front'?null:ar}}return{id:'punch-jab',t:.03+.025*sin(a.at*3.2),k:9,ar}}
+  return armaEu(a,v,dt)}
+ {const d=guardaEu(a,v,dt);if(d)return d}
  if(GES&&v<.7){if(umaVez(GES,dt))return{id:GES.id,t:GES.t,k:GES.k||8,...(GES.d||{})};GES=null}else if(v>=.7)GES=null;
  // trabalho: enquanto o botão está apertado
  const fr=window.__fer||(prog>0&&atual&&atual.fer);
@@ -70,8 +67,6 @@ function quemEu(a,dt){const P=S.eu,pu=PU,v=S.mont?0:EU.mv||0;ferV=null;soZ(EU);i
  if(S.chuva>0&&!SL&&!DEN&&!dnI&&parT>4)return{id:'shiver',t:a.at*.6,k:3};
  return{id:parT>14&&floor(parT/9)%3===1?'idle-foldarms':'idle-a',t:a.at,k:6}}
 const abertaD=s=>!s.vasc||!emCasaC();
-// mirando: de lado, de costas ou de frente
-function ladoM(a,v,dt){const y=EU.myl||0,r=wr(atan2(mvx,mvz)-S.eu.r);if(S.mont)return{id:null};if(abs(r)>.85&&abs(r)<2.3){const id=r>0?'strafe-left':'strafe-right';return{id,t:passoM(a,id,v,dt,.95)*MOVI[id].d}}return andaM(EU,a,v,dt,{re:abs(r)>=2.3})}
 // lampião na mão enquanto anda: só o braço direito do movimento de segurar
 const lampB=a=>{const c=MOVI['idle-lantern'];if(!c)return;leMov(c,a.at,a.N);const I=IXA,G=a.G;for(const n of ['shoulder','upper_arm','forearm','hand','dedos','dedos2','polegar']){const i=I[n+'.R'];mulQ(G,i*4,G,PAA[i]*4,a.N,i*4)}const J=a.M.J,P=a.P;for(const n of ['upper_arm','forearm','hand','dedos','dedos2','polegar']){const i=I[n+'.R'],p=PAA[i];giraV(G,p*4,J[i*3]-J[p*3],J[i*3+1]-J[p*3+1],J[i*3+2]-J[p*3+2],v0A);for(let k=0;k<3;k++)P[i*3+k]=P[p*3+k]+v0A[k]}};
 // o que está na mão aparece junto com a pose
