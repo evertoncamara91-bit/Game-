@@ -57,8 +57,8 @@ Como organizar os três lugares (proposta minha, falta ele aprovar): é um cader
 | Qualquer lugar | offline | Mensagem, guardada até ele entrar |
 - Tocar no nome abre: Mensagem, Chamar para cá, Pôr no grupo, Desfazer amizade.
 - O jogo não para com o caderno aberto; por isso ele cobre só a direita, e o guia do personagem continua livre.
-- Recado durante o jogo: tira de papel no alto por 5 segundos; tocar abre a conversa.
-- Amizade e voz ficam separadas (hoje só vira amigo quem aceita conversar por voz).
+- Aviso durante o jogo (ajuste do dono, 31/12): tira pequena bem no alto, entre as necessidades e a cabecinha. Recado fica 5 segundos e tocar abre a conversa. Pedido fica 12 segundos com check e X; se passar, espera em Mensagens.
+- Pedido de amizade e de voz são UMA coisa só (dono, 31/12): deu check, vira amigo, a voz libera e a pessoa entra em Recentes se ainda não estava. No X, nada muda.
 - Mandar mensagem só para amigo. Pedido recusado não avisa quem pediu.
 
 O que precisa existir antes: servidor nosso e uma identidade por jogador que não suma com o navegador (conta com login). Sem isso não há mensagem para quem está offline, nem saber quem está online, nem lista que siga a pessoa em outro aparelho. Os correios públicos de hoje (`JJB`) não guardam nada com segurança.
