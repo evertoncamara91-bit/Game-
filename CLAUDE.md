@@ -154,6 +154,7 @@ Uma vez: `cd testes && npm install` e `pip install playwright pillow`. Servidor 
 - `testes/relacao.py`: 75 da relação de 29/12. `testes/roteiro.py [folha.jpg]`: 100, todo "Ir" do roteiro.
 - `testes/giz.py`: 9 conferências do giz de cera. O robô desenha devagar (meio segundo por quadro).
 - `testes/mapa.py`: 9 conferências do mapa.
+- `testes/menus.py`: 12, nenhum menu abre espremido. Em 30/12/2026 uma classe `.cp` criada no criador espremeu todos (`.cp` é o miolo do `#pn`): antes de criar classe nova no `papel.css`, conferir se o nome já existe.
 - `testes/imagem.py`: 21 conferências dos níveis da imagem.
 - `testes/some.py 80 3 /tmp`: compara fotos com e sem o corte do que não se vê, em lugares ao acaso; tem que dar "com diferença 0".
 - `testes/pt.py cenas.json saida.jpg`: fotos do jogo. `testes/vm.py`: fotos de modelos.
