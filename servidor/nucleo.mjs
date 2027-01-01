@@ -2,6 +2,7 @@
 // cofre  = { get(k), put(k,v), delete(k), list({prefix,startAfter,limit}) -> Map }   guarda para sempre
 // amb    = { contas(i), mundo(), lista(), sala(id), cfg }           as outras peças (cada uma pode estar em outra máquina: tudo aqui é assíncrono e vira JSON)
 // Trocar de empresa = escrever outro encaixe (veja node.mjs e cloudflare.mjs). Este arquivo não muda.
+import {confere} from './fiscal.mjs';
 export const PROTO=1,PARTES=64;
 export const CFG={porSala:20,porPalavra:20,bytes:14000,porSeg:60,quadro:125,perto:160,vida:90*864e5,parado:60000,save:900000,rascunho:4000,porVez:200,mundo:20000};
 const te=new TextEncoder,hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -52,7 +53,12 @@ export class Contas{
  // vira o dono do mundo com o código secreto que só existe na configuração do servidor
  async dono({token,cod,ip}){const q=await this.quem(token);if(!q)return erro('Entre na sua conta.',401);if(this.freio('d'+ip,5,36e5)||this.freio('d'+q.u,5,36e5))return erro('Muitas tentativas.',429);const C=this.cfg.codigoDono;if(!C||C.length<12||typeof cod!=='string'||!igual(await sha(cod.trim()),await sha(C)))return erro('Código errado.',401);const c=await this.c.get('u:'+q.u);await this.c.put('u:'+q.u,{...c,dono:1});return{st:200,dono:1}}
  // jogo salvo. r = de qual versão ele partiu: se outro aparelho salvou depois, avisa em vez de apagar
- async guarda({token,d,r,forca}){const q=await this.quem(token);if(!q)return erro('Entre na sua conta.',401);if(typeof d!=='string'||d.length>this.cfg.save)return erro('Jogo salvo grande demais.',413);if(this.freio('g'+q.u,30,6e4))return erro('Devagar.',429);const m=await this.c.get('gm:'+q.u)||{r:0};if(!forca&&m.r!==(r|0))return{st:409,erro:'Outro aparelho salvou depois.',r:m.r,t:m.t};await poeG(this.c,'g:'+q.u,d);const n={r:m.r+1,t:Date.now()};await this.c.put('gm:'+q.u,n);return{st:200,...n}}
+ guarda(b){return this.fila(()=>this.guarda_(b),'vg')}
+ async guarda_({token,d,r,forca}){const q=await this.quem(token);if(!q)return erro('Entre na sua conta.',401);if(typeof d!=='string'||d.length>this.cfg.save)return erro('Jogo salvo grande demais.',413);if(this.freio('g'+q.u,30,6e4))return erro('Devagar.',429);const m=await this.c.get('gm:'+q.u)||{r:0};if(!forca&&m.r!==(r|0))return{st:409,erro:'Outro aparelho salvou depois.',r:m.r,t:m.t};
+  // o fiscal (fiscal.mjs) compara com o último jogo que ele mesmo conferiu
+  const velho=m.r?await leG(this.c,'g:'+q.u):null,f=confere(velho,d,m.f,Date.now(),!m.f&&!!velho);if(f.corte||f.volta){const k='fa:'+q.u,l=await this.c.get(k)||[];l.push({t:Date.now(),corte:f.soma||0,volta:f.volta?1:0});await this.c.put(k,l.slice(-30));console.warn('fiscal',q.u,f.volta?'voltou':'cortou',Math.round(f.soma||0))}
+  if(f.volta)return{st:422,erro:f.volta,volta:1,r:m.r,d:velho};
+  await poeG(this.c,'g:'+q.u,f.d);const n={r:m.r+1,t:Date.now()};await this.c.put('gm:'+q.u,{...n,f:f.f});return{st:200,...n,...(f.corte?{corte:f.corte}:{})}}
  copia(o){return copia(this.c,this.cfg,o)}
  async busca({token}){const q=await this.quem(token);if(!q)return erro('Entre na sua conta.',401);const m=await this.c.get('gm:'+q.u);return{st:200,u:q.u,dono:q.dono,g:q.g,r:m?.r||0,t:m?.t||0,d:m?await leG(this.c,'g:'+q.u):null}}
 }
