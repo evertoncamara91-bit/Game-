@@ -1194,5 +1194,28 @@ rep("if(!DEN)prova(dt);","if(!DEN)prova();")
 rep("{x:AR.x,z:AR.z0+5,i:'barril',n:'Pista dos tambores'},","")
 rep("||naAr(X,Z,1)||(abs(X+26)","||(abs(X+26)")
 rep("||naAr(S1.x,S1.z);pof(",";pof(")
+# ===== armas da época (01/01/2027, aprovadas pelo dono): modelos e desenhos em polvora.js, danos em arsenal.js =====
+rep("\n// ===================== TERRENO =====================","\n"+open(P+'polvora.js').read()+"\n// ===================== TERRENO =====================")
+rep("cartucho:'Cartuchos'","cartucho:'Cargas de chumbo'")
+rep("sel:'revolver',p:{revolver:6,espingarda:2,carabina:7}}","sel:'revolver',np:1,p:{revolver:1,espingarda:1,carabina:1}}")
+rep("icW=k=>BRANCA[k]?","icW=k=>THUMB['w_'+k]&&!ARMA[k]?.punho?")
+rep("const n=min(A.cap-S.arm.p[k],S.inv[A.mun]);carregaM(k,n);S.arm.p[k]+=n;S.inv[A.mun]-=n;MI.rec=0}","const n=min(k==='revolver'?1:9,A.cap-S.arm.p[k],S.inv[A.mun]);carregaM(k,n);S.arm.p[k]+=n;S.inv[A.mun]-=n;MI.rec=0;if(k==='revolver'&&S.arm.p[k]<A.cap&&S.inv[A.mun]>0)recarrega()}")
+rep("if(A.br){golpe();return}if(MI.cd>0||MI.rec>0)return;","if(A.br){golpe();return}if(k==='revolver'&&MI.rec>0&&S.arm.p[k]>0&&MI.cd<=0)MI.rec=0;if(MI.cd>0||MI.rec>0)return;")
+rep("*(MI.rec>0?.8:1)*","*(MI.rec>0?.7:1)*")
+# fumaça de pólvora: grossa e demorada, sai igual para quem atira, para o bandido e para o amigo
+rep("function clarao(p,dx,dy,dz,e=1){","function clarao(p,dx,dy,dz,e=1){for(let i=0;i<7;i++)pof(p.x+dx*(.1+i*.13),p.y+dy*(.1+i*.13),p.z+dz*(.1+i*.13),dx*(1.3-i*.12)+(random()-.5)*.6,.2+random()*.3,dz*(1.3-i*.12)+(random()-.5)*.6,1.3+random()*.9,(.15+random()*.11)*e,0xd9d3c6);")
+# bandido: um tiro forte, depois se abriga e recarrega
+rep("n.ti=n.arma==='revolver'?1+floor(random()*3):1","n.ti=1")
+rep("if(n.t<0){n.e='mira';n.t=n.chefe","if(n.t<0&&!(n.rc>0)){n.e='mira';n.t=n.chefe")
+rep("n.luta=max(0,n.luta-dt);let va=0","n.rc=max(0,(n.rc||0)-dt);n.luta=max(0,n.luta-dt);let va=0")
+rep("tiroB(n,D);n.ti--}","tiroB(n,D);n.ti--;n.rc=n.rl=n.chefe?4:4.5}")
+rep("levaTiro(n.arma==='revolver'?9+random()*5:cl(30-D,8,24),n)","levaTiro(n.arma==='revolver'?17+random()*8:cl(42-D*1.5,8,32),n)")
+# quem acabou de atirar recarrega de pé: é a hora de acertar. E mira um pouco mais demorado, para dar tempo de ver
+rep("ag=n.cb?1:0;","ag=n.cb&&!(n.rc>.8)?1:0;")
+rep("n.t=n.chefe?.95:.75+random()*.35","n.t=n.chefe?1.2:1.15+random()*.45")
+# textos do estande
+rep("aviso('As quatro armas são suas. Mire nas garrafas, ou use a luneta nas chapas lá na serra!',4)","aviso('As quatro armas são suas. Uma longa vai nas costas, as outras ficam no armeiro. Mire nas garrafas!',5)")
+rep("Ache cada um pela luneta.","Ache cada um e mire com calma: é um tiro por vez.");rep("[/tiro longo/,'luneta']","[/tiro longo/,'mirar']")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,nPis,PISX,compraW_:compraW,poeW_:poeW,retiraW_:retiraW,")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])

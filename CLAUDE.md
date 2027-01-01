@@ -87,10 +87,11 @@ Ordem: `python3 fonte/arte/porto.py` e `python3 fonte/arte/frota.py --semcavalo`
 - `#debug` no fim do endereço libera `window.__g`; `window.__para=true` e `__g.quadro(dt)` avançam o jogo à mão.
 
 ## Números combinados
-- Armas: 2 grandes nas costas, 3 pequenas na cintura, 3 na mochila.
+- Armas de fogo (01/01/2027): pistola, bacamarte, mosquete e mosquete longo, um tiro cada. Sem revólver, sem cartucho, sem luneta. Por dentro os nomes continuam `revolver`, `espingarda`, `carabina`, `precisao` (trocar apagaria arma de quem joga).
+- Levar: 1 grande nas costas (nenhuma na mochila), 3 pequenas na cintura (até 3 pistolas), 3 na mochila. O que sobra fica no armeiro.
 - Munição comprada é nova, a de bandido é velha, e envelhece por dia. Velha: alcance, força e precisão menores, e às vezes falha.
 - Ajuda da mira: leve de fábrica, só perto do alvo, nunca contra o dedo. Ajuste na roleta.
-- A cavalo a precisão piora com a velocidade. A sniper atira montada, sem a luneta.
+- A cavalo a precisão piora com a velocidade.
 
 ## Próximo da fila
 Falta das páginas: mapa grande (tamanho ainda sem resposta do dono), carroceiros e navios mercantes, contrabando com tempo e vela negra, negócio próprio, fogo de bordo, músicas (ele manda os arquivos), limite de peso para carregar, online. Também: laço e pistola.

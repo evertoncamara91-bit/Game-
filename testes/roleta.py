@@ -1,6 +1,6 @@
 import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from pt import *
-PRE="g.comeca();for(const k of ['carabina','marreta','cutelo','sabre','espingarda','faca'])g.poeW(k);S.arm.d={revolver:62,carabina:88,marreta:22,cutelo:0,sabre:45,espingarda:100};S.arm.p.carabina=7;S.arm.q.cartucho=.4;S.inv.cartucho=9;S.arm.pq.espingarda=.4;S.eu.x=4;S.eu.z=196;g.CAM.yaw=.4;"
+PRE="g.comeca();for(const k of ['carabina','marreta','cutelo','sabre','espingarda','faca'])g.poeW(k);S.arm.moc=['faca'];S.arm.np=1;S.arm.d={revolver:62,carabina:88,marreta:22,cutelo:0,sabre:45,espingarda:100};S.arm.p.carabina=1;S.arm.q.cartucho=.4;S.inv.cartucho=9;S.arm.pq.espingarda=.4;S.eu.x=4;S.eu.z=196;g.CAM.yaw=.4;"
 async def main():
     async with async_playwright() as p:
         b,pg,errs=await abre(p)
@@ -13,7 +13,7 @@ async def main():
         await pg.touchscreen.tap(*C['cutelo']);print('quebrada nao pega',await ev(st))
         await pg.touchscreen.tap(*C['sabre']);print('sabre',await ev("q(20);"+st))
         await pg.tap('#troca');await pg.wait_for_timeout(200);print('troca abre',await ev(st))
-        await pg.touchscreen.tap(*C['espingarda']);print('mochila->mao',await ev(st));await ev("q(40)")
+        await pg.touchscreen.tap(*C['faca']);print('mochila->mao',await ev(st));await ev("q(40)")
         await pg.tap('#troca');await pg.wait_for_timeout(200);await pg.tap('#rima');await pg.wait_for_timeout(100);print('ima',await ev("return [S.ima,g.RO.on]"));await pg.tap('#rima');await pg.tap('#rima');await pg.tap('#rcen');print('guardou',await ev("q(5);"+st))
         await pg.tap('#arma');await pg.touchscreen.tap(30,200);print('fora fecha',await ev(st))
         # segurar, arrastar e soltar
@@ -27,6 +27,11 @@ async def main():
         await ev("S.arm.tem=['faca','espada','alfanje','precisao','machadob'];S.arm.sel='faca';S.eu.x=8;S.eu.z=196;q(3);g.CAM.yaw=S.eu.r+.6;q(40)");await foto(3)
         # reabrir com jogo antigo: 7 armas todas em tem
         await ev("S.arm={tem:['revolver','espingarda','carabina','precisao','sabre','faca','espada','cutelo','marreta','alfanje'],sel:'sabre',p:{revolver:6}};delete S.ima;g.salvar()")
-        await pg.reload();await pg.wait_for_function("window.pronto===true",timeout=90000);print('jogo antigo',await ev("g.comeca();q(5);return [S.arm,S.ima]"))
+        await pg.reload();await pg.wait_for_function("window.pronto===true",timeout=90000);print('jogo antigo',await ev("g.comeca();S.inv.bala=0;q(5);return [S.arm,S.ima]"))
+        # 01/01/2027: uma longa só nas costas, nenhuma na mochila, nada se perde, bala que sobra volta
+        r=await ev("const L=['espingarda','carabina','precisao','machadob','marreta'],a=S.arm,t=[...a.tem,...a.moc,...a.bau];return [a.tem.filter(k=>L.includes(k)).length,a.moc.filter(k=>L.includes(k)).length,t.length,new Set(t).size,a.p.revolver,S.inv.bala,[...document.querySelectorAll('body *')].some(e=>/uma arma longa nas costas/.test(e.textContent))]")
+        assert r==[1,0,10,10,1,5,True],r
+        r=await ev("const a=S.arm;a.tem=['revolver','carabina','sabre'];a.moc=[];a.bau=['precisao'];a.np=1;a.p={revolver:1,carabina:1};const o=[];g.retiraW_('precisao');o.push(a.tem.join(),a.bau.join());S.din=100;g.compraW_('+pis');g.compraW_('+pis');g.compraW_('+pis');o.push(a.np,S.din,g.nPis());q(2);o.push(g.PISX.filter(m=>m.visible).length);a.p.revolver=0;S.inv.bala=9;a.sel='revolver';g.CAM.yaw=2;if(!M.on)g.sacar();q(20);g.recarrega();q(260);o.push(a.p.revolver,S.inv.bala);M.fogo=true;q(2);M.fogo=false;q(25);M.fogo=true;q(2);M.fogo=false;q(3);o.push(a.p.revolver);return o");print('uma longa e mais pistolas',r)
+        assert r==['revolver,precisao,sabre','carabina',3,10,2,1,2,7,0],r
         L=[Image.open(f'/tmp/w{i}.png').convert('RGB') for i in range(4)];w,h=L[0].size;o=Image.new('RGB',(w*2,h*2));[o.paste(m,(i%2*w,i//2*h)) for i,m in enumerate(L)];o.save('/tmp/r2.jpg',quality=88);print(errs);await b.close()
 asyncio.run(main())

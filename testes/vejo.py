@@ -33,7 +33,11 @@ async def main():
             for _ in range(12):
                 await a.evaluate("q(1,.016)");await a.wait_for_timeout(25);m=max(m,await b.evaluate("()=>{let m=0;for(let i=0;i<4;i++){q(1,.016);m=Math.max(m,[...__g.JPS.values()][0].o.av.ar.co)}return m}"))
             ok('vê o coice do tiro',m>.3,round(m,2))
-            await a.evaluate("()=>{__g.S.arm.p.carabina=1;dispatchEvent(new KeyboardEvent('keydown',{code:'KeyR'}));dispatchEvent(new KeyboardEvent('keyup',{code:'KeyR'}))}");L=await anda(12);ok('vê recarregar',max(v['rec'] for _,v in L)>.3,[max(v['rec'] for _,v in L)])
+            await a.evaluate("()=>{__g.S.arm.p.carabina=0;dispatchEvent(new KeyboardEvent('keydown',{code:'KeyR'}));dispatchEvent(new KeyboardEvent('keyup',{code:'KeyR'}))}");L=await anda(45);ok('vê recarregar',max(v['rec'] for _,v in L)>.3,[max(v['rec'] for _,v in L)])
+            # costas e cintura (01/01/2027): uma longa e as pistolas a mais aparecem para o outro, e somem quando vão para a mão
+            V="()=>[...__g.JPS.values()][0].vm.map(m=>[m.parent===[...__g.JPS.values()][0].o.b?'t':'q',...m.position.toArray().map(v=>+v.toFixed(2))].join())"
+            await a.evaluate("()=>{lugar();const g=__g,S=g.S;if(g.MI.on)g.guarda();S.arm.tem=['revolver','precisao','faca'];S.arm.moc=[];S.arm.np=3;S.arm.sel='precisao'}");await anda(25);v=await b.evaluate(V);c=await a.evaluate("()=>__g.PISX.filter(m=>m.visible).length");ok('vê a longa, a faca e as pistolas guardadas',len(v)==4 and c==1,v)
+            await a.evaluate("()=>{__g.sacar()}");await anda(25);w=await b.evaluate(V);ok('a longa sai das costas ao ir para a mão',len(w)==3,w);await a.evaluate("()=>{__g.guarda()}");await anda(20)
             for k in('espada','machadob'):
                 await poe(k);await anda(10);await a.evaluate("()=>{__g.MI.cd=0;__g.golpe()}");L=await anda(14);ok('vê o golpe de '+k,max(v['gs'] for _,v in L)>.3,round(max(v['gs'] for _,v in L),2))
             await a.evaluate("()=>{__g.guarda()}");L=await anda(12);ok('vê guardar a arma',L[-1][1]['w']=='',L[-1][1]['w'])

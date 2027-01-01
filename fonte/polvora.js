@@ -1,6 +1,7 @@
-// PROTÓTIPO (01/01/2027), fora do jogo: pistola, bacamarte, mosquete e mosquete longo de pederneira.
+// ===================== ARMAS DA ÉPOCA (01/01/2027, aprovadas pelo dono): pistola, bacamarte, mosquete e mosquete longo de pederneira =====================
+// Por dentro continuam se chamando revolver, espingarda, carabina e precisao: trocar o nome apagaria a arma de quem já joga e quebraria a sala.
 // Cano em +z, mão em (0,-.06,-.03), lado direito em -x, igual às armas de hoje. Devolve geometria com cor, para o material do jogo.
-export function armasEpoca(T){
+function armasEpoca(T){
  const MAD=0x8d5029,MADE=0x5b301a,MADC=0xa9683a,ACO=0x8f979d,FER=0x555b63,LAT=0xdba43c,PED=0x2f2b2b,COR=0xcaa777,c=new T.Color();
  const pinta=(g,cor)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position')g.deleteAttribute(k);const n=g.attributes.position.count,a=new Float32Array(n*3);c.setHex(cor);for(let i=0;i<n;i++)a.set([c.r,c.g,c.b],i*3);g.setAttribute('color',new T.BufferAttribute(a,3));g.computeVertexNormals();return g};
  const junta=L=>{const n=L.reduce((s,g)=>s+g.attributes.position.count,0),g=new T.BufferGeometry();for(const k of ['position','color','normal']){const a=new Float32Array(n*3);let o=0;for(const m of L){a.set(m.attributes[k].array,o);o+=m.attributes[k].array.length}g.setAttribute(k,new T.BufferAttribute(a,3))}return g};
@@ -55,3 +56,11 @@ export function armasEpoca(T){
   perfil([[-.27,.004],[-.18,.006],[-.13,-.01],[-.18,-.036],[-.27,-.04]],.022,MADE,{b:.006,x:.024,n:18}),
   ...fecho(-.024,.03,.034,1.1,FER),...guarda(0,-.006,1.12)]);
  return A}
+{const A=armasEpoca(THREE);for(const [k,n] of [['revolver','pistola'],['espingarda','bacamarte'],['carabina','mosquete'],['precisao','longo']]){const g=A[n];g.userData={k,l:0,nl:1};GEO[k]=g}}
+// desenhos dos botões: pistola, bacamarte, mosquete, chumbo e polvorinho (recarregar)
+const ICPV={revolver:'M92 196h300v-16h42v62H300l-96 12c-14 4-22 14-30 32l-50 112c-8 18-26 22-44 14l-22-10c-16-8-20-24-12-42l62-130c-14-6-24-16-16-34zM150 190c-26-24-22-62 12-72h48v24h-36c-14 6-12 24 6 36v12zM214 190l12-52h20l-8 52z',
+ espingarda:'M14 262l96-24 60-34h170l104-52h30v148h-30l-104-46h-96l-60 26-170 84zM176 200c-22-20-18-52 10-60h40v20h-30c-10 6-10 20 6 30v10zM232 200l10-42h18l-8 42z',
+ carabina:'M10 268l112-22 46-26h322v24H330v16H224l-46 18-168 72zM170 216c-20-18-16-46 8-54h36v18h-26c-10 6-8 18 6 26v10zM222 216l8-38h16l-6 38z',
+ cartucho:'M256 92a62 62 0 1 1 0 124 62 62 0 0 1 0-124zM168 236a62 62 0 1 1 0 124 62 62 0 0 1 0-124zM344 236a62 62 0 1 1 0 124 62 62 0 0 1 0-124z',
+ bala:'M256 128a128 128 0 1 1 0 256 128 128 0 0 1 0-256zm-46 48a66 66 0 0 0-38 62h26c2-20 12-32 28-38z',
+ tambor:'M56 96l74-30c6 126 74 214 208 250l-20 66C150 352 56 244 56 96zM360 322l44 12-18 62-44-12zM424 346l36 10-6 24-36-10z'};ICPV.precisao=ICPV.carabina;Object.assign(IC,ICPV);
