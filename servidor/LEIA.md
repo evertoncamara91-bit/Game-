@@ -20,4 +20,4 @@ Limite deste encaixe: uma máquina só. O da Cloudflare já divide as salas e as
 4. Trocar a linha de `fonte/servidor.json` e tirar o `CODIGO_COPIA` dos dois. Sem ele a cópia não existe.
 
 ## Testes
-`node teste.mjs node`, `node teste.mjs cloudflare` (44 cada), `node teste-google.mjs node|cloudflare` (24 cada), `node teste-copia.mjs` (mudança de um para o outro) e `../testes/servidor.py` (25, jogo com jogadores).
+`node teste.mjs node`, `node teste.mjs cloudflare` (44 cada), `node teste-google.mjs node|cloudflare` (24 cada), `node teste-fiscal.mjs` (14), `node teste-copia.mjs` (mudança de um para o outro) e `../testes/servidor.py` (25, jogo com jogadores).

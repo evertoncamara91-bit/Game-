@@ -20,6 +20,8 @@ const LEVA=['mare_v1','mare_ami','mare_jid','mare_chv'];
 const juntaSv=()=>{const o={};for(const k of LEVA){const v=localStorage.getItem(k);if(v!=null)o[k]=v}return JSON.stringify(o)};
 function trazSv(d){let o;try{o=JSON.parse(d)}catch(e){return false}if(typeof o?.mare_v1!=='string')return false;try{JSON.parse(o.mare_v1)}catch(e){return false}window.TRS=1;for(const k of LEVA)if(typeof o[k]==='string')localStorage.setItem(k,o[k]);return true}
 async function mandaSv(forca,op){if(!SRV||!CTU.token||CTV.vai||CTV.esc||window.TRS)return;const d=juntaSv();if(!forca&&d===CTV.ult)return;CTV.vai=1;const r=await svP('guarda',{token:CTU.token,d,r:CTU.r|0,forca},op);CTV.vai=0;
+ if(r.st===422&&r.volta&&r.d){if(trazSv(r.d)){CTU.r=r.r;guardaCt();try{sessionStorage.setItem('mare_fv','1')}catch(e){}location.reload()}return}
+ if(r.corte){for(const k of['din','bco','sujo'])if(r.corte[k]>0)S[k]=max(0,(S[k]||0)-r.corte[k]);salvar();aviso('O servidor corrigiu o seu dinheiro.',5)}
  if(r.st===200){CTU.r=r.r;CTU.q=Date.now();CTV.ult=d;CTV.ms='';guardaCt()}else if(r.st===409){const b=await svP('busca',{token:CTU.token});if(b.st===200){CTV.esc=b;aviso('Seu jogo mudou em outro aparelho. Escolha em Ajustes, na aba Conta.',6)}}else if(r.st===401){CTU.token='';guardaCt()}else if(r.erro)CTV.ms=r.erro;desF()}
 // entrou na conta: traz o jogo dela, manda o daqui, ou pergunta se existem os dois
 async function depoisSv(novo){const b=novo?{st:200,r:0,d:null}:await svP('busca',{token:CTU.token});if(b.st!==200){CTV.ms=b.erro;return desF()}CTU.dono=b.dono||0;const meu=temSave||rodando;if(!b.d){CTU.r=b.r;guardaCt();if(meu){salvar();await mandaSv(1)}}else if(!meu){if(trazSv(b.d)){CTU.r=b.r;guardaCt();location.reload();return}}else CTV.esc=b;religaSv();desF()}
@@ -43,6 +45,7 @@ if(SRV&&JJON){ICF.co='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
  Object.assign(FF,{ctgo:irG,ctsen:()=>{CTV.sen=!CTV.sen;CTV.op='entra';CTV.ms='';desF(1)},ctop:k=>{CTV.op=k;CTV.ms='';desF(1)},ctrec:()=>{CTV.rec='';desF(1)},ctsai:async()=>{if(rodando)salvar();await mandaSv();svP('sai',{token:CTU.token});for(const k of Object.keys(CTU))delete CTU[k];guardaCt();CTV.ult='';MUND.dono=false;tiraRa();religaSv();desF(1)},
   ctesc:async k=>{const b=CTV.esc;CTV.esc=null;if(k==='c'){if(trazSv(b.d)){CTU.r=b.r;guardaCt();location.reload()}else{CTV.ms='Esse jogo salvo está com defeito.';desF(1)}}else{CTU.r=b.r;guardaCt();if(rodando)salvar();await mandaSv(1);desF(1)}}});
  cadr.addEventListener('submit',e=>{if(!e.target.dataset.ct)return;e.preventDefault();e.stopImmediatePropagation();contaSv(e.target)},true);
+ try{if(sessionStorage.getItem('mare_fv')){sessionStorage.removeItem('mare_fv');setTimeout(()=>aviso('O servidor não aceitou o último trecho e voltou o jogo ao ponto conferido.',8),6000)}}catch(e){}
  setInterval(()=>{if(rodando&&!document.hidden)mandaSv()},45000);document.addEventListener('visibilitychange',()=>{if(document.hidden&&rodando){salvar();mandaSv(0,juntaSv().length<50000?{keepalive:true}:{})}});
  svP('vivo').then(r=>{if(r.google){CTV.g=1;desF()}});voltaG();
  // abriu o jogo já com conta: se outro aparelho jogou depois, traz antes de começar
