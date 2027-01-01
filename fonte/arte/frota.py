@@ -131,7 +131,7 @@ def carrascoP(m,x,y,z,e):   # pedido do dono: mão estendida para a frente, com 
     for k in range(4):
         d=-.3+.19*k; T(G(d,.16,-.24),G(d,.2,.12),.15,OSSO); T(G(d,.2,.12),G(d,-.13,.17),.14,OSSO); T(G(d,-.13,.17),G(d,-.18,-.1),.12,OSSO); p.ico(.095,G(d,.2,.13),OSSO,0)   # dedos fechados
     T(G(.36,.05,-.25),G(.3,.26,.02),.14,OSSO); T(G(.3,.26,.02),G(.02,.27,.16),.13,OSSO)   # polegar
-    N=9; L=3.0; Q=[]
+    N=9; L=2.55; Q=[]
     for i in range(N+1): t=i/N; w=.2+.07*sin(t*pi*.8); w=w if t<.8 else w*(1-t)/.2; h=.62*t*t; Q.append((G(.52+L*t,h+w*(1 if t<.8 else .9)),G(.52+L*t,h-w),G(.52+L*t,h-w*.35)))
     def q4(a,b,c,d,k,inv):
         t=[V(a),V(b),V(c),V(d)]; t=t[::-1] if inv else t
@@ -153,7 +153,7 @@ def corvo(m):
     preto(m,(1.3,2.75,1.75)); corvoP(m,0,3.2,13.0,1.45)
 def carrasco(m):
     c=CSC['carrasco']; navioP(m,c); escotilha(m,1.5,2.8,2.2,1.8); [m.ico(.15,(x*.32-.6,1.5+.15+.24*(y),1.1+.28*(z)),0x2a2a30,0) for y in (0,1) for x in range(5-y) for z in range(2-y)]; corda(m,(-1.0,2.25,10.6)); barril_(m,(.95,1.5,8.6),.8)
-    preto(m,(1.5,3.3,2.25)); espinhos(m,'carrasco',15); carrascoP(m,0,3.1,13.9,1.15)
+    preto(m,(1.5,3.3,2.25)); espinhos(m,'carrasco',15); carrascoP(m,0,3.25,13.75,.78)
     for s in (-1,1): junta(m,(lambda p:(p.ico(.3,(0,0,0),OSSO,1),p.caixa((.3,.2,.26),(0,-.28,.06),OSSO,bis=.03),[p.ico(.09,(q*.12,.02,.25),0x121113,0) for q in (-1,1)],p)[-1])(Mod()),(s*(ip(-7,c['B'])*.94),4.75,-7.0),0,0,0,1)
 def caravela(m): navioP(m,CSC['caravela']); escotilha(m,1.0,-1.6,1.7,1.4); barril_(m,(1.35,1.0,4.6),.75); barril_(m,(-1.4,1.0,4.5),.7); corda(m,(.6,1.35,6.4)); m.ico(.34,(0,3.55,8.85),0xe9b93f,0)
 def nau(m):
