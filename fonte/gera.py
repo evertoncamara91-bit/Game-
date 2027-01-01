@@ -1183,5 +1183,16 @@ rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return M
 rep("carregaMov();\nconst TAPA=",open(P+'pirata.js').read()+"carregaMov();\nconst TAPA=")
 rep("acoesJ(A,ad);if(P.z>205","acoesJ(A,ad);acoesPr(A,ad);piraC(A);if(P.z>205")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,piraC_:piraC,limR_:limR,ILM_:v=>{ILM=v},assinaP,deixaP,trocaRp,visPir,prancha,custoPd,telaBd,minBn,clicaPr,TRNP,HAST,get ILP(){return ILP},set ILP(v){ILP=v},get VOTO(){return VOTO},get VOTA(){return VOTA},")
+# ===== pista dos três tambores: SAIU a pedido do dono (01/01/2027). O placar #pista fica, é do jóquei; `naAr` fica só para as árvores não mudarem de lugar =====
+def corta(ini,fim,novo=''):
+    global s
+    assert s.count(ini)==1 and s.count(fim)==1,(s.count(ini),s.count(fim),ini[:60]); i=s.index(ini);j=s.index(fim,i); s=s[:i]+novo+s[j:]
+corta("// quadrado da prova dos três tambores","const PV={on:false")
+corta("const tmp=t=>t.toFixed(2)","const port=new THREE.Group();port.position.set(PG[0]","function prova(){if(JC.e)return;$('pista').hidden=true;document.body.classList.remove('prova')}\n")
+corta(",\n ...[0,1,2,3].flatMap(i=>[AR.x0,AR.x1]","],SPG=[[PG[0],CU.z1]")
+rep("if(!DEN)prova(dt);","if(!DEN)prova();")
+rep("{x:AR.x,z:AR.z0+5,i:'barril',n:'Pista dos tambores'},","")
+rep("||naAr(X,Z,1)||(abs(X+26)","||(abs(X+26)")
+rep("||naAr(S1.x,S1.z);pof(",";pof(")
 open(R_+'index.html','w').write(s);print('ok',len(s))
 m=re.search(r'<script type="module">(.*?)</script>',s,re.S);open('/tmp/chkp.mjs','w').write('\n'*s[:m.start(1)].count('\n')+m[1])
