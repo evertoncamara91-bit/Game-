@@ -100,3 +100,14 @@ Feito assim até ele decidir: quando alguém do grupo muda de sala, os outros re
 - Plano, pesquisa e números de dano e água para o dono aprovar: https://claude.ai/artifact/2wduSxNYtxRCJNsFPRaUQM . Ler antes de mexer em pirata, dano ou água.
 - Já no jogo: Corvo, Carrasco, virar pirata, bandeira, voto, prancha e perdão. O que falta está em `notas/lugares.md` (Pirata) e `notas/mar.md`.
 - Sem pacto de sangue.
+
+## Construir em peças e RAID (01/01/2027, em conversa com o dono, nada feito no jogo)
+Decidido pelo dono: construir no estilo DayZ (fantasma da peça, pôr o material, martelar no final). RAID só com o dono da casa online E em horário marcado, as duas coisas juntas.
+Sugerido por mim, falta ele confirmar:
+- 6 peças: chão, parede, parede com porta, janela, escada, telhado. Três níveis na mesma peça: madeira, reforçada, pedra.
+- Cidade e lojas não se constrói nem se destrói. Ruínas e casas abandonadas a pessoa ocupa e aumenta. Terreno livre, do zero.
+- Bandeira marca o dono: só ele e o bando constroem em volta. Uma por jogador, até 60 peças, cai depois de 10 dias sem visita.
+- Peça boa (fechadura, dobradiça, vidro, prego) só no loot: cidades, naufrágios e ilha. Comprar o terreno no banco dá proteção.
+- Dinamite rara: madeira cai com 1, reforçada com 2, pedra com 4. O ladrão leva parte do baú, nunca tudo. Barulho avisa quem está perto.
+- Quem sai do jogo com a RAID começada continua em RAID até o fim do tempo. Quem foge do horário por 7 dias perde a proteção da bandeira.
+- Ordem: peças e bandeira, ruínas, login do Google valendo, RAID por último (o servidor manda em tudo).
