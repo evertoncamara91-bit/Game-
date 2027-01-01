@@ -568,7 +568,7 @@ function peca(ps,pai=scene){const m=new THREE.Mesh(geo(ps),MAT);m.castShadow=m.r
 
 // ===================== MODELOS (feitos no Blender, ver arte/modelos.py) =====================
 const b64=t=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-const ART=await(async()=>{const r=await fetch('modelos.json');if(!r.ok)throw new Error('modelos '+r.status);const tot=2604556,rd=r.body.getReader(),ch=[];let n=0;
+const ART=await(async()=>{const r=await fetch('modelos.json');if(!r.ok)throw new Error('modelos '+r.status);const tot=2602600,rd=r.body.getReader(),ch=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('go').textContent='Montando o porto… '+min(99,floor(n/tot*100))+'%'}
   // aparelho antigo sem descompressão no navegador: usa o arquivo completo
   if(typeof DecompressionStream==='undefined'){const q=await fetch('arte.json');if(!q.ok)throw new Error('modelos '+q.status);return q.json()}
@@ -2443,7 +2443,7 @@ function imaW(dt,b,m,o){const I=imaS();if(!b||!TOQUE||MI.L||m>I.cone||!(MI.mx>0|
 // ---------- armas à mostra no corpo: duas cruzadas nas costas, lâminas na cintura
 const COSW={espingarda:costas[0],carabina:costas[1],precisao:costas[2],machadob:CINT.machadob,marreta:CINT.marreta};for(const k in COSW){const m=COSW[k],P=[m.position.clone(),m.position.clone()],Q=[m.quaternion.clone()],b=BRANCA[k];P[1].x*=-1;P[1].z-=.055;Q[1]=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V3(0,0,1),b?new V3(.45,.89,0):new V3(.83,.55,0),b?new V3(-.89,.45,0):new V3(-.55,.83,0)));/* as duas para o ombro esquerdo: o lado direito é o da mira (dono, 31/12/2026) */m.po=b?[[P[1].clone().add(new V3(0,0,.055)),P[1]],[Q[1],Q[1]]]:[[P[0],P[0].clone().add(new V3(.062,-.041,-.05))],[Q[0],Q[0]]]}
 const CINP=[[.222,.02,.05,PI+.62,0,.05],[.2,.05,-.17,new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V3(0,0,1),new V3(-.6,.8,0),new V3(-.8,-.6,0)))],[-.222,.02,.05,PI+.62,0,-.05]];
-function vesteW(sel){for(const k in COSW)COSW[k].visible=false;for(const k in CINT)CINT[k].visible=false;let g=0,p=0;for(const k of S.arm.tem){const mao=MI.on&&k===sel;if(LONGA[k]){const i=g++,m=COSW[k];if(i>1)continue;m.position.copy(m.po[0][i]);m.quaternion.copy(m.po[1][i]);m.visible=!mao}else if(BRANCA[k]){const c=CINP[p++],m=CINT[k];if(!c)continue;m.position.set(c[0],c[1],c[2]);c[3].isQuaternion?m.quaternion.copy(c[3]):m.rotation.set(c[3],c[4],c[5]);m.visible=!mao}}}
+function vesteW(sel){for(const k in COSW)COSW[k].visible=false;for(const k in CINT)CINT[k].visible=false;let g=0,p=0;for(const k of S.arm.tem){const mao=MI.on&&k===sel;if(LONGA[k]){const i=g++,m=COSW[k];if(i>1)continue;m.position.copy(m.po[0][i]);m.quaternion.copy(m.po[1][i]);m.visible=!mao}else if(BRANCA[k]){const c=CINP[p++],m=CINT[k];if(!c)continue;m.position.set(c[0],c[1],c[2]);c[3].isQuaternion?m.quaternion.copy(c[3]):/^(sabre|alfanje|cutelo|faca)$/.test(k)?m.rotation.set(c[3],PI,-c[5]):m.rotation.set(c[3],c[4],c[5]);/* fio para a frente e para baixo, ponta virando para trás */m.visible=!mao}}}
 // ---------- roleta
 const RO={on:false,h:null,id:null},roda=document.createElement('div');roda.id='roda';roda.className='hud';roda.hidden=true;$('tela').appendChild(roda);
 const casasW=()=>{const a=S.arm,g=a.tem.filter(k=>LONGA[k]),p=a.tem.filter(k=>!LONGA[k]),m=a.moc;return[g[0],g[1],p[0],p[1],p[2],'punho',m[0],m[1],m[2]]};
