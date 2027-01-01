@@ -124,3 +124,7 @@ Sugerido por mim, falta ele confirmar:
 
 ## Marinha (conversa de 01/01/2027, falta o dono confirmar)
 - Sugerido: uma força só, a Marinha, no mar e em terra, no lugar de polícia; a classe "polícia" viraria Marinha. Não entra em Nassau nem no submundo.
+- **Classes (conversa de 01/01/2027).** A bordo: marujo, soldado, oficial. Em terra: vigia, soldado, Capitão do Porto. Sem xerife.
+- **Pedido do dono:** em terra patrulham em grupo, sortidos e também sozinhos, com arma diferente para cada classe.
+- Sugestão de armas, falta o sim dele (só as armas que já existem no jogo): vigia = porrete e apito, às vezes pistola; soldado = mosquete e cutelo, ou bacamarte e cutelo; Capitão do Porto = espada fina e duas pistolas; marujo = machadinha ou cutelo; oficial = espada fina e pistola.
+- Sugestão de patrulhas: sozinho (vigia ou soldado), dupla, ronda mista de 3 a 4, caçada de 5 a 6 com o Capitão. Sorteio, rota, arma e prisão iguais para todos na sala: manda o chefe da sala, e quem entra no meio recebe a patrulha como está. Interior quase vazio; nada em Nassau nem no submundo.
