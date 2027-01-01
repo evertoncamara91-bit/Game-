@@ -117,31 +117,48 @@ def espinhos(m,k,n,passo=1.0):   # ferros na borda, para ninguém abordar
 def curva(m,pts,r0,r1,cor):
     n=len(pts)-1
     for i in range(n): a,b=r0+(r1-r0)*i/n,r0+(r1-r0)*(i+1)/n; viga(m,pts[i],pts[i+1],a*2,a*2,cor)
-def carrascoP(m,x,y,z,e):   # pedido do dono: mão estendida para a frente, com a espada cruzada para a esquerda (bombordo = +x)
-    PT,PR,VM,AC,FE,OU,CB=0x1b1a1c,0x232224,0x7a1f1b,0xd6d9dc,0x9aa0a6,0xc9973a,0x3a2a22; p=Mod(); T=lambda a,b,r,c:viga(p,a,b,r,r,c)
-    p.loft([((0,-.75,-1.5),.3,.34,.2),((0,-.4,-.9),.44,.46,.2),((0,-.12,-.3),.5,.5,.15),((0,.02,.12),.56,.56,.1)],PT,9,(1,0))   # manga larga saindo da roda de proa
-    p.loft([((0,.02,.1),.6,.6,.1),((0,.07,.34),.62,.62,.1)],VM,9,(0,0)); p.loft([((0,.07,.34),.62,.62,.1),((0,.03,.08),.3,.3,.1)],0x0c0b0d,9,(0,1))   # punho vermelho virado
-    for k in range(5): a=-.9+.45*k; viga(p,(sin(a)*.5,-.1-cos(a)*.42,.1),(sin(a)*.62,-.55-cos(a)*.5,-.75),.05,.26,PT if k%2 else PR)   # barra rasgada ao vento
-    for s in (-1,1): T((s*.13,.05,.1),(s*.1,.26,.98),.15,OSSO); p.ico(.12,(s*.1,.26,.98),OSSO,0)   # os dois ossos do braço
-    p.caixa((.5,.4,.3),(0,.34,1.2),OSSO,(-.2,0,0),.07)
-    # eixo do cabo: atravessa a palma, sobe para a esquerda
-    A=.42; u=(cos(A),sin(A)); G=lambda d,h=0,f=0:(u[0]*d-u[1]*h,.42+u[1]*d+u[0]*h,1.5+f)
-    T(G(-.52),G(.46),.17,CB); p.ico(.14,G(-.6),OU,0); p.caixa((.1,.62,.3),G(.48),OU,(0,0,A),.03)   # cabo, pomo, guarda
-    q=[G(.48,-.28),G(.2,-.42,.1),G(-.2,-.42,.1),G(-.55,-.12)]; [T(q[i],q[i+1],.07,OU) for i in range(3)]   # arco que protege os dedos
-    for k in range(4):
-        d=-.3+.19*k; T(G(d,.16,-.24),G(d,.2,.12),.15,OSSO); T(G(d,.2,.12),G(d,-.13,.17),.14,OSSO); T(G(d,-.13,.17),G(d,-.18,-.1),.12,OSSO); p.ico(.095,G(d,.2,.13),OSSO,0)   # dedos fechados
-    T(G(.36,.05,-.25),G(.3,.26,.02),.14,OSSO); T(G(.3,.26,.02),G(.02,.27,.16),.13,OSSO)   # polegar
-    N=9; L=2.55; Q=[]
-    for i in range(N+1): t=i/N; w=.2+.07*sin(t*pi*.8); w=w if t<.8 else w*(1-t)/.2; h=.62*t*t; Q.append((G(.52+L*t,h+w*(1 if t<.8 else .9)),G(.52+L*t,h-w),G(.52+L*t,h-w*.35)))
-    def q4(a,b,c,d,k,inv):
-        t=[V(a),V(b),V(c),V(d)]; t=t[::-1] if inv else t
-        for w in ((t[0],t[1],t[2]),(t[0],t[2],t[3])): p.t.append((*w,hexc(k)))
-    for s in (-1,1):
+def polvoP(m,c):   # pedido do dono (01/01/2027): polvo raivoso na proa, com os tentáculos para trás abraçando o casco
+    CO,ES,CL,VE,PR,AM=0x5c1a1a,0x3a1012,0x7d2a24,0xd9bf9a,0x0e0c0e,0xf2b92e; p=Mod(); LX=c['lx']; SS=c['S']; cr=lambda P,t:(lambda i,f:tuple(.5*((2*P[i][j])+(-P[max(0,i-1)][j]+P[i+1][j])*f+(2*P[max(0,i-1)][j]-5*P[i][j]+4*P[i+1][j]-P[min(len(P)-1,i+2)][j])*f*f+(-P[max(0,i-1)][j]+3*P[i][j]-3*P[i+1][j]+P[min(len(P)-1,i+2)][j])*f**3) for j in range(3)))(min(len(P)-2,int(t*(len(P)-1))),t*(len(P)-1)-min(len(P)-2,int(t*(len(P)-1))))
+    zb=13.8; y0=c['TOP'](zb-2.2,'f')+.25; PY=lambda z:y0+(c['gur'][0]-y0)*(z-zb+2.4)/(c['gur'][1]-zb+2.4)
+    def tri(a,b,d,k): p.t.append((a,b,d,hexc(k)))
+    def tent(s,P,r0,N=22,M=7):   # P em (fora do casco ou None+x, y, z); ventosas do lado de fora, embaixo
+        W=[]
+        for o,y,z in P: W.append((s*o[0] if isinstance(o,tuple) else s*(LX(z,min(y,SS(z)))+o),y,z))
+        C=[V(cr(W,i/N)) for i in range(N+1)]; R=[max(.035,r0*(1-(i/N)**1.25*.93)) for i in range(N+1)]; A=[]
+        for i,q in enumerate(C):
+            d=(C[min(N,i+1)]-C[max(0,i-1)]).normalized(); o=V((s,0,0)); o=(o-d*o.dot(d)); o=o.normalized() if o.length>.15 else V((0,0,1)).cross(d).normalized(); u=d.cross(o)*-s; A.append(([q+(o*cos(k*2*pi/M)+u*sin(k*2*pi/M))*R[i] for k in range(M)],o,u,d))
         for i in range(N):
-            c0,f0,m0=Q[i]; c1,f1,m1=Q[i+1]; g=lambda v,e:(v[0],v[1],v[2]+s*e)
-            q4(g(f0,.0),g(f1,.0),g(m1,.06),g(m0,.06),AC,s<0); q4(g(m0,.06),g(m1,.06),g(c1,.05),g(c0,.05),FE,s<0)
-            if s>0: q4(g(c0,.05),g(c1,.05),g(c1,-.05),g(c0,-.05),FE,0)
-    junta(m,p,(x,y,z),0,0,0,e)
+            for k in range(M):
+                a,b,e,f=A[i][0][k],A[i][0][(k+1)%M],A[i+1][0][(k+1)%M],A[i+1][0][k]; h=CL if k in (4,5) else ES if (i*3+k)%7==0 else CO; n=(b-a).cross(f-a); g=n.dot((a+b+e+f)/4-C[i])>0
+                for t in (((a,b,e),(a,e,f)) if g else ((a,e,b),(a,f,e))): tri(*t,h)
+        for i in range(2,N):   # ventosas
+            q,(_,o,u,d),r=C[i],A[i],R[i]
+            for w in ((-.62,.0),) if r<.16 else ((-.95,.0),(-.25,.5)):
+                v=(o*cos(w[0])+u*sin(w[0])); c0=q+(C[min(N,i+1)]-q)*w[1]+v*r*.93; a1=d; b1=d.cross(v); z=r*.34; L=[c0+(a1*cos(k*2*pi/6)+b1*sin(k*2*pi/6))*z+v*.02 for k in range(6)]; J=[c0+(a1*cos(k*2*pi/6)+b1*sin(k*2*pi/6))*z*.55+v*.055 for k in range(6)]
+                for k in range(6):
+                    k2=(k+1)%6; g=(L[k2]-L[k]).cross(J[k]-L[k]).dot(v)+(L[k2]-L[k]).cross(J[k]-L[k]).dot(L[k]-c0)>0
+                    for t in (((L[k],L[k2],J[k2]),(L[k],J[k2],J[k])) if g else ((L[k],J[k2],L[k2]),(L[k],J[k],J[k2]))): tri(*t,VE)
+                    t=(J[k],J[k2],c0+v*.03); tri(*(t if (t[1]-t[0]).cross(t[2]-t[0]).dot(v)>0 else (t[0],t[2],t[1])),0xa8745a)
+    # ponta enrolada: espiral encostada no costado; gi = sentido, v = voltas
+    def esp(z,y,r,gi=1,v=1.5,o=.13,a0=0): return [(o,y+sin(a0+gi*t*v*2*pi)*r*(1-t*.82),z-cos(a0+gi*t*v*2*pi)*r*(1-t*.82)) for t in [k/(v*6) for k in range(int(v*6)+1)]]
+    for s in (1,-1):
+        g=.0 if s>0 else .5
+        # curtos, só na proa: um agarra a borda, dois enrolam no costado
+        tent(s,[((.3,),3.0,14.1),((1.2,),3.45,13.7),(.32,3.2,12.5),(.24,3.3,11.5-g),(.2,SS(10.7)+.02,10.7-g),(-.05,SS(10.2)+.32,10.1-g),(-.38,SS(9.7)+.1,9.7-g),(-.45,SS(9.5)-.4,9.7-g)],.36,24)
+        tent(s,[((.35,),2.6,14.2),((1.4,),2.4,13.8),(.36,2.2,12.4),(.28,1.5,11.3),(.22,1.75,10.2-g)]+esp(9.0-g,1.4,.66,1,1.45,.16,pi*.5),.42,34)
+        tent(s,[((.3,),2.2,14.2),((1.1,),1.45,13.8),(.42,.85,12.3),(.3,.25,11.0+g),(.22,.5,10.0+g)]+esp(8.9+g,.15,.5,-1,1.35,.16,-pi*.5),.38,32)
+    # um enrola no pau da proa, o outro enrola no ar, pronto para pegar
+    tent(1,[((.3,),3.1,14.9),((.95,),3.7,15.0)]+[((.0+cos(a)*(.36-.012*a),),PY(z)+sin(a)*(.36-.012*a),z) for a,z in [(-.6+k*.8,15.0+k*.24) for k in range(19)]],.3,46)
+    tent(-1,[((.25,),2.0,14.5),((.8,),1.2,15.0),((1.15,),.95,15.9),((1.2,),1.5,16.7),((1.1,),2.3,16.8),((1.0,),2.65,16.2),((.95,),2.3,15.75),((.95,),1.95,15.95),((.95,),2.0,16.25)],.3,30)
+    # cabeça: manto gordo jogado para trás, testa franzida, olhos de raiva e bico aberto
+    p.loft([((0,1.95,14.35),.45,.42,pi/2),((0,2.3,14.4),.8,.72,pi/2),((0,2.75,14.45),.98,.9,pi/2),((0,3.15,14.4),1.0,.95,pi/2-.1),((0,3.55,14.25),1.06,1.0,pi/2-.22),((0,3.95,14.0),.98,.92,pi/2-.45),((0,4.25,13.7),.72,.68,pi/2-.7),((0,4.4,13.4),.34,.34,pi/2-.9)],CO,12,var=.1)
+    for x,y,z,rr in ((.5,3.95,14.75,.14),(-.35,4.1,14.7,.12),(.08,3.72,15.2,.11),(-.68,3.7,14.85,.15),(.82,3.55,14.75,.12),(0,4.3,14.2,.12),(-.15,3.95,14.95,.08)): p.ico(rr,(x,y,z),CL,0,(1,.7,1))
+    for s in (1,-1):
+        p.ico(.37,(s*.55,2.98,15.02),ES,1,(1,.95,.85)); p.ico(.31,(s*.55,2.93,15.24),AM,1,(1,.95,.7)); p.caixa((.36,.09,.07),(s*.56,2.92,15.465),PR,(0,s*.2,s*.3),.01)
+        viga(p,(s*.08,3.1,15.48),(s*.98,3.56,15.1),.17,.24,ES); viga(p,(s*.12,2.72,15.38),(s*.62,2.66,15.38),.12,.12,ES)   # sobrancelha caída para o meio, bolsa do olho
+    p.ico(.34,(0,2.3,15.0),PR,1,(1.1,1,.7)); p.cil(.27,.02,.62,(0,2.42,15.28),0x2c2628,6,(1.95,0,0)); p.cil(.2,.02,.46,(0,2.12,15.16),0x3a3234,6,(1.15,0,0))   # boca escura e bico
+    for k in range(9): a=2*pi*k/9; p.ico(.1,(sin(a)*.44,2.28+cos(a)*.4,14.98),CL,0)
+    junta(m,p)
 def corvoP(m,x,y,z,e):   # ave de asas para trás na roda de proa
     p=Mod(); p.loft([((0,-.75,-.75),.1,.1,.2),((0,-.35,-.2),.34,.4,.2),((0,.1,.25),.3,.32,.2),((0,.42,.55),.22,.22,.2),((0,.5,.85),.12,.12,.2)],0x1b1a1c,7); p.loft([((0,.48,.82),.11,.1,.2),((0,.38,1.2),.06,.06,.2),((0,.22,1.38),.01,.01,.2)],OSSO,5)
     for s in (-1,1):
@@ -153,7 +170,7 @@ def corvo(m):
     preto(m,(1.3,2.75,1.75)); corvoP(m,0,3.2,13.0,1.45)
 def carrasco(m):
     c=CSC['carrasco']; navioP(m,c); escotilha(m,1.5,2.8,2.2,1.8); [m.ico(.15,(x*.32-.6,1.5+.15+.24*(y),1.1+.28*(z)),0x2a2a30,0) for y in (0,1) for x in range(5-y) for z in range(2-y)]; corda(m,(-1.0,2.25,10.6)); barril_(m,(.95,1.5,8.6),.8)
-    preto(m,(1.5,3.3,2.25)); espinhos(m,'carrasco',15); carrascoP(m,0,3.25,13.75,.78)
+    preto(m,(1.5,3.3,2.25)); espinhos(m,'carrasco',15); polvoP(m,c)
     for s in (-1,1): junta(m,(lambda p:(p.ico(.3,(0,0,0),OSSO,1),p.caixa((.3,.2,.26),(0,-.28,.06),OSSO,bis=.03),[p.ico(.09,(q*.12,.02,.25),0x121113,0) for q in (-1,1)],p)[-1])(Mod()),(s*(ip(-7,c['B'])*.94),4.75,-7.0),0,0,0,1)
 def caravela(m): navioP(m,CSC['caravela']); escotilha(m,1.0,-1.6,1.7,1.4); barril_(m,(1.35,1.0,4.6),.75); barril_(m,(-1.4,1.0,4.5),.7); corda(m,(.6,1.35,6.4)); m.ico(.34,(0,3.55,8.85),0xe9b93f,0)
 def nau(m):
