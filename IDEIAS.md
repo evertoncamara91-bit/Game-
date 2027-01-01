@@ -132,3 +132,10 @@ Sugerido por mim, falta ele confirmar:
 - **Jogar de Marinha: pedido dele para mais para a frente.** Casa com a classe "polícia" já anotada acima.
 - **Decidido pelo dono (01/01/2027): quem morre PERDE TUDO que estava carregando. Farda da Marinha NÃO se pega e não serve de disfarce** (não aparece no saque).
 - Sugestão sobre o saque, falta o sim dele: leva o que estava com a pessoa (arma com o desgaste, munição, moedas, chaves), nunca o que está em casa, no baú ou no armeiro; corpo fica uns 5 minutos; um saqueia por vez e todos veem o que sobrou (manda o chefe da sala); item vale uma vez só, para não duplicar; saquear a Marinha aumenta a procura.
+
+## Morrer, roupa que gasta e pé descalço (dono, 01/01/2027; programar depois)
+- **Decidido por ele:** morreu, perde tudo, inclusive a roupa. Volta com 1 comida, 1 água e roupa simples: bermuda, camisa branca e chinelo.
+- **Decidido:** toda roupa desgasta com o uso. Se o chinelo zera, some do pé; descalço, o pé fura e a vida desce.
+- **Decidido:** aparece um espinho no lugar da tela onde hoje aparece o micróbio (`#mal`, `saude.js`), só quando está ferido. Bandagem, ou rasgar uma peça de roupa para virar bandagem, segura o sangramento até calçar de novo.
+- No modelo já existem `ceroula` (bermuda), `camisa` e `alpercata`/`chinela`. Hoje quem morre de fome volta na praia com $30 e vida 60 (`morreSA`): trocar pela regra nova.
+- Sugestão, falta o sim: fura só em pedra, mato, mina e estrada, não na areia, na grama, na água, na madeira do navio nem dentro de casa; sangrar só tira vida andando, devagar; bandagem dura um tempo; bandagem suja ou água do mangue pode virar doença; roupa: aviso em 25%, remenda no alfaiate ou com tecido, e a última peça de baixo nunca some. Estado da roupa e do pé é de cada um, mas descalço, bandagem no pé e roupa gasta aparecem para todos na sala.
