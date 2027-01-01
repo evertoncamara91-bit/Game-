@@ -1,0 +1,14 @@
+// ENTRAR COM GOOGLE. A pessoa digita a senha só no site do Google: aqui chega apenas um número que diz quem é.
+// Nada de e-mail, nome ou foto é pedido nem guardado: o número vira uma marca embaralhada (veja trocaG no núcleo).
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),sorte=n=>b64(crypto.getRandomValues(new Uint8Array(n))),sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+export const cfgG=e=>e.GOOGLE_ID&&e.GOOGLE_SEGREDO?{id:e.GOOGLE_ID.trim(),segredo:e.GOOGLE_SEGREDO.trim(),auth:e.GOOGLE_AUTH||'https://accounts.google.com/o/oauth2/v2/auth',tk:e.GOOGLE_TOKEN||'https://oauth2.googleapis.com/token'}:null;
+export const biscoito=(c,n)=>{const m=new RegExp('(?:^|;\\s*)'+n+'=([A-Za-z0-9_.-]{1,300})(?:;|$)').exec(c||'');return m?m[1]:''};
+const ck=(n,v,p,t)=>`${n}=${v}; Path=${p}; Max-Age=${t}; HttpOnly; Secure; SameSite=Lax`;
+// GET /api/google/ir e /api/google/volta. Devolve para onde mandar a pessoa e os biscoitos
+export async function google(u,cookie,amb,parteDe){const c=amb.cfg.google,fora=m=>({loc:'/#gerro='+m,ck:[ck('dg_g','x','/api/google',0)]}),R=u.origin+'/api/google/volta';if(!c)return fora('falta');
+ if(u.pathname==='/api/google/ir'){const s=sorte(24),n=sorte(24),v=sorte(48),q=new URLSearchParams({client_id:c.id,redirect_uri:R,response_type:'code',scope:'openid',state:s,nonce:n,code_challenge:b64(await sha(v)),code_challenge_method:'S256',prompt:'select_account'});return{loc:c.auth+'?'+q,ck:[ck('dg_g',[s,n,v].join('.'),'/api/google',600)]}}
+ if(u.pathname!=='/api/google/volta')return fora('pedido');const [s,n,v]=biscoito(cookie,'dg_g').split('.'),q=u.searchParams;if(q.get('error'))return fora('desistiu');if(!s||!v||q.get('state')!==s||!q.get('code'))return fora('velho');
+ let d;try{const r=await fetch(c.tk,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({code:q.get('code'),client_id:c.id,client_secret:c.segredo,redirect_uri:R,grant_type:'authorization_code',code_verifier:v})});if(!r.ok)throw Error('google '+r.status);const t=(await r.json()).id_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');d=JSON.parse(atob(t))}catch(e){console.error('google',String(e));return fora('google')}
+ // veio direto do Google, por ligação fechada; ainda assim confere para quem foi feito, se é desta vez e se não venceu
+ if(!/^(https:\/\/)?accounts\.google\.com$/.test(d.iss)||d.aud!==c.id||d.nonce!==n||!(d.exp*1000>Date.now())||typeof d.sub!=='string'||!d.sub)return fora('google');
+ const H=hex(await sha('degola:google:'+d.sub)),k=sorte(24),p=await amb.contas(parteDe(H)).pendeG({H,k});return{loc:'/#gok='+p,ck:[ck('dg_g','x','/api/google',0),ck('dg_k',k,'/api/troca',900)]}}
