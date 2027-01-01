@@ -1,4 +1,5 @@
 # Os navios das cinco lendas, fundeados em Nassau: só cenário, uma peça só cada um. Linha d'água em y=0, proa em +z. Desenho nosso, a partir do que os relatos contam.
+# Proa LISA em todos (dono, 01/01/2027): não há registro de figura de proa em nenhum deles. Não pôr nada que a história não conte.
 # Roda sozinho: python3 fonte/arte/lendas_navios.py [nome...]  ->  fonte/gente/galeria_lendas/navios.json
 import os,sys,json
 RL=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/'
@@ -137,18 +138,6 @@ def convesC(m,c,zs,y,balas=()):   # canhões no convés, balas empilhadas e bald
 # ---------- 1. Queen Anne's Revenge (Edward Teach): o maior e o mais pesado; negreiro francês tomado, cheio de canhão, remendado com chumbo
 base('qar',B=[(-14.6,3.0),(-11,3.8),(-6.5,4.5),(-1,4.8),(5,4.7),(8.8,3.9),(11.6,2.7),(13.8,1.3),(15.2,.09)],K=[(-14.6,-1.5),(-11,-2.2),(7,-2.2),(10.8,-1.8),(13.2,-.6),(14.4,.7),(15.2,2.2)],sh=(3.5,.0068,.0068),y1=2.1,zq=-5.6,yq=4.7,zf=9.3,yf=3.95,sx=3.1,
    cores=[0x2a211e,0x2a211e,0x3a2b24,0x33261f,0x4b3628,0x2a211e,0x1e191a],cast=0x2b2124,cast2=0x3a2a2a,trim=0x6e1f1c,porta=0x6e1f1c,jan=6,lamp=2,gur=(8.6,22.4),mt=[(-.8,23.5,.44),(10.2,20.0,.38),(-9.6,17.0,.31)],yb=[3.9,5.5,6.3],can=[],mcor=0x6b5238,vg=[[(12.2,12.6),(18.4,8.8)],[(11.6,10.8),(16.8,7.4)],[(11.4,7.6)]])
-def esqueleto(m):   # figura de proa: esqueleto de chifres, lança numa mão e ampulheta na outra (as figuras que a lenda põe na bandeira dele)
-    o,o2,e=0xe0d6bd,0xb7a987,0x120f11
-    m.ico(.46,(0,1.5,.55),o,1,(1,1.05,1)); m.caixa((.5,.3,.42),(0,1.1,.68),o,bis=.05); [m.ico(.14,(s*.19,1.5,.93),e,0,(1,1,.5)) for s in (-1,1)]; tri(m,(-.07,1.24,1.0),(.07,1.24,1.0),(0,1.38,1.0),e,0); [m.caixa((.03,.17,.03),(x,1.02,.9),e,bis=0) for x in (-.15,-.05,.05,.15)]
-    for s in (-1,1): tubo(m,[(s*.3,1.78,.5),(s*.62,2.05,.45),(s*.85,2.45,.5),(s*.8,2.9,.75)],[.15,.13,.09,.02],0x4a3a30,7)
-    tubo(m,[(0,.95,.45),(0,.4,.3),(0,-.3,.0),(0,-1.0,-.5)],[.1,.12,.12,.1],o2,6)
-    for k in range(5): y=.72-.24*k; r=.5-.045*abs(k-1)-.03*k; tubo(m,[(0,y,.3-.06*k),(r*.8,y-.02,.45-.06*k),(r,y-.1,.75-.07*k),(r*.35,y-.16,.98-.08*k),(0,y-.17,1.0-.08*k),(-r*.35,y-.16,.98-.08*k),(-r,y-.1,.75-.07*k),(-r*.8,y-.02,.45-.06*k),(0,y,.3-.06*k)],.065,o,5)
-    m.ico(.17,(.08,.38,.72),0xa32622,0)
-    for s in (-1,1): tubo(m,[(0,.84,.4),(s*.35,.86,.45),(s*.68,.72,.45)],.08,o2,5)
-    tubo(m,[(.68,.72,.45),(.98,.3,.75),(.8,.25,1.4)],[.08,.07,.07],o,6); tubo(m,[(-.68,.72,.45),(-1.05,.35,.7),(-.85,.55,1.35)],[.08,.07,.07],o,6); m.ico(.12,(.8,.25,1.42),o,0); m.ico(.12,(-.85,.55,1.38),o,0)
-    viga(m,(.8,-.35,.35),(.8,1.15,3.1),.07,.07,0x6b4a30); m.cil(.14,0,.6,(.8,1.3,3.38),0xaab2b8,4,(1.05,0,0))
-    for d,a,b in ((-.16,.17,.04),(.16,.04,.17)): m.cil(a,b,.3,(-.85,.85+d,1.42),0xe8d9a8,8)
-    [m.cil(.21,.21,.05,(-.85,.85+d,1.42),0x6e1f1c,8) for d in (-.33,.33)]; [viga(m,(-.85+x,.52,1.42),(-.85+x,1.18,1.42),.03,.03,0x6e1f1c) for x in (-.18,.18)]
 def qar(m):
     k='qar'; c=CSC[k]; navioP(m,c); f=popaAlta(m,c,-10.2,7.0,0x2b2124,0x6e1f1c,6); galeriaL(m,c,-12.3,3.6,2.6,2.2); galeriaL(m,c,-12.5,1.1,2.1,1.7)
     canos(m,c,[-7.4,-5.4,-3.4,-1.4,.6,2.6,4.6,6.6,8.6],1.35,1.05,c['porta']); canos(m,c,[-4.4,-2.4,-.4,1.6,3.6,5.6,7.6],2.85,.9,c['porta'])
@@ -158,7 +147,6 @@ def qar(m):
     for s,z,y,w,h,r in ((1,9.9,.9,1.9,.85,.12),(1,-1.9,.45,1.5,.7,-.08),(1,3.4,2.1,1.2,.6,.15),(-1,7.6,.7,2.2,.9,-.1),(-1,-6.2,.5,1.6,.75,.1),(-1,1.4,2.2,1.1,.6,-.12),(1,-9.2,.6,1.3,.7,.1),(-1,11.6,2.0,1.2,.7,.1)): remendo(m,c,s,z,y,w,h,0x8d949b if (z*10)%3 else 0x7b838a,rot=r)
     taboas(m,c,1,[(6.6,.35,2.6),(6.9,.68,2.1),(-4.6,2.15,1.8)]); taboas(m,c,-1,[(-2.6,.4,2.4),(-2.2,.74,1.7),(4.9,2.05,2.0)],0xa2774a)
     for a in ((1,5.2,.35,.24),(-1,9.6,1.5,.2)): furo(m,c,*a)
-    junta(m,(lambda p:(esqueleto(p),p)[1])(Mod()),(0,3.3,15.0),0,-.12,0,1.12)
     # caveiras na popa e gaiola de ferro pendurada na verga
     za=c['K'][0][0]
     for x,y in ((0,8.55),(-2.35,7.8),(2.35,7.8)): maos(m,x,y,za-.35,1.0,lambda p:(p.ico(.34,(0,0,0),0xe0d6bd,1),p.caixa((.34,.22,.3),(0,-.32,-.04),0xe0d6bd,bis=.03),[p.ico(.11,(q*.14,.03,-.28),0x120f11,0) for q in (-1,1)]))
@@ -185,13 +173,6 @@ def qar(m):
 # ---------- 2. Royal Fortune (Bartholomew Roberts): vermelho e ouro, música e luxo; mastro de ré partido e costado furado de metralha, da última batalha
 base('fortuna',B=[(-14.2,2.6),(-11,3.3),(-6,3.95),(0,4.15),(5.5,3.95),(9.4,3.1),(12.2,1.9),(14.2,.85),(15.4,.08)],K=[(-14.2,-1.3),(-10.5,-1.95),(7,-1.95),(11,-1.55),(13.4,-.4),(14.6,.8),(15.4,2.1)],sh=(3.1,.0066,.0072),y1=1.85,zq=-6.4,yq=4.1,zf=9.6,yf=3.0,sx=2.7,
    cores=[0xe9dfc6,0xe9dfc6,0xe9dfc6,0x9c2420,0x9c2420,0x7d1a1c,0xd9a441],cast=0x9c2420,cast2=0xb53029,trim=0xd9a441,porta=0x2b2327,jan=6,lamp=2,gur=(7.6,23.0),mt=[(-1.0,23.0,.4),(8.6,20.4,.35),(-9.8,11.6,.3)],yb=[3.6,3.7,5.7],can=[],mcor=0xb07a45,vg=[[(11.6,11.6),(18.2,8.2)],[(11.0,10.0),(16.8,7.0)],[]])
-def fortuna_(m):   # a deusa Fortuna, dourada, com a roda numa mão e o pano vermelho voando
-    p,pa,o=0xe7b765,0xb32a2c,OU
-    m.loft([((0,-1.5,-.7),.18,.2,pi/2-.5),((0,-.9,-.25),.42,.4,pi/2-.45),((0,-.3,.05),.44,.38,pi/2-.35),((0,.2,.22),.3,.27,pi/2-.25),((0,.62,.36),.42,.34,pi/2-.2),((0,.92,.42),.34,.24,pi/2-.1),((0,1.05,.45),.13,.13,pi/2)],pa,10); [m.ico(.17,(s*.17,.64,.62),pa,0) for s in (-1,1)]
-    m.ico(.27,(0,1.36,.55),p,1,(.9,1.1,1)); m.ico(.33,(0,1.46,.42),o,1,(1,1,1)); [tubo(m,[(s*.2,1.5,.35),(s*.42,1.1,.1),(s*.35,.6,-.25),(s*.5,.2,-.55)],[.16,.17,.13,.04],o,6) for s in (-1,1)]; m.cil(.3,.33,.12,(0,1.62,.5),0xf0c65a,8); [m.cil(.05,0,.22,(cos(a)*.3,1.78,.5+sin(a)*.3),0xf0c65a,4) for a in [i/7*2*pi for i in range(7)]]
-    tubo(m,[(-.38,.9,.42),(-.75,1.2,.75),(-.7,1.75,1.1)],[.12,.1,.08],p,6); tubo(m,[(.38,.9,.42),(.75,.55,.7),(.75,.5,1.15)],[.12,.1,.08],p,6)
-    R_=.55; C=V((.78,.5,1.55)); L=[tuple(C+V((0,sin(a)*R_,cos(a)*R_))) for a in [i/14*2*pi for i in range(15)]]; tubo(m,L,.065,o,6); [tubo(m,[tuple(C-V((0,sin(a)*R_*1.18,cos(a)*R_*1.18))),tuple(C+V((0,sin(a)*R_*1.18,cos(a)*R_*1.18)))],.04,0xf0c65a,5) for a in [i/4*pi for i in range(4)]]; m.ico(.12,tuple(C),o,0)
-    for a,b,c in (((-.7,1.8,1.1),(-1.3,1.3,-.2),(-.9,.6,-.3)),((-1.3,1.3,-.2),(-1.6,.5,-1.5),(-.9,.6,-.3)),((-.9,.6,-.3),(-1.6,.5,-1.5),(-1.0,-.1,-1.4))): pt2(m,a,b,c,pa)
 def fortuna(m):
     k='fortuna'; c=CSC[k]; navioP(m,c); za=c['K'][0][0]; popaAlta(m,c,-10.6,6.2,0x9c2420,0xb53029,6); galeriaL(m,c,-12.0,3.0,2.8,2.2,0x9c2420); galeriaL(m,c,-12.1,.7,2.2,1.6,0x7d1a1c)
     canos(m,c,[-8.0,-6.2,-4.4,-2.6,-.8,1.0,2.8,4.6,6.4,8.2],1.25,1.0,c['porta'],OU); canos(m,c,[-5.3,-3.5,-1.7,.1,1.9,3.7,5.5,7.3],2.6,.82,c['porta'],OU)
@@ -199,7 +180,6 @@ def fortuna(m):
     # coroa, sol e ramos dourados na popa
     y=7.65; m.cil(.75,.75,.16,(0,y-.05,za-.2),OU,14,(pi/2,0,0)); [m.cil(.11,0,.5,(cos(a)*1.0,y-.05+sin(a)*1.0,za-.2),0xf0c65a,4,(0,0,a-pi/2)) for a in [i/12*2*pi for i in range(12)]]; m.ico(.42,(0,y-.05,za-.28),0xf0c65a,1,(1,1,.4))
     for s in (-1,1): tubo(m,[(s*.9,6.6,za-.22),(s*1.6,6.9,za-.25),(s*2.15,6.5,za-.25),(s*2.0,6.1,za-.25),(s*1.75,6.3,za-.25)],[.1,.1,.09,.07,.04],0xf0c65a,6); m.ico(.3,(s*ip(za,c['B'])*.86,7.35,za-.1),OU,1); m.cil(.1,0,.7,(s*ip(za,c['B'])*.86,7.9,za-.1),0xf0c65a,6)
-    junta(m,(lambda p:(fortuna_(p),p)[1])(Mod()),(0,3.0,15.35),0,-.1,0,1.15)
     # metralha e balas da última batalha: bombordo crivado, borda arrancada e mastro de ré partido
     g=random.Random(4)
     for _ in range(26): z=g.uniform(-4.5,6.5); furo(m,c,1,z,g.uniform(.9,2.9),g.uniform(.06,.12))
@@ -228,13 +208,6 @@ def fortuna(m):
 # ---------- 3. Satisfaction (Henry Morgan): francês antigo, popa muito alta, azul e ouro; rasgado pelo recife de Lajas, cheio de canoas para subir o rio
 base('satis',B=[(-11.8,2.7),(-9,3.4),(-5,3.95),(0,4.15),(4,3.95),(7,3.25),(9.4,2.2),(11.2,1.1),(12.4,.09)],K=[(-11.8,-1.2),(-8.5,-1.85),(5,-1.85),(8.4,-1.5),(10.6,-.5),(11.6,.7),(12.4,2.1)],sh=(2.8,.0125,.0125),y1=1.7,zq=-3.6,yq=4.3,zf=6.9,yf=3.7,sx=2.6,
    cores=[0x5a3a28,0x5a3a28,0x7a5032,0x8a5c38,0x2f4f7c,0x27406a,0xd9a441],cast=0x27406a,cast2=0x35568a,trim=0xd9a441,porta=0x8a2a24,jan=5,lamp=2,gur=(8.6,18.2),mt=[(-.4,20.6,.4),(7.7,12.2,.34),(-8.2,14.6,.27)],yb=[3.3,5.2,6.0],can=[],mcor=0xa9713d,vg=[[(11.0,11.0),(16.6,7.4)],[(10.2,8.0)],[(10.2,6.0)]])
-def veado(m):   # figura de proa: o veado voador dourado do nome francês do navio (Cerf-Volant)
-    o,o2=OU,0xf0c65a
-    m.loft([((0,-.9,-1.2),.3,.35,.3),((0,-.5,-.5),.52,.6,.3),((0,-.1,.25),.55,.62,.35),((0,.45,.8),.4,.48,.8),((0,1.1,1.1),.24,.3,1.1),((0,1.6,1.25),.2,.24,1.0)],o,9); m.loft([((0,1.62,1.1),.24,.24,.2),((0,1.72,1.45),.27,.26,.15),((0,1.6,1.85),.17,.17,.15),((0,1.5,2.15),.11,.11,.1)],o,8); m.ico(.07,(0,1.52,2.24),0x3a2a1c,0); [m.ico(.06,(s*.23,1.8,1.55),0x1a1214,0) for s in (-1,1)]
-    for s in (-1,1):
-        tubo(m,[(s*.24,1.85,1.2),(s*.5,1.95,1.05),(s*.55,1.85,.95)],[.09,.1,.02],o,5); tubo(m,[(s*.12,1.95,1.25),(s*.35,2.4,1.0),(s*.8,2.85,.8),(s*.85,3.4,.95)],[.08,.075,.06,.02],o2,6); tubo(m,[(s*.35,2.4,1.0),(s*.42,2.7,1.35)],[.06,.015],o2,5); tubo(m,[(s*.6,2.65,.9),(s*.65,3.1,1.2)],[.06,.015],o2,5); tubo(m,[(s*.8,2.85,.8),(s*1.2,3.15,.7)],[.055,.015],o2,5)
-        tubo(m,[(s*.35,-.1,.55),(s*.42,-.35,1.2),(s*.4,.05,1.75),(s*.38,-.25,2.05)],[.19,.13,.09,.08],o,6); m.ico(.1,(s*.38,-.3,2.1),0x3a2a1c,0)
-        for i in range(6): a=(s*.5,.35-.12*i,.15-.18*i); b=(s*(1.6-.12*i),1.5-.42*i,-1.1-.12*i); viga(m,a,b,.06,.34,o2 if i%2 else o)   # asas
 def satis(m):
     k='satis'; c=CSC[k]; navioP(m,c); za=c['K'][0][0]; popaAlta(m,c,-7.0,6.5,0x27406a,0x35568a,5); galeriaL(m,c,-9.6,2.9,2.6,2.3); galeriaL(m,c,-9.6,.7,2.0,1.6,0x7a5032)
     c2=dict(c); c2['yq']=6.5; c2['K']=c['K']; B0=c['B']; c2['B']=[(z,b*.86) for z,b in B0]; popaAlta(m,c2,-9.2,8.4,0x35568a,0x27406a,4)   # o segundo andar da popa
@@ -244,7 +217,6 @@ def satis(m):
         x=ip(za,c['B'])*.9; [m.ico(.19,(s*(x+.02),2.4+.26*i,za-.2+.05*sin(i*1.4)),OU if i%2 else 0xf0c65a,0) for i in range(16)]; m.ico(.36,(s*x,7.0,za-.3),OU,1); m.ico(.24,(s*x,7.0,za-.6),0xf0c65a,1); [m.ico(.05,(s*x+q*.1,7.08,za-.8),0x1a1214,0) for q in (-1,1)]
     # brasão na popa
     m.cil(.7,.7,.14,(0,2.3,za-.35),0xf0c65a,6,(pi/2,0,0)); m.caixa((.9,.2,.06),(0,2.3,za-.45),0xa8322c,bis=0); m.caixa((.2,.9,.06),(0,2.3,za-.45),0xa8322c,bis=0)
-    junta(m,(lambda p:(veado(p),p)[1])(Mod()),(0,2.9,12.5),0,-.15,0,.98)
     # o recife: rombo na proa a boreste, costelas à mostra, coral preso e uma vela passada por fora para segurar a água
     s=1; zc,yc=8.3,.55; L=[]
     for i in range(13): a=i/13*2*pi; L.append(noC(c,s,zc+cos(a)*1.75*G.uniform(.75,1.15),yc+sin(a)*.95*G.uniform(.7,1.15),.1)[0])
@@ -292,15 +264,9 @@ def panoL(m,A,B,C,D,cores,sem=1,n=10,nv=8,bel=.7,rasg=0):   # vela de quatro pon
             else: pt2(m,a,b,c,co); pt2(m,a,c,d,co)
 base('william',B=[(-7.6,1.55),(-5.5,2.05),(-2.5,2.4),(.8,2.5),(3.8,2.15),(6,1.45),(7.6,.72),(8.6,.07)],K=[(-7.6,-.7),(-5,-1.15),(4.2,-1.15),(6.4,-.8),(7.8,.0),(8.6,1.3)],sh=(1.65,.0115,.0085),y1=.95,zq=-4.2,yq=1.9,zf=5.6,yf=1.25,sx=1.35,
    cores=[0xe6dcc2,0xe6dcc2,0x2f6a5a,0x2f6a5a,0x275a4c,0x2f6a5a,0xe6dcc2],cast=0x2f6a5a,cast2=0x3b7d6b,trim=0xe2b45c,porta=0xb5431f,jan=3,lamp=1,gur=(4.9,14.6),mt=[(1.5,16.2,.28)],yb=[2.2],can=[],mcor=0xb07a45,vg=[[]])
-def sereia(m):
-    p,r,e=0xf0c9a4,0xbd4a22,0x2f6a72
-    m.loft([((0,.55,.3),.3,.26,pi/2-.2),((0,.2,.15),.22,.2,pi/2-.25),((0,-.15,.0),.3,.27,pi/2-.35),((0,-.6,-.3),.24,.24,pi/2-.6),((0,-.95,-.75),.13,.14,pi/2-.9)],e,9); m.loft([((0,.3,.2),.24,.2,pi/2-.2),((0,.6,.32),.31,.23,pi/2-.2),((0,.82,.36),.22,.15,pi/2)],p,9); [m.ico(.13,(s*.13,.6,.5),0xe2b45c,0) for s in (-1,1)]; m.ico(.2,(0,1.1,.45),p,1); m.ico(.25,(0,1.18,.35),r,1)
-    for s in (-1,1): tubo(m,[(s*.15,1.25,.3),(s*.36,.95,.1),(s*.3,.5,-.2),(s*.42,.1,-.5)],[.14,.15,.12,.03],r,6); tubo(m,[(s*.28,.74,.36),(s*.5,.5,.6),(s*.25,.55,.95)],[.08,.07,.05],p,6)
-    viga(m,(.25,.55,.95),(-.25,.62,1.75),.05,.12,0xc9d0d4); pt2(m,(0,-.95,-.75),(.4,-1.3,-1.1),(.05,-1.1,-1.2),e); pt2(m,(0,-.95,-.75),(-.4,-1.3,-1.1),(-.05,-1.1,-1.2),e)
 def chalupa(m,k): c=CSC[k]; navioP(m,c); return c,c['K'][0][0],c['mt'][0][0]
 def william(m):
     c,za,zm=chalupa(m,'william'); canos(m,c,[-1.8,2.6],1.15,.9,c['porta'],0xe2b45c,.7); taboas(m,c,1,[(-.2,.35,1.6)]); taboas(m,c,-1,[(4.0,.5,1.4),(-3.4,.4,1.3)]); [furo(m,c,1,z,y,r) for z,y,r in ((.6,1.2,.16),(-3.3,1.15,.2),(4.4,1.2,.13))]
-    junta(m,(lambda p:(sereia(p),p)[1])(Mod()),(0,1.7,9.2),0,-.15,0,1.0)
     for s in (-1,1):   # dois canhõezinhos giratórios na popa
         x=ip(-5.6,c['B'])*.93; m.cil(.05,.05,.5,(s*x,2.95,-5.6),0x3a3a3e,6); m.cil(.09,.07,.75,(s*(x+.15),3.25,-5.6),0x2b2c31,7,(0,0,-s*pi/2)); escadaC(m,c,s,-.4,4)
     escotilha(m,.95,-.6,1.3,1.1); barril_(m,(1.5,.95,4.4),.72); barril_(m,(-1.5,.95,4.3),.72); barril_(m,(-.9,.95,4.7),.66); corda(m,(.6,1.25,6.3),.28); [m.cil(.09,.09,.34,(x,1.1,z),0x2f4a2c,6) for x,z in ((1.3,3.4),(1.45,3.15),(1.1,3.2))]; m.cil(.09,.09,.34,(1.0,1.02,2.9),0x2f4a2c,6,(pi/2,0,.5))   # garrafas: estavam bebendo quando foram pegos
@@ -317,11 +283,8 @@ def william(m):
 # 5. Mary: a chalupa mercante que elas tomaram na costa da Jamaica e levaram embora; marcas da abordagem
 base('mary',B=[(-7.9,1.9),(-6,2.4),(-3,2.75),(.5,2.8),(3.5,2.5),(5.8,1.75),(7.4,.9),(8.4,.08)],K=[(-7.9,-.8),(-5,-1.25),(4,-1.25),(6.2,-.9),(7.6,-.05),(8.4,1.35)],sh=(1.9,.012,.012),y1=1.1,zq=-3.3,yq=2.9,zf=4.9,yf=2.0,sx=1.55,
    cores=[0x33506f,0x33506f,0xc8a45a,0xd8b56a,0xc8a45a,0x33506f,0xf1e7d0],cast=0x33506f,cast2=0x436689,trim=0xf1e7d0,porta=0x8a2a24,jan=4,lamp=1,gur=(5.3,13.6),mt=[(.9,16.8,.3)],yb=[2.5],can=[],mcor=0x9a6a40,vg=[[(12.6,6.4)]])
-def ferraduras(m):   # três ferraduras douradas: a taverna que ela teve antes do mar
-    for x,y,z in ((0,.75,.25),(-.42,.05,.1),(.42,.05,.1)): tubo(m,[(x+cos(a)*.34,y+sin(a)*.38,z) for a in [-1.0+i*(pi+2.0)/10 for i in range(11)]],.085,OU,6); [m.ico(.035,(x+cos(a)*.34,y+sin(a)*.38,z+.08),0x3a2a1c,0) for a in (-.4,.3,1.2,1.95,2.85,3.5)]
 def mary(m):
     c,za,zm=chalupa(m,'mary'); canos(m,c,[-1.4],1.2,.85,c['porta'],0xf1e7d0,.65); friso(m,c,-2.8,7.0,-.16,0xf1e7d0,18,.08,'los')
-    p=Mod(); ferraduras(p); junta(m,p,(0,1.95,9.0),0,-.1,0,1.15); p=Mod(); ferraduras(p); junta(m,p,(0,3.15,za-.12),pi,0,0,.7); m.caixa((1.5,1.5,.2),(0,2.0,8.88),0x33506f,bis=.03)
     # casinha com telhado no convés de ré e chaminé do fogão
     m.caixa((2.4,1.35,2.3),(0,3.55,-5.6),0x436689,bis=.02); m.caixa((2.8,.16,2.7),(0,4.3,-5.6),0xf1e7d0,bis=.02); [m.caixa((.06,.6,.6),(s*1.22,3.6,-5.6+d),0xffd98a,bis=0,var=0) for s in (-1,1) for d in (-.55,.55)]; m.caixa((.75,1.15,.08),(0,3.5,-4.43),0x8a2a24); m.cil(.14,.14,.9,(.75,4.8,-6.2),0x3a3a3e,7); m.cil(.24,.05,.22,(.75,5.35,-6.2),0x3a3a3e,7)
     # carga de mercador: fardos, rolos de fumo, rede
