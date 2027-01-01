@@ -111,3 +111,14 @@ Sugerido por mim, falta ele confirmar:
 - Dinamite rara: madeira cai com 1, reforçada com 2, pedra com 4. O ladrão leva parte do baú, nunca tudo. Barulho avisa quem está perto.
 - Quem sai do jogo com a RAID começada continua em RAID até o fim do tempo. Quem foge do horário por 2 fins de semana seguidos perde a proteção da bandeira. Casa que sofreu RAID descansa até o fim de semana seguinte.
 - Ordem: peças e bandeira, ruínas, login do Google valendo, RAID por último (o servidor manda em tudo).
+
+## Decorar e arrumar o próprio navio (ideia do dono, 01/01/2027, nada feito no jogo)
+- "Modo Deus" do navio: mover, pôr e tirar coisas a bordo, com a estrutura principal travada (casco, mastros, leme, escadas, escotilha).
+- Sugerido por mim, falta ele confirmar: só no cais ou fundeado, nunca em luta; peças encaixam nas marcas do convés; só o dono do navio (e quem ele deixar) mexe; todos a bordo veem na hora; limite de peças e de peso por tamanho de navio; corredor livre até leme, canhões e escotilha; enfeite não dá vantagem, e o que dá (canhão, baú, chapa) conta no peso e na velocidade. Usa a base de `editor.js` e o fantasma da peça da construção em terra.
+
+## Proa de ataque (dono, 01/01/2027: "em todos os navios piratas menos nos menores")
+- Modelada e fora do jogo, esperando o sim dele sobre a imagem: `esporao` e `caca` em `fonte/arte/lendas_navios.py` (bico com ponta de ferro, chapas no costado, dois canhões de caça). Falta ele dizer se vale também para Teach, Roberts e Morgan, porque contraria a regra da proa só com o que a história conta.
+- No jogo: bater de proa fura o casco do outro conforme a velocidade, e quem bate também sofre um pouco. Dano igual para todos na sala.
+
+## Marinha (conversa de 01/01/2027, falta o dono confirmar)
+- Sugerido: uma força só, a Marinha, no mar e em terra, no lugar de polícia; a classe "polícia" viraria Marinha. Não entra em Nassau nem no submundo.

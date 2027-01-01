@@ -135,6 +135,31 @@ def convesC(m,c,zs,y,balas=()):   # canhões no convés, balas empilhadas e bald
     for z in zs:
         for s in (-1,1): p=Mod(); canhao(p); junta(m,p,(s*(LX(c,z,y+.4)-1.0),y,z),s*pi/2,0,0,1.0)
     for x,z in balas: [m.ico(.14,(x+a*.28-.28+.14*b,y+.14+.23*b,z+d*.28),0x2a2a30,0) for b in (0,1) for a in range(3-b) for d in range(2-b)]; m.cil(.2,.16,.34,(x+.9,y+.17,z),0x9a6234,8)
+def esporao(m,c,mad=0x3a2b24,fe=0x4b4f56,e=1.0,chap=3):   # proa de ataque: bico de madeira grossa com ponta e cintas de ferro, chapas no costado e escoras. ESPERANDO O SIM do dono
+    K=c['K']; zy=lambda y:next((a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]) for a,b in zip(K[-4:],K[-3:]) if a[1]<=y<=b[1]),K[-1][0]); z0=zy(.75)
+    an=lambda z,w,a,b:[V((-w,a,z)),V((-w*.62,b,z)),V((w*.62,b,z)),V((w,a,z)),V((w*.45,a-(b-a)*.55,z)),V((-w*.45,a-(b-a)*.55,z))]
+    def casco_(L,cor):
+        for A,B in zip(L,L[1:]):
+            o=sum(A+B,V((0,0,0)))/12
+            for i in range(6):
+                q=[A[i],A[(i+1)%6],B[(i+1)%6],B[i]]; n=(q[1]-q[0]).cross(q[3]-q[0]); q=q if n.dot(sum(q,V((0,0,0)))/4-o)>0 else q[::-1]; quad(m,*q,cor,.07)
+        for A,s in ((L[0],-1),(L[-1],1)):
+            for i in range(1,5): t=[A[0],A[i],A[i+1]]; t=t if (t[1]-t[0]).cross(t[2]-t[0]).z*s>0 else t[::-1]; tri(m,*t,cor,.04)
+    z1=z0+2.5*e; casco_([an(z0-1.3*e,.62*e,.5,1.35*e),an(z0+.2,.52*e,.5,1.28*e),an(z1-.7*e,.36*e,.55,1.12*e)],mad)
+    casco_([an(z1-1.0*e,.43*e,.52,1.2*e),an(z1-.2*e,.3*e,.6,1.02*e),an(z1+.55*e,.06,.72,.84)],fe)   # ponta de ferro
+    for z,w,b in ((z0+.25,.57*e,1.34*e),(z0+.85*e,.5*e,1.27*e)): casco_([an(z-.11,w,.47,b),an(z+.11,w*.97,.47,b*.99)],fe)
+    for z,w in ((z1-.75*e,.4*e),(z1-.45*e,.35*e),(z0+.25,.56*e),(z0+.85*e,.49*e)): [m.ico(.06*e,(s*w,.68,z),0x1f2024,0) for s in (-1,1)]
+    for s in (-1,1):   # bigodes de ferro que abraçam o costado, e escora até a roda de proa
+        for y,l in ((.55,2.6),(1.25,2.0)):
+            P=[noC(c,s,z0-.5-l*t*e,y+.1*t,.09)[0] for t in (0,.33,.66,1)]; P=[V((s*.5*e,y,z0+.45))]+P
+            for a_,b_ in zip(P,P[1:]): viga(m,a_,b_,.13,.24*e,fe)
+            for q in P[1:]: m.ico(.065,tuple(q+V((s*.08,0,0))),0x1f2024,0)
+        for i in range(chap): remendo(m,c,s,z0-1.5-i*1.25*e,.9,1.05*e,1.15,0x565a61 if i%2 else fe,0x1f2024,.03)
+        viga(m,(s*.3*e,1.15*e,z1-1.0*e),(s*.12,2.15,K[-1][0]+.05),.17,.17,mad)
+def caca(m,c,e=1.0):   # dois canhões de caça, um de cada lado da proa, virados para a frente
+    zb=c['K'][-1][0]; z=zb-4.5; y=c['S'](z)-.55
+    for s in (-1,1):
+        p,n=noC(c,s,z,y,.02); d=V((s*.55,0,1)).normalized(); m.caixa((.2,.72*e,.8*e),tuple(p),c['trim'],(0,-s*.35,0),.02); m.cil(.16*e,.12*e,1.35,tuple(p+d*.45),0x2b2c31,9,(pi/2,0,0) if 0 else (pi/2,s*.5,0)); m.cil(.165*e,.165*e,.12,tuple(p+d*1.08),0x3c3e45,9,(pi/2,s*.5,0))
 # ---------- 1. Queen Anne's Revenge (Edward Teach): o maior e o mais pesado; negreiro francês tomado, cheio de canhão, remendado com chumbo
 base('qar',B=[(-14.6,3.0),(-11,3.8),(-6.5,4.5),(-1,4.8),(5,4.7),(8.8,3.9),(11.6,2.7),(13.8,1.3),(15.2,.09)],K=[(-14.6,-1.5),(-11,-2.2),(7,-2.2),(10.8,-1.8),(13.2,-.6),(14.4,.7),(15.2,2.2)],sh=(3.5,.0068,.0068),y1=2.1,zq=-5.6,yq=4.7,zf=9.3,yf=3.95,sx=3.1,
    cores=[0x2a211e,0x2a211e,0x3a2b24,0x33261f,0x4b3628,0x2a211e,0x1e191a],cast=0x2b2124,cast2=0x3a2a2a,trim=0x6e1f1c,porta=0x6e1f1c,jan=6,lamp=2,gur=(8.6,22.4),mt=[(-.8,23.5,.44),(10.2,20.0,.38),(-9.6,17.0,.31)],yb=[3.9,5.5,6.3],can=[],mcor=0x6b5238,vg=[[(12.2,12.6),(18.4,8.8)],[(11.6,10.8),(16.8,7.4)],[(11.4,7.6)]])
