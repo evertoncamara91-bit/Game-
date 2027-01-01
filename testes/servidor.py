@@ -8,7 +8,7 @@ def ok(t,v,x=''):R.append(bool(v));print('ok  ' if v else 'RUIM',t,x if not v el
 BASE="n=>{window.__para=true;const g=__g,S=g.S;g.comeca();S.cli={k:'sol',h:9999};S.chuva=0;S.h=11;S.mont=false;S.band=S.dia+9;S.per={...(S.per||{bb:5,cc:0x2b1c14}),nome:n};window.gira=k=>{for(let i=0;i<k;i++){S.vida=S.fome=S.sede=100;g.quadro(1/30)}};window.vai=(x,z,r)=>{S.eu.x=x;S.eu.z=z;S.eu.r=r;g.CAM.yaw=r;gira(2);S.eu.x=x;S.eu.z=z;gira(1)};window.anda=(n,p)=>{g.J.y=1;for(let i=0;i<n;i++){if(p&&i%6===0)g.botaoP();gira(1)}g.J.y=0;gira(20);return[S.eu.x,S.eu.z,g.eu.position.y]};gira(4)}"
 async def main():
     for f in glob.glob('/tmp/dg-jogo.db*'):os.remove(f)
-    sv=lambda:subprocess.Popen(['node','node.mjs'],cwd=D+'/../servidor',env={**os.environ,'PORTA':'8793','BANCO':'/tmp/dg-jogo.db','CODIGO_DONO':'codigo-de-teste-123','ORIGENS':'http://localhost:8771'},stderr=subprocess.DEVNULL);s=sv();time.sleep(1.5)
+    sv=lambda:subprocess.Popen(['node','node.mjs'],cwd=D+'/../servidor',env={**os.environ,'PORTA':'8793','BANCO':'/tmp/dg-jogo.db','CODIGO_DONO':'codigo-de-teste-123','MODO_DEUS':'ligado','ORIGENS':'http://localhost:8771'},stderr=subprocess.DEVNULL);s=sv();time.sleep(1.5)
     try:
         async with async_playwright() as p:
             async def novo(cx=None):
@@ -29,7 +29,7 @@ async def main():
             C=await novo();c=C[1];await conta(c,'entra','everton','errada-errada');ok('senha errada avisa e não apaga o que foi escrito',await c.evaluate("[document.querySelector('#ctms').textContent,document.querySelector('form.kct').elements.u.value]")==['Nome ou senha errados.','everton'])
             await conta(c,'entra','everton','senha-boa-1');await c.wait_for_timeout(1500);await c.wait_for_function("window.pronto===true",timeout=90000);ok('aparelho novo recebe o jogo da conta',await c.evaluate("__g.S.din")==888 and await c.evaluate("__g.CTU.u")=='everton',await c.evaluate("__g.S.din"));await C[0].close()
             # dono do mundo
-            r=await a.evaluate("async()=>{const g=__g;location.hash='#debug-dono';g.abreCad('co');const f=document.querySelector('form[data-ct=dono]');f.elements.s.value='codigo-de-teste-123';f.requestSubmit();await new Promise(r=>setTimeout(r,900));g.fechaF();return g.CTU.dono}");await segue(16);ok('vira dono do mundo',await a.evaluate("__g.MUND.dono") and not await b.evaluate("__g.MUND.dono"),r)
+            r=await a.evaluate("async()=>{const g=__g;const r=await(await fetch('http://localhost:8793/api/dono',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:g.CTU.token,cod:'codigo-de-teste-123'})})).json();g.fechaF();g.religaSv();return r.dono}");await segue(16);ok('vira dono do mundo',await a.evaluate("__g.MUND.dono") and not await b.evaluate("__g.MUND.dono"),r)
             await conta(b,'cria','zeca','senha-do-zeca');await b.evaluate("()=>{__g.CTV.rec='';__g.fechaF&&__g.fechaF()}");await segue(14)
             g0=await a.evaluate("()=>{const g=__g;for(const [x,z] of [[-60,120],[-80,110],[60,110],[40,60],[-40,60],[0,120]]){let ok=1;const h=g.alt(x,z);for(let i=-9;i<=9;i+=1.5)for(let j=-9;j<=9;j+=1.5)if(Math.abs(g.alt(x+i,z+j)-h)>.6||!g.livreC(x+i,z+j,.5))ok=0;if(ok)return[x,z,h]}for(let x=-170;x<170;x+=6)for(let z=-150;z<170;z+=6){let ok=1;const h=g.alt(x,z);for(let i=-9;i<=9;i+=1.5)for(let j=-9;j<=9;j+=1.5)if(Math.abs(g.alt(x+i,z+j)-h)>.6||!g.livreC(x+i,z+j,.5))ok=0;if(ok)return[x,z,h]}}");X,Z,H=g0
             anda="([x,z,p])=>{vai(x,z+5,Math.PI);return anda(75,p)}"

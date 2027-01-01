@@ -1154,7 +1154,7 @@ rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return M
 rep("carregaMov();\nconst TAPA=",open(P+'servidor.js').read()+"carregaMov();\nconst TAPA=")
 rep("'@SRV@'",__import__('json').dumps(__import__('json').load(open(P+'servidor.json'))['url']))
 rep("const salvar=()=>{S.t=Date.now();","const salvar=()=>{if(window.TRS)return;S.t=Date.now();")
-rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,abreCad:k=>abreF(k),fechaF,JJ,JPS,MUND,CTU,CTV,SRV,svP,marSv,mandaSv,raioT,")
+rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,abreCad:k=>abreF(k),fechaF,religaSv,JJ,JPS,MUND,CTU,CTV,SRV,svP,marSv,mandaSv,raioT,")
 rep("  for(let u=max>60?1.5:.8,s=u;s<t;s+=u){const x=o.x+d.x*s","  {const T=tiroMu(o,d,t,min0);if(T)p(T,{ob:{x:o.x+d.x*T,z:o.z+d.z*T,r:0}})}\n  for(let u=max>60?1.5:.8,s=u;s<t;s+=u){const x=o.x+d.x*s")
 # ===== mergulho de cabeça (31/12/2026) =====
 rep("carregaMov();\nconst TAPA=",open(P+'mergulho.js').read()+"carregaMov();\nconst TAPA=")
