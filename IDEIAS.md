@@ -117,7 +117,8 @@ Sugerido por mim, falta ele confirmar:
 - Sugerido por mim, falta ele confirmar: só no cais ou fundeado, nunca em luta; peças encaixam nas marcas do convés; só o dono do navio (e quem ele deixar) mexe; todos a bordo veem na hora; limite de peças e de peso por tamanho de navio; corredor livre até leme, canhões e escotilha; enfeite não dá vantagem, e o que dá (canhão, baú, chapa) conta no peso e na velocidade. Usa a base de `editor.js` e o fantasma da peça da construção em terra.
 
 ## Proa de ataque (dono, 01/01/2027: "em todos os navios piratas menos nos menores")
-- Modelada e fora do jogo, esperando o sim dele sobre a imagem: `esporao` e `caca` em `fonte/arte/lendas_navios.py` (bico com ponta de ferro, chapas no costado, dois canhões de caça). Falta ele dizer se vale também para Teach, Roberts e Morgan, porque contraria a regra da proa só com o que a história conta.
+- No Corvo e no Carrasco é PEÇA COMPRADA (dono, 01/01/2027). Nos navios de Teach, Roberts e Morgan vem de fábrica. Modelo: `esporao` em `fonte/arte/lendas_navios.py` e `pontaR` em `rico.py` (uma ponta por navio). Falta pôr no jogo, com preço.
+- Junto dela, para os navios do jogo depois do sim: gávea, portas, janelas, timão e âncora novos (`rico.py`). `soltas` mostrou que no jogo de hoje as âncoras e as tampas dos canhões ficam descoladas do casco: arrumar junto.
 - No jogo: bater de proa fura o casco do outro conforme a velocidade, e quem bate também sofre um pouco. Dano igual para todos na sala.
 
 ## Marinha (conversa de 01/01/2027, falta o dono confirmar)

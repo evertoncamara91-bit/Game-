@@ -36,7 +36,7 @@ export const LEN=[
 export const NAV={
 teach:{nome:"Queen Anne's Revenge",ape:'A Vingança da Rainha Ana, navio de Edward Teach',
  hist:'Era um navio francês, La Concorde. Ele tomou em 1717 e encheu de canhões. Encalhou em 1718.',
- oque:['O maior dos cinco, com duas fileiras de canhões de cada lado','Gaiolas de ferro penduradas na verga e caveiras na popa'],
+ oque:['O maior dos cinco, com duas fileiras de canhões de cada lado','Gaiolas de ferro penduradas na verga e caveiras na popa','Proa de ataque com ponta de ferro e timão de punhos de osso'],
  ava:['Chapas de chumbo pregadas no casco: no naufrágio de verdade acharam pedaços desse chumbo','Tábuas trocadas, de outra cor','Velas pretas rasgadas']},
 roberts:{nome:'Royal Fortune',ape:'A Fortuna Real, navio de Bartholomew Roberts',
  hist:'Era o navio Onslow. Ele tomou em 1721, abriu espaço e pôs mais de 40 canhões. Foi nele que morreu, em 1722.',
