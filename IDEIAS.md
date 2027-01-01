@@ -139,3 +139,32 @@ Sugerido por mim, falta ele confirmar:
 - **Decidido:** aparece um espinho no lugar da tela onde hoje aparece o micróbio (`#mal`, `saude.js`), só quando está ferido. Bandagem, ou rasgar uma peça de roupa para virar bandagem, segura o sangramento até calçar de novo.
 - No modelo já existem `ceroula` (bermuda), `camisa` e `alpercata`/`chinela`. Hoje quem morre de fome volta na praia com $30 e vida 60 (`morreSA`): trocar pela regra nova.
 - Sugestão, falta o sim: fura só em pedra, mato, mina e estrada, não na areia, na grama, na água, na madeira do navio nem dentro de casa; sangrar só tira vida andando, devagar; bandagem dura um tempo; bandagem suja ou água do mangue pode virar doença; roupa: aviso em 25%, remenda no alfaiate ou com tecido, e a última peça de baixo nunca some. Estado da roupa e do pé é de cada um, mas descalço, bandagem no pé e roupa gasta aparecem para todos na sala.
+
+## PARA SEGUNDA, 04/01/2027: pesca, chuva, cidade viva e trabalho (dono, 01/01/2027, nada feito no jogo)
+O dono pediu para guardar e mexer na segunda. Regra que vale para tudo aqui: online, quem está junto vê a mesma coisa.
+
+**Pesca**
+1. Animação melhor: joga a isca, ela fica boiando; depois clica para puxar e enrolar a linha.
+2. Vara um pouco maior.
+3. Peixes nadando de verdade na água.
+4. Vários tipos de peixe. Cada um com o seu preço no mercado e o seu lugar no mapa.
+5. Erro: a vara passa por dentro do cais.
+6. Recolher a vara quando a pessoa não está mais na beira da água, apertando o mesmo botão de jogar a isca.
+
+**Luz e chuva**
+7. De noite, tirar a luz que sai do personagem. Só tem luz com lampião.
+8. Na chuva, tentar o reflexo dos objetos na poça, bem claro (leve).
+
+**Cidade viva**
+9. Roda de samba: o violão está ao contrário.
+10. Fim da roda: os músicos não somem; recolhem os instrumentos e saem andando.
+11. Madrugada vazia demais, e às 6h aparece gente do nada. Têm que chegar andando, circular, comprar e viver normal.
+12. Morador para e fica querendo conversar toda hora: chato. Tem que ser natural.
+13. No culto a cidade esvazia porque todo mundo vai. Só uma parte deve ir.
+14. O dia passa rápido demais (hoje a hora do jogo dura 25 s, o dia inteiro 10 min). Falta o dono dizer quanto quer. Mexe em plantação, loja, fome e no limite do fiscal (`servidor/fiscal.mjs`).
+
+**Trabalho**
+15. Só trabalhar onde foi contratado.
+16. Trabalhar não pode ser a barra enchendo na tela da mochila: mostrar o personagem fazendo a atividade. Por agora continua sendo clicar e trabalhar; ficar interativo vem depois, com as lojas modeladas.
+17. Verificar: o trabalho mexe no preço dos produtos, e dá para sabotar, produzindo muito rápido para baixar o preço e comprar barato.
+18. Cada coisa feita tem o seu tempo e a sua dificuldade.
