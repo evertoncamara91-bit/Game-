@@ -118,7 +118,8 @@ Sugerido por mim, falta ele confirmar:
 
 ## Proa de ataque (dono, 01/01/2027: "em todos os navios piratas menos nos menores")
 - No Corvo e no Carrasco é PEÇA COMPRADA (dono, 01/01/2027). Nos navios de Teach, Roberts e Morgan vem de fábrica. Modelo: `esporao` em `fonte/arte/lendas_navios.py` e `pontaR` em `rico.py` (uma ponta por navio). Falta pôr no jogo, com preço.
-- Junto dela, para os navios do jogo depois do sim: gávea, portas, janelas, timão e âncora novos (`rico.py`). `soltas` mostrou que no jogo de hoje as âncoras e as tampas dos canhões ficam descoladas do casco: arrumar junto.
+- **No Corvo e no Carrasco TUDO isso é comprado, peça por peça (dono, 01/01/2027):** proa de ataque, gávea, portas, janelas, timão e âncora novos (`rico.py`). O navio começa simples e vai ficando rico. Cada peça comprada tem que aparecer igual para todos na sala.
+- **Programar só na segunda, 04/01/2027** (pedido dele). Antes: definir preços, versão leve das peças, e prender as âncoras e as tampas dos canhões que hoje ficam descoladas do casco no jogo (isso é conserto, não se compra).
 - No jogo: bater de proa fura o casco do outro conforme a velocidade, e quem bate também sofre um pouco. Dano igual para todos na sala.
 
 ## Marinha (conversa de 01/01/2027, falta o dono confirmar)
