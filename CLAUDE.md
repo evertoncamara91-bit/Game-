@@ -22,7 +22,8 @@ Jogo pirata 3D de mundo aberto no navegador, SEMPRE multiplayer. O dono joga pel
 - Imagens de referência de outros artistas servem de clima. Navio e armas têm desenho próprio, não cópia.
 - Barrel Horse Game (haras): o dono decidiu esquecer em 26/12/2026. Não propor, não trazer nada dele. Os arquivos antigos ficam onde estão.
 - Lida (fazenda): é a origem deste jogo e já está todo aqui dentro. O artifact antigo do Lida não se mexe.
-- A pista dos três tambores veio com o Lida e FICA, como diversão no rancho (decidido em 26/12/2026).
+- A pista dos três tambores SAIU em 01/01/2027, a pedido do dono (não existia na época). Não trazer de volta. O terreno ficou livre.
+- Época (01/01/2027): pirataria de 1650 a 1730. Não haverá caça à baleia. Vida na costa e no interior, com as anotações dele: https://claude.ai/artifact/GGhcRRDMWSsRubsaE6SKcM
 - Ainda sem resposta: se o mar é o principal e o campo vira trabalho em terra.
 
 ## Economia de trabalho (31/12/2026, pedido do dono)
