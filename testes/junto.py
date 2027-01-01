@@ -53,6 +53,7 @@ async def main():
                 v=await b.evaluate("k=>{const p=[...__g.JPS.values()][0],N=p.nv&&p.nv.position;return N?[p.nv.visible&&p.cs[k].g.visible,Math.hypot(N.x-40,N.z-330),p.o.g.position.distanceTo(N),p.er||0]:0}",k);ok('embarcação '+k,v and v[0] and v[1]<4 and v[2]<16 and not v[3],v)
                 if k in('bote','medio'):
                     await b.evaluate("k=>{const g=__g,c=g.cam;const p=[...g.JPS.values()][0].nv.position,d=k==='bote'?7:28;c.position.set(p.x-d,p.y+d*.45,p.z-d*.6);c.lookAt(p.x,p.y+(k==='bote'?.8:6),p.z);c.updateMatrixWorld()}",k);F.append(await foto(2 if k=='bote' else 3))
+            r=await b.evaluate("()=>{const g=__g,v=[...g.JPS.values()][0].nv;g.pinta(1);g.pinta(1);let n=0,t=0;v.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&o.material.isMeshLambertMaterial){t++;if(!('GIZN' in (o.material.defines||{})))n++}});return[n,t]}");ok('navio do amigo sem o risco do mar por cima',r[0]==0 and r[1]>5,r)
             await a.evaluate("()=>{__g.S.bordo=null;__g.S.fr.at=-1;gira(3)}");await segue();ok('desceu do navio',await b.evaluate("![...__g.JPS.values()][0].nv.visible"))
             # amigo: convite de perto, aceitar
             await a.evaluate("()=>{const S=__g.S;S.bordo=null;[S.eu.x,S.eu.z]=__g.praias()[40];S.eu.r=Math.PI;S.vida=100;gira(6)}");await b.evaluate("()=>{const S=__g.S;S.bordo=null;S.vida=100;[S.eu.x,S.eu.z]=__g.praias()[40];S.eu.z-=2.6;S.eu.r=0;gira(6)}");await segue()

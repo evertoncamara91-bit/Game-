@@ -2821,6 +2821,9 @@ outgoingLight=a;
 outgoingLight+=totalEmissiveRadiance*.5;}
 #endif
 `+a+`
+#ifdef GIZN
+gl_FragColor.a=.984;
+#endif
 #ifdef GIZG
 gl_FragColor.a=.5;
 #endif
@@ -2832,7 +2835,10 @@ gl_FragColor.a=.92;
 #endif
 `}
 // liga e desliga nos materiais (o que nasce depois é pego na passada seguinte)
-let gzT=0,PO_T=0;function marcaGiz(){for(const c of [scene,casa,criaC])c.traverse(o=>{const m=o.material;if(!m||!m.isMeshLambertMaterial&&!m.isMeshPhongMaterial)return;const D=m.defines||={};if(GF.giz===('GIZ' in D))return;if(GF.giz){D.GIZ='';if(m===MATG)D.GIZG='';if(m===MATC||m.chao)D.GIZC='';if(o.isSkinnedMesh)D.GIZH='';if(m.isMeshPhongMaterial)D[GF.mats.includes(m)?'GIZA':'GIZP']=''}else for(const k of ['GIZ','GIZG','GIZC','GIZH','GIZA','GIZP'])delete D[k];m.needsUpdate=true})}
+// embarcação avisa pelo alfa (GIZN): os riscos do papel, iguais aos do mar, não passam por cima dela. Material repartido com a terra ganha um gêmeo
+const gzNM=new Map();function gemeoN(m){let c=gzNM.get(m);if(!c){c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey;c.defines={...m.defines,GIZN:''};c.userData.nauG=1;if(GF.mats.includes(m))GF.mats.push(c);gzNM.set(m,c)}return c}
+function marcaNau(o){const m=o.material;if(!m||o.isSkinnedMesh||!m.isMeshLambertMaterial||m.userData.nauG)return;if(m===MAT||m===MAT2||m===MATE||m===MAT2E)o.material=gemeoN(m);else{m.userData.nauG=1;m.defines={...m.defines,GIZN:''};m.needsUpdate=true}}
+let gzT=0,PO_T=0;function marcaGiz(){if(GF.giz){nv.traverse(marcaNau);nE.traverse(marcaNau);for(const p of JPS.values())if(p.nv)p.nv.traverse(marcaNau)}for(const c of [scene,casa,criaC])c.traverse(o=>{const m=o.material;if(!m||!m.isMeshLambertMaterial&&!m.isMeshPhongMaterial)return;const D=m.defines||={};if(GF.giz===('GIZ' in D))return;if(GF.giz){D.GIZ='';if(m===MATG)D.GIZG='';if(m===MATC||m.chao)D.GIZC='';if(o.isSkinnedMesh)D.GIZH='';if(m.isMeshPhongMaterial)D[GF.mats.includes(m)?'GIZA':'GIZP']=''}else for(const k of ['GIZ','GIZG','GIZC','GIZH','GIZA','GIZP'])delete D[k];m.needsUpdate=true})}
 // ---- papel e cor: um quadradinho de 4 m para cada pedaço do mundo; só isto é salvo
 const GW=100,GH=160,gzM=new Uint8Array(GW*GH),gzX=new THREE.DataTexture(gzM,GW,GH,THREE.RedFormat);gzX.minFilter=gzX.magFilter=THREE.LinearFilter;gzX.unpackAlignment=1;gzX.needsUpdate=true;
 let gzS=null,gzR=0,gzG=0,gzP=0,gzV=.3,gzA=0;
@@ -2849,10 +2855,10 @@ const GZ={c:null,k:'',s:2,n:0},gzU={c:{value:null},d:{value:null},nr:{value:tNR}
 const pGZ=passe(gzU,`uniform sampler2D c,d,nr,nu,mp;uniform vec2 px,nf,pj,of;uniform mat4 iv;uniform vec3 cp,eu,cb;uniform float pc,tu,t,nt,ch,lw,nb,ca,mo,po,cr,ln;float hs1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}uniform mat4 nm;uniform vec3 nc;uniform float il;uniform vec4 lp[9];
 float zv(float d){return nf.x*nf.y/(nf.y-(nf.y-nf.x)*d);}
 vec3 srgb(vec3 x){x=clamp(x,0.,1.);return mix(x*12.92,1.055*pow(max(x,vec3(1e-5)),vec3(1./2.4))-.055,step(vec3(.0031308),x));}
-void main(){float D=texture2D(d,v).r,z=zv(D);vec4 C=texture2D(c,v);vec3 rd=(iv*vec4((v*2.-1.+of)/pj,-1.,0.)).xyz,W=cp+rd*z;bool ceu=D>.99995;
+void main(){float D=texture2D(d,v).r,z=zv(D);vec4 C=texture2D(c,v);vec3 rd=(iv*vec4((v*2.-1.+of)/pj,-1.,0.)).xyz,W=cp+rd*z;bool ceu=D>.99995;float nau=!ceu&&C.a>.975&&C.a<.992?1.:0.;
 // onde o giz risca: chão, parede ou céu, sempre preso no mundo para não escorregar com a câmera
 vec2 q;float e;vec3 n=normalize(rd);if(ceu){q=vec2(atan(n.z,n.x),asin(clamp(n.y,-1.,1.)))*.5;e=log2(256.*px.y/pj.y);}
-else{vec3 Q=(nb>.5&&W.y>-.75&&distance(W.xz,nc.xy)<nc.z)?(nm*vec4(W,1.)).xyz:W;vec3 N=abs(cross(dFdx(Q),dFdy(Q)));q=N.y>N.x*.8&&N.y>N.z*.8?Q.xz:N.x>N.z?Q.zy:Q.xy;e=log2(256.*z*px.y*2./pj.y);}
+else{vec3 Q=(nb>.5&&(W.y>-.75||nau>.5)&&distance(W.xz,nc.xy)<nc.z)?(nm*vec4(W,1.)).xyz:W;vec3 N=abs(cross(dFdx(Q),dFdy(Q)));q=N.y>N.x*.8&&N.y>N.z*.8?Q.xz:N.x>N.z?Q.zy:Q.xy;e=log2(256.*z*px.y*2./pj.y);}
 float f=floor(e),k0=exp2(-f);vec4 g=mix(texture2D(nr,q*k0),texture2D(nr,q*k0*.5),e-f);
 vec2 r=vec2(q.x*.82+q.y*.57,q.y*.82-q.x*.57);vec2 rs=vec2(r.x*.6,r.y*6.6);float s=mix(texture2D(nr,rs*k0).a,texture2D(nr,rs*k0*.5).a,e-f);float gf=mix(texture2D(nr,q*k0*2.7+.37).a,texture2D(nr,q*k0*1.35+.37).a,e-f);
 vec3 k=C.rgb;float nuv=0.;
@@ -2881,7 +2887,7 @@ float bz=texture2D(nr,W.xz*.019).a*.78+texture2D(nr,W.xz*.060+.3).a*.22,lim=mix(
 vec3 cp_=mix(vec3(.50,.66,.80),vec3(.16,.22,.40),nt),rf=vec3(texture2D(nr,vec2(W.x*.05+t*.004,W.z*.30)).a);cp_=mix(cp_,mix(vec3(.84,.92,.96),vec3(.30,.36,.56),nt),smoothstep(.54,.60,rf.x)*.75);
 float an=0.;if(cr>.05&&z<34.)for(int i=0;i<2;i++){vec2 g2=W.xz/(i==0?.62:.44)+float(i)*.5,id=floor(g2);float h=hs1(id+float(i)*19.),ti=t*(1.25+h*.5)+h*9.,n2=floor(ti),f2=fract(ti),h4=hs1(id+n2*7.7);if(h4>.22+.6*cr)continue;vec2 cc=vec2(.28+.44*hs1(id+n2*3.1),.28+.44*hs1(id-n2*5.7));float dd=length(fract(g2)-cc)*(i==0?.62:.44),ra=mix(.02,.03+.12*max(pc_,.28),f2);an=max(an,smoothstep(.011+z*.0006,.003,abs(dd-ra))*(1.-f2)*mix(.45,1.,pc_));}
 k=mix(k,cp_,pc_*.88);k=mix(k,mix(vec3(.97,.99,1.),vec3(.55,.62,.85),nt),an*smoothstep(34.,22.,z)*max(pc_,te*.75));L=max(L*(1.-pc_),pl*te*smoothstep(.011,.002,abs(bz-lim))*.62*step(.05,po)*smoothstep(60.,30.,z)*smoothstep(.2,.5,gf));}
-float luz_=dot(k,vec3(.3,.59,.11));float cg=s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe*(1.-ca*.6);vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));float pt_=smoothstep(.17,.11,luz_)*(1.-smoothstep(.025,.06,max(k.r,max(k.g,k.b))-min(k.r,min(k.g,k.b))));tin=mix(tin,mix(mix(vec3(.10,.12,.30),k*.35,.35),vec3(.33,.325,.33),pt_),L*.86);
+float luz_=dot(k,vec3(.3,.59,.11));float cg=nau>.5?.5+(gf-.5)*.5:s*.5+gf*.5,pe=ceu?1.:smoothstep(1.,1.7,distance(W,eu)),fa=(1.-nau)*smoothstep(.46,.28,cg)*mix(.11,.38,smoothstep(.15,.6,luz_))*pe*(1.-ca*.6);vec3 tin=mix(k*(1.+(cg-.5)*.30*pe),pap,fa*mix(1.,.5,nt)*(1.-nuv*.6));float pt_=smoothstep(.17,.11,luz_)*(1.-smoothstep(.025,.06,max(k.r,max(k.g,k.b))-min(k.r,min(k.g,k.b))));tin=mix(tin,mix(mix(vec3(.10,.12,.30),k*.35,.35),vec3(.33,.325,.33),pt_),L*.86);
 // papel: só o lápis, com risquinho onde tem sombra
 float hs=smoothstep(.45,.62,abs(fract((r.y)*k0*30.)-.5)*2.)*smoothstep(.50,.30,luz_)*.28*smoothstep(.3,.5,g.a);vec3 lap=mix(pap,mix(vec3(.30,.31,.38),vec3(.62,.64,.74),nt),clamp(L*.8+(ceu?nuv*0.:hs),0.,1.));
 // pela luneta, onde ainda não se passou aparece um borrão colorido: dá para ver que há alguém, sem nitidez

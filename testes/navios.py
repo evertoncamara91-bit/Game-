@@ -19,6 +19,7 @@ async def main():
                 await pg.evaluate("v=>olho(...v)",list(v));await pg.evaluate(FT);await pg.screenshot(path=f'{F}/{n}.png');await pg.evaluate("document.getElementById('foto')?.remove()")
             G=['caravela','medio','nau','explora','combate']
             for k in G:
+                r=await e(a,"usa(k);g.pinta(1);g.pinta(1);let n=0;g.nv.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&o.material.isMeshLambertMaterial&&!('GIZN' in (o.material.defines||{})))n++});return n",k);ok(k+': sem o risco do mar por cima',r==0,r)
                 r=await e(a,"usa(k);const C=g.CSC[k],c=g.C;if(!C.run)return 9;let m=9;for(const q of c.CANH)if(q.s>0){const dz=q.position.z-.55*q.e-(C.zq+C.run);m=Math.min(m,dz)}return m",k);ok(k+': pé da escada do timão livre',r>.3,r)
                 r=await e(a,"const s=g.C.sobe;return Math.min(...g.C.CANH.map(q=>Math.hypot(q.position.x-s[0],q.position.z-s[1])))",k);ok(k+': quem embarca não nasce dentro do canhão',r>.85,r)
                 r=await e(a,"const a=g.nauA(),n=a.n;a.n=2;g.vesteN(k);const s=g.C.CANH.filter(q=>q.visible).map(q=>q.s);a.n=n;g.vesteN(k);return s.join()",k);ok(k+': dois canhões, um em cada bordo',r in('-1,1','1,-1'),r)
