@@ -527,7 +527,6 @@ rep("if(D.t!=null){S.inv.bala+=60;S.inv.cartucho+=20;S.din+=1500;S.inv.tabua+=12
 rep("${tl('martelo','Material de teste','','','data-t')}","")
 rep("if(painel==='alf')h+=ABA?painelCri():`<div class=\"gr\">","if(painel==='alf')h+=ABA?painelCri():`<div class=\"gr\">${tl('martelo','Material de teste','','','data-t')}")
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,kitT,")
-rep("${tl('martelo','Encher o alforje','','teste','data-t')}","${SRV?'':tl('martelo','Encher o alforje','','teste','data-t')}")   # material de teste: só fora do site dos jogadores
 # tabela de preços para o fiscal do servidor (testes/fiscal.py grava em servidor/precos.json)
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,TABP:()=>({VENDE,COMPRA,MERC,MUN,CIDC,SEMV,ITJ:Object.fromEntries(Object.entries(ITJ).map(([k,v])=>[k,[v.c,v.p]])),ARMA:Object.fromEntries(Object.entries(ARMA).map(([k,v])=>[k,[v.$||0,v.cap||1]])),CLS:Object.fromEntries(Object.entries(CLS).map(([k,v])=>[k,[v.$||0,Math.max(v.CANH?.length||0,novaNau(k).n)]])),EQP:Object.fromEntries(Object.entries(EQP).map(([k,v])=>[k,v.$])),LOTE:LOTE.map(l=>l.p),CASK:Object.fromEntries(Object.entries(CASK).map(([k,v])=>[k,v.tot])),LJ:Object.fromEntries(Object.entries(LJ).map(([k,v])=>[k,v.soc||0])),INV:Object.keys(NOVO().inv)}),")
 # ===== dentro da igreja: câmera entre as paredes e banco para sentar (28/12/2026) =====
@@ -1144,6 +1143,7 @@ for a_,b_,n_ in [
  ("flut('vara','escapou');SOM.toque()","flut('vara','escapou');sfx('escapou')",2),
 ]:rep(a_,b_,n_)
 rep("window.__g={get MI(){return MI},naArte,LUG,","window.__g={get MI(){return MI},naArte,LUG,sfx,sfxJ,SXV,SXD,SXC,pisoS,silvo,tiroL,get sxTx(){return sxTx},sxPega,")
+rep("${tl('martelo','Encher o alforje','','teste','data-t')}","${SRV?'':tl('martelo','Encher o alforje','','teste','data-t')}")   # material de teste: só fora do site dos jogadores
 # som: tudo sai por três volumes (som.js)
 rep("let AC=null;function som(",open(P+'som.js').read()+"let AC=null;function som(")
 s=s.replace('g.connect(AC.destination)}}return','g.connect(@SAI@)}}return').replace('.connect(AC.destination)','.connect(sdS())').replace('@SAI@','AC.destination')
