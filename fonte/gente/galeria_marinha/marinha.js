@@ -1,0 +1,8 @@
+// O soldado da Marinha: corpo, roupa (peça: cores) e textos. Desenho nosso.
+const OU={metal:'#d9a436',metal2:'#b07f22'},AC={aco:'#c9d0d4',aco2:'#7d868c',cabo:'#2b2422',cabo2:'#4a3b34',...OU};
+export const LEN=[{id:'marinha',nome:'Soldado da Marinha',ape:'Anda em terra e prende bandido',
+ corpo:{sexo:'homem',cabelo:8,barbaT:0,forte:1.1,ombro:1.08,altura:1.05,rx:{xjl:.5,xql:.4,xqp:.3,xnb:.2,xsi:-.4,xsg:.5,xml:-.2}},pele:'#c98f66',cab:'#3a2a20',
+ v:{camisaV:{base:'#f6efdf',det:'#e0d4ba',sombra:'#dccfb4',linho:'#fbf6ea'},colete:{base:'#f1e8d2',det:'#d9a436',sombra:'#d9cdb0',...OU},casacaF:{base:'#24406e',det:'#f1e8d2',sombra:'#1b3157',fundo:'#8f2b22',linho:'#fbf6ea',...OU},calcao:{base:'#f1e8d2',det:'#d9cdb0',sombra:'#d9cdb0',...OU},botaCano:{base:'#26211f',det:'#3a322e',laco:'#26211f'},cintaL:{base:'#4a2c1a',det:'#2f1c11',...OU},gravataN:{base:'#1d1b20'},gorjal:{base:'#24406e',metal:'#e0b04a'},tricornio:{base:'#1f2230',sombra:'#151722',faixa:'#f1e8d2',...OU},roseta:{base:'#24406e',det:'#f1e8d2',...OU},cuteloP:{...AC},grilhao:{aco:'#565b62',aco2:'#80868e'},chaves:{metal:'#8f999f',metal2:'#d9a436'}},
+ oque:['Casaco azul com punho branco, tudo limpo e igual: é farda','Placa de latão no peito, com uma âncora','Grilhão de ferro e molho de chaves no cinto','Chapéu preto com roseta azul e branca'],
+ ens:['Anda em dupla pelo porto, pela praça e pelo cais','Procurado que se entrega vai preso e perde pouco','Quem corre ou puxa arma apanha primeiro e vai preso depois','Não entra em Nassau nem no submundo','Todos na sala veem a mesma prisão'],
+ fala:'Mãos onde eu veja! Você vem comigo, em nome da Marinha.'}];
