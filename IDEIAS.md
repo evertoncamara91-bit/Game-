@@ -168,3 +168,34 @@ O dono pediu para guardar e mexer na segunda. Regra que vale para tudo aqui: onl
 16. Trabalhar não pode ser a barra enchendo na tela da mochila: mostrar o personagem fazendo a atividade. Por agora continua sendo clicar e trabalhar; ficar interativo vem depois, com as lojas modeladas.
 17. Verificar: o trabalho mexe no preço dos produtos, e dá para sabotar, produzindo muito rápido para baixar o preço e comprar barato.
 18. Cada coisa feita tem o seu tempo e a sua dificuldade.
+
+Segunda leva, mesma noite (01/01/2027, 23h):
+
+**Corpo e saúde**
+19. Pular de lugar muito alto quebra a perna: anda mancando até fazer uma tala improvisada com gravetos e bandagem.
+20. Sem fôlego na água: boia de braços abertos para descansar. Ainda pode nadar, só que mais devagar.
+21. Recuperar da fadiga só parado, sentado em algum lugar ou deitado.
+22. Erro: o personagem atravessa a churrasqueira (fogo com lenha e panela). Tem que ser sólida. Encostar no fogo continua machucando.
+23. Cerca baixa, do tamanho da do cemitério, dá para pular.
+
+**Mãos e armas**
+24. Poder tirar o que está na mão, por exemplo o lampião.
+25. Largar no chão também as armas que estão na mochila.
+26. Recarregar está demorando muito: encurtar. Continua tendo tempo.
+
+**Um toque só**
+27. Conversar, pegar e abrir coisas: um clique basta, sem segurar até encher.
+28. Cortar árvore, pedra e madeira: um clique, e espera a animação e o tempo da tarefa.
+
+**Carregar caixa e carga**
+29. Com caixa pesada na mão só caminha: não corre, não pula e não mira arma. Para mirar, tem que soltar a caixa.
+30. Erro: o boneco desliza quando tenta correr com a caixa, e andando dá um tranco. Tem que andar devagar e normal.
+31. Carga pesa e gasta o fôlego mais rápido. Para recuperar, vale o item 21.
+32. Dá para soltar a caixa no chão e pegar de novo. Sem entregar, não libera outro serviço de entrega.
+
+**Cavalos selvagens**
+33. Aparecem ao acaso pelo mapa, em bandos pequenos, de raças variadas. Nunca nas cidades nem perto delas.
+34. Dá para pegar um, com desafio de domar: acertar a hora de acalmar enquanto ele pula e dá coice para todo lado.
+
+**Poças (junto do item 8)**
+35. A poça cresce com o tempo de chuva. Quando a chuva passa, a mancha diminui aos poucos até sumir.
